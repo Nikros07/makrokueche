@@ -55,3 +55,48 @@ test('/api/state gibt es nicht mehr (404)', async () => {
   const res = await fetch(base + '/api/state');
   assert.equal(res.status, 404);
 });
+
+test('HEAD liefert Header mit Content-Length, aber keinen Inhalt', async () => {
+  const res = await fetch(base + '/index.html', { method: 'HEAD' });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /text\/html/);
+  assert.ok(Number(res.headers.get('content-length')) > 0);
+  assert.equal(await res.text(), '');
+});
+
+test('PUT und DELETE werden mit 405 abgelehnt', async () => {
+  for (const method of ['PUT', 'DELETE']) {
+    const res = await fetch(base + '/index.html', { method, body: method === 'PUT' ? 'x' : undefined });
+    assert.equal(res.status, 405, method);
+    assert.match(await res.text(), /Methode nicht erlaubt/);
+  }
+});
+
+test('Content-Types für Manifest, JSON, SVG und PNG', async () => {
+  const cases = [
+    ['/manifest.webmanifest', /application\/manifest\+json/],
+    ['/data/foods.json', /application\/json/],
+    ['/icon.svg', /image\/svg\+xml/],
+    ['/css/app.css', /text\/css/],
+  ];
+  for (const [p, type] of cases) {
+    const res = await fetch(base + p);
+    assert.equal(res.status, 200, p);
+    assert.match(res.headers.get('content-type'), type, p);
+    await res.arrayBuffer();
+  }
+});
+
+test('Ordner, fehlende Dateien, kaputte Kodierung und Nullbyte', async () => {
+  assert.equal((await rawGet('/js')).status, 404);
+  assert.equal((await rawGet('/gibt-es-nicht.html')).status, 404);
+  assert.equal((await rawGet('/%E0%A4%A')).status, 400);
+  assert.equal((await rawGet('/index.html%00.js')).status, 400);
+});
+
+test('.env und Projektdateien außerhalb von public/ sind nicht erreichbar', async () => {
+  for (const p of ['/.env', '/server.js', '/package.json', '/CLAUDE.md']) {
+    const r = await rawGet(p);
+    assert.equal(r.status, 404, p);
+  }
+});

@@ -7,13 +7,12 @@ Gewichts-Tracker. Ernährungsstile: Ausgewogen, Low Carb, Keto, Primal, Carnivor
 Funktional an Foodpunk angelehnt (Fragebogen → persönliche Makros, Kohlenhydrat-Stufen, Rezepte grammgenau,
 Einkaufsliste). Design, Texte, Name und Rezepte sind eigenständig. Nichts von Foodpunk kopieren.
 
-## Umbau 11/2026: reine Browser-App für GitHub Pages (hat Vorrang vor älteren Abschnitten)
+## Umbau 11/2026: reine Browser-App für GitHub Pages
 
 Die App läuft ohne eigenen Server als statische Seite (GitHub Pages, Unterpfad `/<repo>/`).
 
-- **Kein Server-API mehr.** `public/js/api.js` behält exakt dieselben Methoden wie im Frontend-Vertrag,
-  arbeitet aber lokal: Daten über `public/js/store.js` in `localStorage`, KI über `public/js/ai.js`
-  direkt aus dem Browser. Die Ansichten bleiben dadurch unverändert.
+- **Kein Server-API.** `public/js/api.js` ist eine lokale API (Methoden siehe "Lokale API"):
+  Daten über `public/js/store.js` in `localStorage`, KI über `public/js/ai.js` direkt aus dem Browser.
 - **Alle Pfade relativ** (`css/app.css`, `js/app.js`, `data/foods.json`, `css/views/x.css`, `sw.js`,
   `manifest.webmanifest`, `icon.svg`). Kein führender Schrägstrich, sonst bricht der Unterpfad.
 - **Speicher-Schlüssel:** `makrokueche.state.v1` (State), `makrokueche.settings.v1` (Einstellungen),
@@ -27,7 +26,7 @@ Die App läuft ohne eigenen Server als statische Seite (GitHub Pages, Unterpfad 
 - **store.js:** `createStore(storage = globalThis.localStorage)` mit `getState, saveProfile, setWeight,
   deleteWeight, createRecipe, updateRecipe, deleteRecipe, saveShopping, getSettings, saveSettings,
   exportData, importData`. Synchron, wirft `Error` mit deutschem Text bei ungültigen Eingaben
-  (dieselben Grenzen wie bisher im Server). Kaputtes JSON im Speicher: Rohtext unter
+  (Grenzen stehen in `store.js`). Kaputtes JSON im Speicher: Rohtext unter
   `makrokueche.state.kaputt` sichern, mit leerem State weitermachen.
 - **ai.js (Browser):** dieselbe Kette Gemini → OpenRouter → lokaler Parser, dieselbe Nachprüfung.
   Gemini im Browser **ohne** den Header `Api-Revision` (CORS erlaubt nur `x-goog-api-key` und
@@ -39,7 +38,7 @@ Die App läuft ohne eigenen Server als statische Seite (GitHub Pages, Unterpfad 
 - **Lokale Vorschau:** `server.js` ist nur noch ein kleiner statischer Dateiserver für `public/`.
 - **Veröffentlichung:** `.github/workflows/pages.yml` lädt `public/` zu GitHub Pages hoch.
 
-## Umbau 12/2026: "Maison Noir" (installierbare App, hat Vorrang vor älteren Abschnitten)
+## Umbau 12/2026: "Maison Noir" (installierbare App)
 
 - **Design:** Gold auf Tiefschwarz (Nacht) und Elfenbein, per `data-theme` auf `<html>` (`nacht`, `elfenbein`, sonst automatisch).
   Theme in `state.prefs.theme` und als Text unter `makrokueche.theme`. Nur Variablen aus `app.css`, keine festen Farben in Ansichten.
@@ -53,7 +52,6 @@ Die App läuft ohne eigenen Server als statische Seite (GitHub Pages, Unterpfad 
 - **Radar** (`core/radar.js`, `ui.radar()`): 6 Achsen Energie, Eiweiß, Fett, Kohlenhydrate, Ballaststoffe, Sättigung; äußerer Ring = 150 % des Ziels.
   `core/suggest.js` schlägt Lückenfüller vor, `core/diary.js` und `core/plan.js` rechnen Tagebuch und Wochenplan.
 - **PWA:** Manifest mit Icons und Shortcuts, `sw.js` cached alle Dateien (offline lauffähig). Neue Datei unter `public/` => `SHELL` in `sw.js` ergänzen (`node --test` meldet es).
-- **Veraltet:** Die Abschnitte "API (alles JSON)" und "KI-Kette (server/ai.js)" gelten nur noch als Beschreibung der Datenformen und der Kette; Ort ist `public/js/api.js`, `store.js`, `ai.js`.
 - **Git:** `.gitignore` darf `public/data/` nicht ausschließen (Muster `/data/` statt `data/`).
 
 ## Regeln
@@ -62,19 +60,20 @@ Die App läuft ohne eigenen Server als statische Seite (GitHub Pages, Unterpfad 
 - Sprache der Oberfläche: Deutsch, echte Umlaute. Zahlen im Format `de-DE`.
 - `.env` niemals lesen, ausgeben, loggen oder committen. Keys erscheinen in keiner Antwort und keinem Log.
 - An die KI geht nur der Zutatentext. Keine Profil-, Gewichts- oder sonstigen persönlichen Daten.
-- Nur kostenlose KI-Modelle. Modellnamen kommen aus `.env`, Standardwerte siehe unten.
+- Nur kostenlose KI-Modelle. Modellnamen kommen aus den Einstellungen der App, Standardwerte siehe "KI-Kette".
 - Nährwerte kommen aus `public/data/foods.json`. KI-Schätzungen nur für unbekannte Zutaten, immer als
   Schätzung markiert (`source: "ai"`).
 - Kein `innerHTML` mit Nutzerdaten. DOM über `h()` aus `public/js/ui.js` oder `textContent` bauen.
 - Inhalte nie mit dem nativen `el.replaceChildren(a, b)` setzen, sondern mit `fill(el, a, b)` aus `ui.js`:
   das native überspringt `null` nicht, sondern schreibt den Text "null" in die Seite.
-- Server-Pfade immer relativ zu `import.meta.dirname`, nie relativ zum Arbeitsverzeichnis.
+- Pfade in `server.js` und Tests immer relativ zu `import.meta.dirname`, nie relativ zum Arbeitsverzeichnis.
 - Keine Commits oder Pushes ohne Auftrag.
 
 ## Start und Test
 
-- Start: `node --env-file-if-exists=.env server.js` (oder `npm start`), dann http://127.0.0.1:5175
-- Tests: `node --test` (oder `npm test`)
+- Lokale Vorschau: `node server.js` (oder `npm start`), dann http://127.0.0.1:5175 (`PORT`, `HOST` überschreibbar).
+- Tests: `node --test` (oder `npm test`). `test/rules.test.js` prüft die Regeln oben (CSP, kein innerHTML,
+  fill() statt replaceChildren, reine Kernmodule, keine Keys, keine Abhängigkeiten), `test/foods.test.js` die Lebensmitteltabelle.
 
 ## Dateien
 
@@ -90,7 +89,7 @@ public/js/api.js, store.js, ai.js   lokale API über localStorage, KI direkt aus
 public/js/core/*.js        reine Logik: macros, foodmatch, targets, shopping, weight, radar, suggest, diary, plan, starter
 public/js/views/*.js       heute, rechner, rezepte, plan (Reiter in Rezepte), einkauf, ich (Container), gewicht, profil, einstellungen
 public/data/foods.json     Lebensmitteltabelle;  public/data/recipes.json  30 Starter-Rezepte (nur lesbar)
-public/sw.js               Service Worker (Cache makrokueche-v3, volle Dateiliste; test/pwa.test.js hält sie aktuell)
+public/sw.js               Service Worker (Cache-Name `makrokueche-vN`, volle Dateiliste; test/pwa.test.js hält beides aktuell)
 public/manifest.webmanifest, public/icon.svg, public/icons/*.png   PWA; PNGs erzeugt von scripts/make-icons.mjs
 test/*.test.js             node:test
 ```
@@ -122,7 +121,8 @@ Ingredient = {
   note: ""                          // optional, z. B. "KI-Schätzung, kcal korrigiert"
 }
 
-Recipe  = { id, name, portions, ingredients: Ingredient[], createdAt }   // id: crypto.randomUUID()
+Recipe  = { id, name, portions, ingredients: Ingredient[], createdAt,   // id: crypto.randomUUID()
+            steps?, minutes?, slot?, origin? }                     // optional seit Maison Noir
 Profile = { sex: "w"|"m", age, heightCm, weightKg,
             activity: "sitzend"|"leicht"|"aktiv"|"sehr-aktiv",
             goal: "abnehmen"|"halten"|"aufbauen",
@@ -132,26 +132,32 @@ WeightEntry = { date: "YYYY-MM-DD", kg }                  // ein Eintrag je Datu
 Shopping = { selections: [{ recipeId, portions }],        // welche Rezepte, wie viele Portionen
              manual: [{ id, text, checked }],             // freie Einträge
              checked: { [key]: true } }                   // abgehakte berechnete Einträge
-State = { profile: Profile|null, weights: WeightEntry[], recipes: Recipe[], shopping: Shopping }
+State = { profile: Profile|null, weights: WeightEntry[], recipes: Recipe[], shopping: Shopping,
+          diary, plan, prefs }                              // v2-Felder siehe "Maison Noir"
 ```
 
-## API (alles JSON)
+## Lokale API (`public/js/api.js`)
 
-| Methode | Pfad | Body | Antwort |
-|---|---|---|---|
-| GET | /api/health | | `{ ok: true, ai: { gemini: bool, openrouter: bool } }` (nur ob Key gesetzt ist) |
-| GET | /api/state | | `State` |
-| PUT | /api/profile | `Profile` | `Profile` |
-| PUT | /api/weights/:date | `{ kg }` | `WeightEntry[]` (sortiert nach Datum) |
-| DELETE | /api/weights/:date | | `WeightEntry[]` |
-| POST | /api/recipes | `{ name, portions, ingredients }` | `Recipe` |
-| PUT | /api/recipes/:id | `{ name, portions, ingredients }` | `Recipe` |
-| DELETE | /api/recipes/:id | | `{ ok: true }` |
-| PUT | /api/shopping | `Shopping` | `Shopping` |
-| POST | /api/ai/parse | `{ text }` | `{ ingredients: Ingredient[], provider: "gemini"|"openrouter"|"lokal", warnings: string[] }` |
+`api = createApi()`; alle Methoden sind `async` und reichen an `store.js` bzw. `ai.js` durch. Ungültige
+Eingaben werfen `Error` mit deutschem Klartext. Maßgeblich ist der Code, die Tabelle nennt die Kernmethoden.
 
-Fehler: `{ error: "deutscher Klartext" }` mit passendem Status (400 ungültige Eingabe, 404, 413 Body
-über 100 kB, 429 zu viele KI-Anfragen, 500).
+| Methode | Antwort |
+|---|---|
+| `health()` | `{ ok: true, ai: { gemini: bool, openrouter: bool } }` (nur ob ein Key gesetzt ist) |
+| `getState()` | `State` |
+| `saveProfile(p)` | `Profile` |
+| `setWeight(date, kg)`, `deleteWeight(date)` | `WeightEntry[]` (sortiert nach Datum) |
+| `createRecipe(r)`, `updateRecipe(id, r)` | `Recipe` (`r = { name, portions, ingredients, … }`) |
+| `deleteRecipe(id)` | `{ ok: true }`, räumt den Wochenplan auf |
+| `saveShopping(s)` | `Shopping` |
+| `addDiaryEntry(date, entry)`, `deleteDiaryEntry(date, id)` | Tagebuch des Tages |
+| `setPlanItem(date, slot, item)`, `savePrefs(partial)` | Plan des Tages bzw. Prefs |
+| `getSettings()`, `saveSettings(s)` | `Settings` (Keys nur im Browser) |
+| `exportData()`, `importData(obj)` | Export-Objekt bzw. neuer State |
+| `parseIngredients(text)` | `{ ingredients: Ingredient[], provider: "gemini"|"openrouter"|"lokal", warnings: string[] }` |
+
+`parseIngredients`: Text 1 bis 2000 Zeichen, höchstens 20 KI-Anfragen je Minute, sonst `Error`.
+`foods.json` wird beim ersten Aufruf einmal geladen.
 
 ## Kernmodule (`public/js/core/`, reine ES-Module, keine DOM- oder Node-APIs)
 
@@ -230,7 +236,7 @@ weightStats(entries, profile)          // → { start, current, change, bmi, wee
   werden zuerst die Kohlenhydrate gekürzt (nicht unter 0), dann Warnung.
 - Alle Gramm auf ganze Zahlen, kcal auf 10 runden. `perMeal` = Tageswerte / `profile.meals`.
 
-## KI-Kette (`server/ai.js`)
+## KI-Kette (`public/js/ai.js`, läuft im Browser)
 
 Reihenfolge: Gemini → OpenRouter → lokaler Parser (`parseIngredientsLocal`). Jeder Anbieter mit 20 s Timeout.
 Fehlt ein Key, wird der Anbieter übersprungen. Scheitern beide, antwortet der lokale Parser mit
@@ -243,7 +249,7 @@ Die KI bekommt: Anweisung, die Liste `id|name` aller Foods, den Zutatentext. Sie
 ```
 
 `foodId` ist eine id aus der Liste oder `""`. Die Nährwerte sind ihre Schätzung je 100 g.
-Der Server vertraut der KI nur bei Name, Gramm und Zuordnung:
+`ai.js` vertraut der KI nur bei Name, Gramm und Zuordnung:
 
 - gültige `foodId` → `per100` aus foods.json, `source: "db"`.
 - sonst zuerst `findFood(name)` versuchen, erst dann KI-Schätzung durch `checkPer100`, `source: "ai"`,
@@ -254,10 +260,11 @@ Gemini (Stand 11/2026, Interactions API):
 
 ```
 POST https://generativelanguage.googleapis.com/v1beta/interactions
-Header: x-goog-api-key: <key>, Content-Type: application/json, Api-Revision: 2026-05-20
+Header: x-goog-api-key: <key>, Content-Type: application/json   (kein Api-Revision, CORS)
 Body:   { "model": GEMINI_MODEL, "input": "<Anweisung + Liste + Text>",
           "response_format": { "type": "text", "mime_type": "application/json", "schema": <JSON-Schema> } }
 Antwort: { "steps": [ ..., { "type": "model_output", "content": [ { "type": "text", "text": "<JSON>" } ] } ] }
+         (tolerant: sonst outputs[] bzw. output_text)
 ```
 
 OpenRouter:
@@ -271,19 +278,19 @@ Body:   { "model": OPENROUTER_MODEL, "messages": [ { "role": "user", "content": 
 Antwort: choices[0].message.content (JSON, eventuell in ```-Zaun oder mit Vortext: erstes {...} herausziehen)
 ```
 
-Umgebungsvariablen: `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `GEMINI_MODEL` (Standard `gemini-3.8-flash`),
-`OPENROUTER_MODEL` (Standard `openrouter/free`), `PORT` (5175), `HOST` (127.0.0.1).
+Keys und Modelle kommen aus den Einstellungen (`Settings`): `geminiKey`, `openrouterKey`, `geminiModel`
+(Standard `gemini-3.8-flash`), `openrouterModel` (Standard `openrouter/free`). `api.js` reicht sie intern als
+`env`-Objekt an `ai.js` weiter; es gibt keine Umgebungsvariablen für die KI. Timeout je Anbieter 20 s.
 
 ## Frontend-Vertrag
 
-- Hash-Routen: `#/rechner` (Start), `#/rezepte`, `#/einkauf`, `#/gewicht`, `#/profil`.
+- Hash-Routen: siehe "Maison Noir" (Start `#/heute`).
 - Jede Ansicht: `export async function render(root, ctx)`. `root` ist leer und gehört der Ansicht.
-- `ctx = { state, foods, targets, api, navigate(hash), refresh(), toast(text, kind) }`
-  - `state`: letzter Stand von `/api/state`, `foods`: Food[], `targets`: `calcTargets(profile)` oder null.
+- `ctx = { state, foods, targets, api, navigate(hash), refresh(), toast(text, kind), sub, setSub, today,
+  prefs, starters, applyTheme, install, embedded }`
+  - `state`: letzter Stand von `api.getState()`, `foods`: Food[], `targets`: `calcTargets(profile)` oder null.
   - `refresh()`: lädt State neu und rendert die aktuelle Ansicht neu.
   - `kind`: "ok" | "warn" | "error".
-- `ui.js`: `h(tag, attrs, ...children)`, `fmt(n, digits = 0)`, `fmtKg(n)`, `todayISO()`, `formatDate(iso)`.
-- `api.js`: `api.health()`, `api.getState()`, `api.saveProfile(p)`, `api.setWeight(date, kg)`,
-  `api.deleteWeight(date)`, `api.createRecipe(r)`, `api.updateRecipe(id, r)`, `api.deleteRecipe(id)`,
-  `api.saveShopping(s)`, `api.parseIngredients(text)`. Fehler werfen `Error` mit dem deutschen Text aus `error`.
+- `ui.js`: `h(tag, attrs, ...children)`, `fill(el, ...children)`, `fmt(n, digits = 0)`, `fmtKg(n)`, `todayISO()`,
+  `formatDate(iso)` und die Bausteine aus der Dateiliste.
 - CSS-Klassen stehen in `public/css/app.css` (Kommentarblock am Dateianfang listet alle Bausteine).
