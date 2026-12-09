@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ruehrei-speck",
+    "name": "Rührei mit Speck",
+    "slot": "fruehstueck",
+    "minutes": 10,
+    "portions": 1,
+    "ingredients": [{ "foodId": "ei", "grams": 180 }, { "foodId": "bacon", "grams": 45 }, { "foodId": "butter", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Bacon in der Pfanne knusprig braten und herausnehmen.", "Eier mit Salz verquirlen und bei niedriger Hitze in das Bratfett geben.", "Unter Rühren stocken lassen und mit dem Speck servieren."],
+    "styles": ["carnivore", "keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "spiegelei-schinken",
+    "name": "Spiegelei mit Schinken",
+    "slot": "fruehstueck",
+    "minutes": 8,
+    "portions": 1,
+    "ingredients": [{ "foodId": "ei", "grams": 120 }, { "foodId": "kochschinken", "grams": 40 }, { "foodId": "butter", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Schinkenscheiben in einer Pfanne kurz anbraten und herausnehmen.", "Butter in die Pfanne geben und die Eier hineinschlagen.", "Bei mittlerer Hitze braten, bis das Eiweiß fest ist, und mit Salz servieren."],
+    "styles": ["carnivore", "keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "lachs-ruehrei",
+    "name": "Lachs-Rührei",
+    "slot": "fruehstueck",
+    "minutes": 10,
+    "portions": 1,
+    "ingredients": [{ "foodId": "ei", "grams": 180 }, { "foodId": "raeucherlachs", "grams": 50 }, { "foodId": "butter", "grams": 10 }],
+    "steps": ["Räucherlachs in grobe Streifen schneiden.", "Eier verquirlen und in der Butter bei niedriger Hitze stocken lassen.", "Lachs unterheben und sofort servieren."],
+    "styles": ["carnivore", "keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "avocado-ei-toast",
+    "name": "Avocado-Ei-Toast",
+    "slot": "fruehstueck",
+    "minutes": 12,
+    "portions": 1,
+    "ingredients": [{ "foodId": "vollkornbrot", "grams": 60 }, { "foodId": "avocado", "grams": 80 }, { "foodId": "ei", "grams": 120 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Vollkornbrot toasten.", "Avocado mit einer Gabel zerdrücken und salzen.", "Eier in einer Pfanne braten und auf dem Brot mit der Avocado anrichten."],
+    "styles": ["primal", "ausgewogen"]
+  },
+  {
+    "id": "skyr-heidelbeer-bowl",
+    "name": "Skyr-Heidelbeer-Bowl",
+    "slot": "fruehstueck",
+    "minutes": 5,
+    "portions": 1,
+    "ingredients": [{ "foodId": "skyr", "grams": 250 }, { "foodId": "heidelbeeren", "grams": 80 }, { "foodId": "mandeln", "grams": 15 }],
+    "steps": ["Skyr in eine Schale geben.", "Heidelbeeren waschen und darauf verteilen.", "Mandeln grob hacken und darüberstreuen."],
+    "styles": ["low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "chia-pudding-himbeer",
+    "name": "Chia-Pudding mit Himbeeren",
+    "slot": "fruehstueck",
+    "minutes": 10,
+    "portions": 1,
+    "ingredients": [{ "foodId": "chiasamen", "grams": 30 }, { "foodId": "mandeldrink", "grams": 200 }, { "foodId": "himbeeren", "grams": 80 }],
+    "steps": ["Chiasamen mit dem Mandeldrink verrühren.", "Mindestens zwei Stunden im Kühlschrank quellen lassen.", "Mit den Himbeeren servieren."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "spinat-feta-omelett",
+    "name": "Spinat-Feta-Omelett",
+    "slot": "fruehstueck",
+    "minutes": 12,
+    "portions": 1,
+    "ingredients": [{ "foodId": "ei", "grams": 180 }, { "foodId": "spinat", "grams": 100 }, { "foodId": "feta", "grams": 30 }, { "foodId": "butter", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Spinat in Butter zusammenfallen lassen.", "Eier verquirlen, salzen und in die Pfanne geben.", "Feta darüberbröckeln und das Omelett falten."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "quark-nuss-bowl",
+    "name": "Quark-Nuss-Bowl",
+    "slot": "fruehstueck",
+    "minutes": 6,
+    "portions": 1,
+    "ingredients": [{ "foodId": "magerquark", "grams": 250 }, { "foodId": "walnuesse", "grams": 20 }, { "foodId": "erdbeeren", "grams": 80 }],
+    "steps": ["Quark in eine Schale geben.", "Erdbeeren waschen und in Stücke schneiden.", "Walnüsse grob hacken und mit den Erdbeeren auf dem Quark verteilen."],
+    "styles": ["low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "haehnchen-brokkoli",
+    "name": "Hähnchen mit Brokkoli",
+    "slot": "mittag",
+    "minutes": 25,
+    "portions": 2,
+    "ingredients": [{ "foodId": "haehnchenbrust", "grams": 300 }, { "foodId": "brokkoli", "grams": 300 }, { "foodId": "olivenoel", "grams": 10 }, { "foodId": "knoblauch", "grams": 5 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Hähnchenbrust salzen und im Olivenöl von beiden Seiten braten.", "Brokkoli in Röschen teilen und mit dem Knoblauch in der Pfanne dünsten.", "Hähnchen in Scheiben schneiden und mit dem Brokkoli servieren."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "rinderhack-paprika-pfanne",
+    "name": "Rinderhack-Paprika-Pfanne",
+    "slot": "mittag",
+    "minutes": 20,
+    "portions": 2,
+    "ingredients": [{ "foodId": "rinderhack", "grams": 300 }, { "foodId": "paprika-rot", "grams": 150 }, { "foodId": "zwiebel", "grams": 80 }, { "foodId": "tomatenmark", "grams": 20 }, { "foodId": "olivenoel", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Zwiebel würfeln und im Olivenöl glasig dünsten.", "Hack krümelig anbraten, dann Paprika und Tomatenmark dazugeben.", "Ein paar Minuten weiterbraten und mit Salz abschmecken."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "lachs-spargel-kartoffeln",
+    "name": "Lachs mit Spargel und Kartoffeln",
+    "slot": "mittag",
+    "minutes": 30,
+    "portions": 2,
+    "ingredients": [{ "foodId": "lachs", "grams": 300 }, { "foodId": "spargel", "grams": 300 }, { "foodId": "kartoffel-gekocht", "grams": 400 }, { "foodId": "butter", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Kartoffeln in Salzwasser garen, abgießen und mit etwas Butter schwenken.", "Spargel schälen und 8 bis 10 Minuten dünsten.", "Lachs salzen, im Ofen bei 180 Grad etwa 12 Minuten garen und mit Spargel und Kartoffeln servieren."],
+    "styles": ["primal", "ausgewogen"]
+  },
+  {
+    "id": "pute-gemuese-pfanne",
+    "name": "Puten-Gemüse-Pfanne",
+    "slot": "mittag",
+    "minutes": 20,
+    "portions": 2,
+    "ingredients": [{ "foodId": "putenbrust", "grams": 300 }, { "foodId": "zucchini", "grams": 200 }, { "foodId": "paprika-rot", "grams": 150 }, { "foodId": "olivenoel", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Putenbrust in Streifen schneiden und im Olivenöl kräftig anbraten.", "Zucchini und Paprika in Stücke schneiden und dazugeben.", "Alles zusammen fünf Minuten braten und mit Salz abschmecken."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "thunfisch-eier-salat",
+    "name": "Thunfisch-Eier-Salat",
+    "slot": "mittag",
+    "minutes": 15,
+    "portions": 2,
+    "ingredients": [{ "foodId": "thunfisch-dose-oel", "grams": 130 }, { "foodId": "eisbergsalat", "grams": 150 }, { "foodId": "ei", "grams": 120 }, { "foodId": "tomate", "grams": 100 }, { "foodId": "gurke", "grams": 100 }, { "foodId": "olivenoel", "grams": 10 }],
+    "steps": ["Eier neun Minuten kochen, abschrecken und pellen.", "Salat waschen, Tomate und Gurke in Stücke schneiden.", "Alles mit dem abgetropften Thunfisch und dem Olivenöl mischen."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "linsen-dal-tofu",
+    "name": "Linsen-Dal mit Tofu",
+    "slot": "mittag",
+    "minutes": 30,
+    "portions": 2,
+    "ingredients": [{ "foodId": "linsen-roh", "grams": 120 }, { "foodId": "tofu-natur", "grams": 150 }, { "foodId": "tomatenmark", "grams": 20 }, { "foodId": "zwiebel", "grams": 60 }, { "foodId": "olivenoel", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Zwiebel würfeln und im Olivenöl glasig dünsten.", "Linsen und Tomatenmark mit Wasser aufkochen und 20 Minuten köcheln.", "Tofu würfeln, unterheben und mit Salz abschmecken."],
+    "styles": ["primal", "ausgewogen"]
+  },
+  {
+    "id": "burger-ohne-broetchen",
+    "name": "Burger ohne Brötchen",
+    "slot": "mittag",
+    "minutes": 20,
+    "portions": 2,
+    "ingredients": [{ "foodId": "rinderhack", "grams": 300 }, { "foodId": "gouda", "grams": 50 }, { "foodId": "bacon", "grams": 30 }, { "foodId": "butterschmalz", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Hack mit Salz verkneten und zwei flache Patties formen.", "Bacon in einer Pfanne knusprig braten.", "Patties im Butterschmalz braten, mit Gouda belegen und mit dem Bacon servieren."],
+    "styles": ["carnivore", "keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "garnelen-butter",
+    "name": "Garnelen in Butter",
+    "slot": "mittag",
+    "minutes": 10,
+    "portions": 2,
+    "ingredients": [{ "foodId": "garnelen", "grams": 250 }, { "foodId": "butter", "grams": 20 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Garnelen trocken tupfen und salzen.", "Butter in der Pfanne schmelzen lassen.", "Garnelen darin zwei bis drei Minuten braten, bis sie rosa sind."],
+    "styles": ["carnivore", "keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "rumpsteak-butter",
+    "name": "Rumpsteak mit Butter",
+    "slot": "abend",
+    "minutes": 15,
+    "portions": 2,
+    "ingredients": [{ "foodId": "rumpsteak", "grams": 300 }, { "foodId": "butter", "grams": 20 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Steak rechtzeitig aus dem Kühlschrank nehmen und salzen.", "In einer heißen Pfanne je Seite zwei bis drei Minuten braten.", "Mit der Butter übergießen und kurz ruhen lassen."],
+    "styles": ["carnivore", "keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "forelle-butter",
+    "name": "Forelle in Butter",
+    "slot": "abend",
+    "minutes": 20,
+    "portions": 2,
+    "ingredients": [{ "foodId": "forelle", "grams": 400 }, { "foodId": "butter", "grams": 20 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Forellen innen und außen salzen.", "In Butter bei mittlerer Hitze je Seite vier bis fünf Minuten braten.", "Mit der Bratbutter übergießen und sofort servieren."],
+    "styles": ["carnivore", "keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "schweinefilet-kuerbis",
+    "name": "Schweinefilet mit Ofen-Kürbis",
+    "slot": "abend",
+    "minutes": 35,
+    "portions": 2,
+    "ingredients": [{ "foodId": "schweinefilet", "grams": 300 }, { "foodId": "kuerbis-hokkaido", "grams": 300 }, { "foodId": "olivenoel", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Kürbis waschen, in Spalten schneiden und mit Olivenöl und Salz bei 200 Grad etwa 25 Minuten backen.", "Schweinefilet salzen und in einer Pfanne rundum braten.", "Filet fünf Minuten ruhen lassen, in Scheiben schneiden und mit dem Kürbis servieren."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "garnelen-zucchini-pfanne",
+    "name": "Garnelen-Zucchini-Pfanne",
+    "slot": "abend",
+    "minutes": 15,
+    "portions": 2,
+    "ingredients": [{ "foodId": "garnelen", "grams": 250 }, { "foodId": "zucchini", "grams": 250 }, { "foodId": "knoblauch", "grams": 5 }, { "foodId": "olivenoel", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Zucchini in Scheiben schneiden und im Olivenöl goldbraun braten.", "Knoblauch fein hacken und mit den Garnelen kurz mitbraten.", "Mit Salz abschmecken und sofort servieren."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "putenhack-blumenkohl",
+    "name": "Putenhack mit Blumenkohl-Reis",
+    "slot": "abend",
+    "minutes": 25,
+    "portions": 2,
+    "ingredients": [{ "foodId": "putenhack", "grams": 300 }, { "foodId": "blumenkohl", "grams": 400 }, { "foodId": "zwiebel", "grams": 60 }, { "foodId": "olivenoel", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Blumenkohl fein raspeln oder hacken.", "Zwiebel würfeln, im Olivenöl mit dem Putenhack krümelig braten.", "Blumenkohl dazugeben, fünf Minuten mitgaren und salzen."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "rinderhueftsteak-champignons",
+    "name": "Rinderhüftsteak mit Champignons",
+    "slot": "abend",
+    "minutes": 20,
+    "portions": 2,
+    "ingredients": [{ "foodId": "rinderhueftsteak", "grams": 300 }, { "foodId": "champignons", "grams": 200 }, { "foodId": "butter", "grams": 15 }, { "foodId": "knoblauch", "grams": 5 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Champignons putzen, vierteln und in Butter goldbraun braten.", "Knoblauch fein hacken und kurz mitbraten.", "Steak salzen, scharf anbraten und mit den Champignons servieren."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "haehnchen-suesskartoffel",
+    "name": "Hähnchenschenkel mit Süßkartoffel",
+    "slot": "abend",
+    "minutes": 45,
+    "portions": 2,
+    "ingredients": [{ "foodId": "haehnchenschenkel", "grams": 400 }, { "foodId": "suesskartoffel", "grams": 400 }, { "foodId": "olivenoel", "grams": 10 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Süßkartoffeln schälen, würfeln und mit Olivenöl bei 200 Grad 30 Minuten vorbacken.", "Hähnchenschenkel salzen und zu den Kartoffeln auf das Blech legen.", "Alles weitere 15 Minuten backen, bis das Fleisch durch ist."],
+    "styles": ["primal", "ausgewogen"]
+  },
+  {
+    "id": "schweinebauch-sauerkraut",
+    "name": "Schweinebauch mit Sauerkraut",
+    "slot": "abend",
+    "minutes": 50,
+    "portions": 2,
+    "ingredients": [{ "foodId": "schweinebauch", "grams": 300 }, { "foodId": "sauerkraut", "grams": 200 }, { "foodId": "salz", "grams": 5 }],
+    "steps": ["Schweinebauch salzen und im Ofen bei 180 Grad etwa 45 Minuten knusprig garen.", "Sauerkraut in einem Topf kurz erwärmen.", "Fleisch in Scheiben schneiden und mit dem warmen Sauerkraut servieren."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "salami-gouda-roellchen",
+    "name": "Salami-Gouda-Röllchen",
+    "slot": "snack",
+    "minutes": 5,
+    "portions": 1,
+    "ingredients": [{ "foodId": "salami", "grams": 60 }, { "foodId": "gouda", "grams": 40 }],
+    "steps": ["Gouda in dünne Streifen schneiden.", "Salamischeiben mit dem Käse belegen.", "Aufrollen und mit einem Zahnstocher fixieren."],
+    "styles": ["carnivore", "keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "parmesan-chips",
+    "name": "Parmesan-Chips",
+    "slot": "snack",
+    "minutes": 10,
+    "portions": 1,
+    "ingredients": [{ "foodId": "parmesan", "grams": 60 }],
+    "steps": ["Ofen auf 200 Grad vorheizen.", "Parmesan in kleinen Häufchen auf Backpapier verteilen.", "Etwa sechs Minuten backen, bis die Ränder goldbraun sind, und abkühlen lassen."],
+    "styles": ["carnivore", "keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "schinken-frischkaese-roellchen",
+    "name": "Schinken-Frischkäse-Röllchen",
+    "slot": "snack",
+    "minutes": 5,
+    "portions": 1,
+    "ingredients": [{ "foodId": "kochschinken", "grams": 60 }, { "foodId": "frischkaese", "grams": 60 }],
+    "steps": ["Schinkenscheiben flach auslegen.", "Frischkäse daraufstreichen.", "Eng aufrollen und in Stücke schneiden."],
+    "styles": ["carnivore", "keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "halloumi-gurken-spiesse",
+    "name": "Halloumi-Gurken-Spieße",
+    "slot": "snack",
+    "minutes": 10,
+    "portions": 1,
+    "ingredients": [{ "foodId": "halloumi", "grams": 120 }, { "foodId": "gurke", "grams": 100 }],
+    "steps": ["Halloumi in Würfel schneiden und in einer trockenen Pfanne braten.", "Gurke in Scheiben schneiden.", "Abwechselnd auf Holzspieße stecken und servieren."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "schoko-mandel-snack",
+    "name": "Mandeln mit Zartbitterschokolade",
+    "slot": "snack",
+    "minutes": 5,
+    "portions": 1,
+    "ingredients": [{ "foodId": "mandeln", "grams": 30 }, { "foodId": "zartbitterschokolade-85", "grams": 15 }],
+    "steps": ["Schokolade grob hacken.", "Mandeln ohne Fett in einer Pfanne kurz anrösten.", "Mit der Schokolade mischen und abkühlen lassen."],
+    "styles": ["keto", "low-carb", "primal", "ausgewogen"]
+  },
+  {
+    "id": "apfel-mandelmus",
+    "name": "Apfel mit Mandelmus",
+    "slot": "snack",
+    "minutes": 5,
+    "portions": 1,
+    "ingredients": [{ "foodId": "apfel", "grams": 150 }, { "foodId": "mandelmus", "grams": 20 }],
+    "steps": ["Apfel waschen und in Spalten schneiden.", "Mandelmus in eine kleine Schale geben.", "Apfelspalten zum Eintunken dazu servieren."],
+    "styles": ["low-carb", "primal", "ausgewogen"]
+  }
+]

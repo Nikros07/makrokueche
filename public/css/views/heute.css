@@ -1,0 +1,19 @@
+/* Ansicht „Heute“ – nur Ergänzungen */
+.heute-datenav { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.heute-hero-grid { display: grid; gap: 8px; grid-template-columns: 1fr; align-items: center; justify-items: center; }
+.heute-ring { width: min(180px, 60%); }
+.heute-radar { width: 100%; max-width: 360px; }
+.heute-bars { display: grid; gap: 12px; margin-top: 12px; }
+.heute-bar { display: grid; gap: 4px; font-size: 0.9rem; }
+.heute-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+.heute-weight { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.heute-choice { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--border); color: inherit; font: inherit; min-height: 48px; cursor: pointer; }
+.heute-fillers { margin: 14px 0; }
+.heute-pick { display: grid; gap: 12px; padding: 8px 0; }
+.heute-add { min-height: 220px; }
+.heute-entry-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.heute-kcal { font-size: 0.9rem; font-family: var(--font-ui); }
+@media (min-width: 700px) {
+  .heute-hero-grid { grid-template-columns: 180px 1fr; justify-items: stretch; }
+  .heute-radar { justify-self: center; }
+}

@@ -1,37 +1,42 @@
-// Einstieg: lädt Daten, Hash-Router, Navigation, ctx für die Ansichten.
+// Einstieg: lädt Daten, Hash-Router, Navigation, Theme, Installation, ctx für die Ansichten.
 import { api } from './api.js';
-import { h, toast } from './ui.js';
+import { h, fill, toast, icon, todayISO } from './ui.js';
 import { calcTargets } from './core/targets.js';
 
 const ROUTES = [
-  { id: 'rechner', label: 'Rechner', icon: ['M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z', 'M8 7h8', 'M8 12h2', 'M14 12h2', 'M8 16h2', 'M14 16h2'] },
-  { id: 'rezepte', label: 'Rezepte', icon: ['M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z', 'M5 17a3 3 0 0 1 3-3h11', 'M9 8h6'] },
-  { id: 'einkauf', label: 'Einkauf', icon: ['M4 5h2l2 10h9l2-7H7', 'M9 20h.01', 'M17 20h.01'] },
-  { id: 'gewicht', label: 'Gewicht', icon: ['M4 19V5', 'M4 19h16', 'M7 15l4-4 3 3 5-6'] },
-  { id: 'profil', label: 'Profil', icon: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6'] },
+  { id: 'heute', label: 'Heute', icon: 'heute' },
+  { id: 'rechner', label: 'Rechner', icon: 'rechner' },
+  { id: 'rezepte', label: 'Rezepte', icon: 'rezepte' },
+  { id: 'einkauf', label: 'Einkauf', icon: 'einkauf' },
+  { id: 'ich', label: 'Ich', icon: 'ich' },
 ];
-const DEFAULT_ROUTE = 'rechner';
+const DEFAULT_ROUTE = 'heute';
+const ALIASES = { gewicht: 'ich/gewicht', profil: 'ich/profil', plan: 'rezepte/plan' };
+const THEME_COLORS = { nacht: '#0a0a0c', elfenbein: '#f6f1e6' };
 
 const appEl = document.getElementById('app');
-const data = { state: null, foods: [], health: null };
+const data = { state: null, foods: [], starters: [], health: null };
 let viewEl = null;
 let navEls = [];
 let renderSeq = 0;
+let deferredPrompt = null;
 
-function icon(paths) {
-  return h('svg', { viewBox: '0 0 24 24', 'aria-hidden': 'true', focusable: 'false' },
-    ...paths.map((d) => h('path', { d })));
-}
-
-function currentRoute() {
-  const id = (location.hash.replace(/^#\/?/, '').split('?')[0] || '').trim();
-  return ROUTES.some((r) => r.id === id) ? id : null;
+function parseHash() {
+  const raw = (location.hash.replace(/^#\/?/, '').split('?')[0] || '').trim();
+  const [route = '', ...rest] = raw.split('/');
+  const sub = rest.join('/') || null;
+  return { route, sub };
 }
 
 function navigate(hash) {
   const target = hash.startsWith('#') ? hash : `#/${hash.replace(/^\//, '')}`;
   if (location.hash === target) renderCurrent();
   else location.hash = target;
+}
+
+function setSub(sub) {
+  const { route } = parseHash();
+  navigate(sub ? `#/${route}/${sub}` : `#/${route}`);
 }
 
 function aiLabel() {
@@ -41,7 +46,7 @@ function aiLabel() {
 
 function buildNav() {
   const mk = () => h('nav', { class: 'nav', 'aria-label': 'Hauptnavigation' },
-    ...ROUTES.map((r) => h('a', { href: `#/${r.id}`, dataset: { route: r.id } }, icon(r.icon), h('span', null, r.label))));
+    ...ROUTES.map((r) => h('a', { href: `#/${r.id}`, dataset: { route: r.id } }, icon(r.icon, 22), h('span', null, r.label))));
   const bottom = mk();
   const side = mk();
   navEls = [...bottom.querySelectorAll('a'), ...side.querySelectorAll('a')];
@@ -53,15 +58,15 @@ function aiBadge() {
   return h('span', { class: ['ai-status', on && 'on'], title: 'Status der KI-Zutatenerkennung' }, text);
 }
 
-const logo = () => h('svg', { viewBox: '0 0 512 512', 'aria-hidden': 'true' },
-  h('rect', { width: 512, height: 512, rx: 96, fill: '#2c5f48' }),
-  h('path', { d: 'M126 250H386A130 130 0 0 1 126 250Z', fill: '#f7f1e5' }),
-  h('path', { d: 'M196 190C176 150 216 130 206 90M256 190C236 150 276 130 266 90M316 190C296 150 336 130 326 90', fill: 'none', stroke: '#f7f1e5', 'stroke-width': 22, 'stroke-linecap': 'round' }));
+const logo = () => h('svg', { viewBox: '0 0 512 512', width: 28, height: 28, 'aria-hidden': 'true', focusable: 'false' },
+  h('rect', { x: 16, y: 16, width: 480, height: 480, rx: 120, fill: 'none', stroke: 'currentColor', 'stroke-width': 14 }),
+  h('path', { d: 'M126 270H386A130 130 0 0 1 126 270Z', fill: 'currentColor' }),
+  h('path', { d: 'M196 210C176 170 216 150 206 110M256 210C236 170 276 150 266 110M316 210C296 170 336 150 326 110', fill: 'none', stroke: 'currentColor', 'stroke-width': 20, 'stroke-linecap': 'round' }));
 
 function buildShell() {
   const { bottom, side } = buildNav();
   viewEl = h('main', { id: 'view', tabindex: '-1' });
-  appEl.replaceChildren(
+  fill(appEl,
     h('aside', { class: 'sidebar' }, h('div', { class: 'brand' }, logo(), 'Makroküche'), side, aiBadge()),
     h('div', null,
       h('div', { class: 'topbar' }, h('div', { class: 'brand' }, logo(), 'Makroküche'), aiBadge()),
@@ -84,21 +89,65 @@ function errorCard(message) {
       h('button', { class: 'btn btn-primary', type: 'button', onclick: () => location.reload() }, 'Neu laden')));
 }
 
-function makeCtx() {
-  const targets = data.state && data.state.profile ? calcTargets(data.state.profile) : null;
-  return { state: data.state, foods: data.foods, targets, api, navigate, refresh, toast };
+function applyTheme(theme) {
+  const t = theme === 'elfenbein' || theme === 'auto' ? theme : 'nacht';
+  const root = document.documentElement;
+  if (t === 'auto') root.removeAttribute('data-theme');
+  else root.setAttribute('data-theme', t);
+  try { localStorage.setItem('makrokueche.theme', t); } catch { /* Speicher gesperrt */ }
+  const light = t === 'elfenbein' || (t === 'auto' && window.matchMedia('(prefers-color-scheme: light)').matches);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', light ? THEME_COLORS.elfenbein : THEME_COLORS.nacht);
+}
+
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+const install = {
+  get canPrompt() { return deferredPrompt !== null; },
+  get isIos() { return isIos(); },
+  get isStandalone() { return isStandalone(); },
+  async prompt() {
+    if (!deferredPrompt) return 'unavailable';
+    const p = deferredPrompt;
+    deferredPrompt = null;
+    try {
+      await p.prompt();
+      const choice = await p.userChoice;
+      return choice && choice.outcome === 'accepted' ? 'accepted' : 'dismissed';
+    } catch {
+      return 'unavailable';
+    }
+  },
+};
+
+function makeCtx(sub) {
+  const state = data.state;
+  const targets = state && state.profile ? calcTargets(state.profile) : null;
+  return {
+    state, foods: data.foods, targets, api, navigate, refresh, toast,
+    sub, setSub, today: todayISO(), prefs: state ? state.prefs : null,
+    starters: data.starters, applyTheme, install,
+  };
 }
 
 async function renderCurrent() {
   if (!viewEl) return;
-  let route = currentRoute();
-  if (!route) {
+  let { route, sub } = parseHash();
+  if (ALIASES[route]) {
+    const target = ALIASES[route];
+    history.replaceState(null, '', `#/${target}`);
+    [route, sub = null] = target.split('/');
+  }
+  if (!ROUTES.some((r) => r.id === route)) {
     route = DEFAULT_ROUTE;
+    sub = null;
     history.replaceState(null, '', `#/${route}`);
   }
-  if (!data.state.profile && route !== 'profil') {
-    route = 'profil';
-    history.replaceState(null, '', '#/profil');
+  if (!data.state.profile && !(route === 'ich' && sub === 'profil')) {
+    route = 'ich';
+    sub = 'profil';
+    history.replaceState(null, '', '#/ich/profil');
   }
   markActive(route);
   const seq = ++renderSeq;
@@ -106,13 +155,22 @@ async function renderCurrent() {
   try {
     const mod = await import(`./views/${route}.js`);
     if (seq !== renderSeq) return;
-    viewEl.replaceChildren(root);
-    await mod.render(root, makeCtx());
+    fill(viewEl, root);
+    await mod.render(root, makeCtx(sub));
     if (seq === renderSeq) window.scrollTo(0, 0);
   } catch (err) {
     if (seq !== renderSeq) return;
-    viewEl.replaceChildren(errorCard(`Die Ansicht konnte nicht geladen werden: ${err.message}`));
+    fill(viewEl, errorCard(`Die Ansicht konnte nicht geladen werden: ${err.message}`));
   }
+  removeSplash();
+}
+
+function removeSplash() {
+  const el = document.getElementById('splash');
+  if (!el) return;
+  el.style.transition = 'opacity .4s';
+  el.style.opacity = '0';
+  setTimeout(() => el.remove(), 450);
 }
 
 function updateAiStatus() {
@@ -135,33 +193,51 @@ async function refresh() {
 }
 
 async function loadData() {
-  const [state, foodsRes, health] = await Promise.all([
+  const [state, foodsRes, starters, health] = await Promise.all([
     api.getState(),
     fetch('data/foods.json').then((r) => {
       if (!r.ok) throw new Error('Lebensmitteltabelle konnte nicht geladen werden.');
       return r.json();
     }),
+    fetch('data/recipes.json').then((r) => (r.ok ? r.json() : [])).catch(() => []),
     api.health().catch(() => null),
   ]);
   data.state = state;
   data.foods = Array.isArray(foodsRes) ? foodsRes : (foodsRes.foods || []);
+  data.starters = Array.isArray(starters) ? starters : [];
   data.health = health;
 }
 
 function registerSW() {
   const secure = location.protocol === 'https:' || ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   if (!('serviceWorker' in navigator) || !secure) return;
+  const hadController = Boolean(navigator.serviceWorker.controller);
+  let notified = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController && !notified) {
+      notified = true;
+      toast('Neue Version aktiv.', 'ok');
+    }
+  });
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+window.addEventListener('appinstalled', () => { deferredPrompt = null; });
 
 async function start() {
   try {
     await loadData();
   } catch (err) {
     appEl.style.display = 'block';
-    appEl.replaceChildren(errorCard(err && err.message ? err.message : null));
+    fill(appEl, errorCard(err && err.message ? err.message : null));
+    removeSplash();
     return;
   }
+  applyTheme(data.state.prefs && data.state.prefs.theme ? data.state.prefs.theme : 'nacht');
   buildShell();
   window.addEventListener('hashchange', renderCurrent);
   await renderCurrent();

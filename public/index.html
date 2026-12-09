@@ -4,15 +4,28 @@
   <meta charset="utf-8">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://generativelanguage.googleapis.com https://openrouter.ai; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f7f1e5" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#14191a" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#0a0a0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Makroküche">
   <title>Makroküche</title>
   <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script src="js/theme-boot.js"></script>
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+  <div class="splash" id="splash" aria-hidden="true">
+    <svg class="splash-mark" viewBox="0 0 512 512" width="72" height="72" aria-hidden="true" focusable="false">
+      <rect x="16" y="16" width="480" height="480" rx="120" fill="none" stroke="#d4af6a" stroke-width="12"/>
+      <path d="M126 270H386A130 130 0 0 1 126 270Z" fill="#d4af6a"/>
+      <path d="M196 210C176 170 216 150 206 110M256 210C236 170 276 150 266 110M316 210C296 170 336 150 326 110" fill="none" stroke="#d4af6a" stroke-width="20" stroke-linecap="round"/>
+    </svg>
+    <div class="splash-word">Makroküche</div>
+  </div>
   <div id="app" class="app"></div>
   <div id="toasts" aria-live="polite" aria-atomic="false"></div>
   <noscript><p style="padding:16px">Makroküche braucht JavaScript.</p></noscript>

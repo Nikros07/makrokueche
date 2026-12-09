@@ -33,4 +33,9 @@
 .rc-small { font-size: 0.85rem; color: var(--text-muted); }
 .rc-total { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .rc-stack-sm { display: flex; flex-direction: column; gap: 8px; }
+.hero .radar { max-width: 360px; margin: 0 auto; }
+.hero .kcal-big { font-family: var(--font-display); text-align: center; }
+.hero > .stack { align-items: center; text-align: center; }
+.rc-suggest li { border: 1px solid transparent; }
+.rc-suggest li[aria-selected="true"], .rc-suggest li:hover { border-color: var(--hairline); }
 input[aria-invalid="true"] { border-color: var(--danger); }

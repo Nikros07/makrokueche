@@ -1,5 +1,5 @@
-// Profil: Fragebogen mit Live-Vorschau der Tagesziele.
-import { h, fill, fmt, field, confirmDialog, todayISO } from '../ui.js';
+// Profil: Willkommens-Assistent beim ersten Start, danach ein Formular mit Live-Vorschau.
+import { h, fill, fmt, field, icon, ring, statTile } from '../ui.js';
 import { calcTargets, STYLES } from '../core/targets.js';
 
 const SEX = [['w', 'Weiblich'], ['m', 'Männlich']];
@@ -11,18 +11,18 @@ const ACTIVITY = [
 ];
 const GOAL = [['abnehmen', 'Abnehmen'], ['halten', 'Halten'], ['aufbauen', 'Aufbauen']];
 const MEALS = [[2, '2 Mahlzeiten'], [3, '3 Mahlzeiten'], [4, '4 Mahlzeiten']];
+const STYLE_OPTIONS = Object.entries(STYLES).map(([key, s]) => [key, s.label, s.hint]);
+const STEP_TITLES = ['Willkommen', 'Über dich', 'Dein Alltag', 'Dein Ziel', 'Ernährungsstil', 'Mahlzeiten und Ergebnis'];
+const LAST_STEP = STEP_TITLES.length - 1;
+const RANGES = {
+  age: { min: 10, max: 100, step: 1 },
+  heightCm: { min: 120, max: 230, step: 1 },
+  weightKg: { min: 30, max: 300, step: 0.1 },
+  goalWeightKg: { min: 30, max: 300, step: 0.1 },
+};
 
 const DEFAULTS = { sex: 'w', age: '', heightCm: '', weightKg: '', activity: 'leicht', goal: 'halten', style: 'ausgewogen', meals: 3, goalWeightKg: '' };
-
-function radioGroup(legend, name, options, current, onChange, { cards = false } = {}) {
-  const group = h('div', { class: ['segmented', cards && 'cards'], role: 'radiogroup' });
-  for (const [value, label, hint] of options) {
-    group.appendChild(h('label', null,
-      h('input', { type: 'radio', name, value: String(value), checked: String(value) === String(current), onchange: onChange }),
-      h('span', { class: 'seg-face' }, h('strong', null, label), hint ? h('small', null, hint) : null)));
-  }
-  return h('fieldset', { class: 'fieldset' }, h('legend', null, legend), group);
-}
+const PROFIL_CSS = 'css/views/profil.css';
 
 function num(v) {
   if (v === '' || v === null || v === undefined) return null;
@@ -30,149 +30,46 @@ function num(v) {
   return Number.isFinite(n) ? n : null;
 }
 
-export async function render(root, ctx) {
-  const saved = ctx.state.profile;
-  const vals = { ...DEFAULTS, ...(saved || {}) };
-  if (vals.goalWeightKg === null) vals.goalWeightKg = '';
-
-  // KI-Einstellungen für die Karte "KI-Zugang". Bei Fehler kein Absturz, die Karte zeigt einen Hinweis.
-  let settings = null;
-  try {
-    settings = await ctx.api.getSettings();
-  } catch (err) {
-    settings = null;
-  }
-
-  const form = h('form', { class: 'card stack', novalidate: true, onsubmit: onSubmit });
-  const previewBox = h('div', { class: 'stack', 'aria-live': 'polite' });
-  const saveBtn = h('button', { class: 'btn btn-primary', type: 'submit' }, saved ? 'Änderungen speichern' : 'Profil speichern');
-
-  const numInput = (name, attrs) => h('input', {
-    class: 'input', type: 'number', inputmode: 'decimal', name, value: vals[name] ?? '', required: attrs.required,
-    min: attrs.min, max: attrs.max, step: attrs.step, oninput: update,
-  });
-  const ageIn = numInput('age', { required: true, min: 10, max: 100, step: 1 });
-  const heightIn = numInput('heightCm', { required: true, min: 120, max: 230, step: 1 });
-  const weightIn = numInput('weightKg', { required: true, min: 30, max: 300, step: 0.1 });
-  const goalWIn = numInput('goalWeightKg', { required: false, min: 30, max: 300, step: 0.1 });
-
-  const styleOptions = Object.entries(STYLES).map(([key, s]) => [key, s.label, s.hint]);
-
-  form.append(
-    radioGroup('Geschlecht', 'sex', SEX, vals.sex, update),
-    h('div', { class: 'form-grid' },
-      field('Alter (Jahre)', ageIn),
-      field('Größe (cm)', heightIn),
-      field('Gewicht (kg)', weightIn),
-      field('Wunschgewicht (kg, optional)', goalWIn)),
-    radioGroup('Alltag und Bewegung', 'activity', ACTIVITY, vals.activity, update, { cards: true }),
-    radioGroup('Ziel', 'goal', GOAL, vals.goal, update),
-    radioGroup('Ernährungsstil', 'style', styleOptions, vals.style, update, { cards: true }),
-    radioGroup('Mahlzeiten pro Tag', 'meals', MEALS, vals.meals, update),
-    h('div', { class: 'row' }, saveBtn));
-
-  const previewCard = h('aside', { class: 'card preview stack', 'aria-label': 'Vorschau deiner Tagesziele' },
-    h('h2', { class: 'card-title' }, 'Deine Tagesziele'),
-    previewBox,
-    h('p', { class: 'hint' }, 'Die Werte sind Orientierung und ersetzen keine ärztliche oder ernährungsfachliche Beratung.'));
-
-  fill(root, 
-    h('div', { class: 'page' },
-      h('h1', { class: 'page-title' }, 'Profil'),
-      saved ? null : h('p', { class: 'muted' }, 'Ein paar Angaben, und die App rechnet deine persönlichen Tagesziele aus.'),
-      h('div', { class: 'grid-2' }, form, previewCard)));
-
-  // Zusatzkarten unter dem Fragebogen, innerhalb derselben .page.
-  ensureProfilStyles();
-  root.querySelector('.page').appendChild(
-    h('div', { class: 'stack profil-extra' }, aiCard(ctx, settings), backupCard(ctx)));
-
-  function read() {
-    const fd = new FormData(form);
-    return {
-      sex: fd.get('sex'),
-      age: num(ageIn.value),
-      heightCm: num(heightIn.value),
-      weightKg: num(weightIn.value),
-      activity: fd.get('activity'),
-      goal: fd.get('goal'),
-      style: fd.get('style'),
-      meals: Number(fd.get('meals')),
-      goalWeightKg: num(goalWIn.value),
-    };
-  }
-
-  function problems(p) {
-    const list = [];
-    if (!(p.age >= 10 && p.age <= 100)) list.push('Alter zwischen 10 und 100 Jahren');
-    if (!(p.heightCm >= 120 && p.heightCm <= 230)) list.push('Größe zwischen 120 und 230 cm');
-    if (!(p.weightKg >= 30 && p.weightKg <= 300)) list.push('Gewicht zwischen 30 und 300 kg');
-    if (p.goalWeightKg !== null && !(p.goalWeightKg >= 30 && p.goalWeightKg <= 300)) list.push('Wunschgewicht zwischen 30 und 300 kg');
-    return list;
-  }
-
-  function update() {
-    const p = read();
-    const missing = problems(p);
-    if (missing.length) {
-      fill(previewBox, h('p', { class: 'muted' }, `Für die Vorschau fehlt noch: ${missing.join(', ')}.`));
-      return;
-    }
-    let t;
-    try {
-      t = calcTargets(p);
-    } catch (err) {
-      fill(previewBox, h('p', { class: 'muted' }, 'Mit diesen Angaben lässt sich nichts berechnen.'));
-      return;
-    }
-    const tile = (label, value, unit, color) => h('div', null, h('b', { style: color ? { color } : undefined }, value), h('small', null, `${label}${unit ? ' ' + unit : ''}`));
-    fill(previewBox, 
-      h('div', { class: 'kcal-big' }, h('strong', null, fmt(t.kcal)), h('span', null, 'kcal pro Tag')),
-      h('div', { class: 'mini-grid' },
-        tile('Eiweiß', `${fmt(t.protein)} g`, '', 'var(--c-protein)'),
-        tile('Fett', `${fmt(t.fat)} g`, '', 'var(--c-fat)'),
-        tile('Kohlenhydrate', `${fmt(t.carbs)} g`, '', 'var(--c-carbs)')),
-      h('div', { class: 'stack' },
-        h('strong', null, `Je Mahlzeit (${p.meals} am Tag)`),
-        h('div', { class: 'mini-grid' },
-          tile('kcal', fmt(t.perMeal.kcal)),
-          tile('Eiweiß', `${fmt(t.perMeal.protein)} g`),
-          tile('Fett', `${fmt(t.perMeal.fat)} g`),
-          tile('Kohlenhydrate', `${fmt(t.perMeal.carbs)} g`))),
-      h('p', { class: 'muted', style: { fontSize: '0.85rem' } },
-        `Grundumsatz ${fmt(t.bmr)} kcal · Gesamtumsatz ${fmt(t.tdee)} kcal`),
-      // replaceChildren würde ein nacktes null als Text "null" einfügen, deshalb als Liste spreizen.
-      ...(t.warnings && t.warnings.length
-        ? [h('div', { class: 'hint hint-warn' }, h('ul', null, ...t.warnings.map((w) => h('li', null, w))))]
-        : []));
-  }
-
-  async function onSubmit(ev) {
-    ev.preventDefault();
-    const p = read();
-    const missing = problems(p);
-    if (missing.length) {
-      ctx.toast(`Bitte prüfen: ${missing.join(', ')}.`, 'warn');
-      return;
-    }
-    saveBtn.disabled = true;
-    try {
-      await ctx.api.saveProfile(p);
-      ctx.toast('Profil gespeichert.', 'ok');
-      const first = !saved;
-      await ctx.refresh();
-      if (first) ctx.navigate('#/rechner');
-    } catch (err) {
-      ctx.toast(err.message, 'error');
-      saveBtn.disabled = false;
-    }
-  }
-
-  update();
+function problems(p) {
+  const list = [];
+  if (!(p.age >= 10 && p.age <= 100)) list.push('Alter zwischen 10 und 100 Jahren');
+  if (!(p.heightCm >= 120 && p.heightCm <= 230)) list.push('Größe zwischen 120 und 230 cm');
+  if (!(p.weightKg >= 30 && p.weightKg <= 300)) list.push('Gewicht zwischen 30 und 300 kg');
+  if (p.goalWeightKg !== null && !(p.goalWeightKg >= 30 && p.goalWeightKg <= 300)) list.push('Wunschgewicht zwischen 30 und 300 kg');
+  return list;
 }
 
-const PROFIL_CSS = 'css/views/profil.css';
-const MAX_BACKUP_BYTES = 2 * 1024 * 1024;
+// Kohlenhydrate je Tag für einen Stil, nur wenn die Angaben vollständig und gültig sind.
+function carbsText(key, p) {
+  if (problems(p).length) return '';
+  try {
+    return `ca. ${fmt(calcTargets({ ...p, style: key }).carbs)} g Kohlenhydrate am Tag`;
+  } catch (err) {
+    return '';
+  }
+}
+
+function previewNode(p) {
+  const missing = problems(p);
+  if (missing.length) return h('p', { class: 'muted' }, `Für die Vorschau fehlt noch: ${missing.join(', ')}.`);
+  let t;
+  try {
+    t = calcTargets(p);
+  } catch (err) {
+    return h('p', { class: 'muted' }, 'Mit diesen Angaben lässt sich nichts berechnen.');
+  }
+  return h('div', { class: 'stack' },
+    ring(100, { size: 180, label: fmt(t.kcal), sub: 'kcal pro Tag' }),
+    h('div', { class: 'stat-grid' },
+      statTile('Eiweiß', `${fmt(t.protein)} g`, `je Mahlzeit ${fmt(t.perMeal.protein)} g`),
+      statTile('Fett', `${fmt(t.fat)} g`, `je Mahlzeit ${fmt(t.perMeal.fat)} g`),
+      statTile('Kohlenhydrate', `${fmt(t.carbs)} g`, `je Mahlzeit ${fmt(t.perMeal.carbs)} g`)),
+    h('p', { class: 'muted', style: { fontSize: '0.85rem' } },
+      `Grundumsatz ${fmt(t.bmr)} kcal · Gesamtumsatz ${fmt(t.tdee)} kcal`),
+    t.warnings && t.warnings.length
+      ? h('div', { class: 'hint hint-warn' }, h('ul', null, ...t.warnings.map((w) => h('li', null, w))))
+      : null);
+}
 
 // Stylesheet der Profil-Ansicht genau einmal einhängen.
 function ensureProfilStyles() {
@@ -180,181 +77,223 @@ function ensureProfilStyles() {
   document.head.appendChild(h('link', { rel: 'stylesheet', href: PROFIL_CSS }));
 }
 
-function errText(err, fallback) {
-  return err && typeof err.message === 'string' && err.message ? err.message : fallback;
-}
+export async function render(root, ctx) {
+  const saved = ctx.state.profile;
+  const wizard = !saved;
+  const embedded = ctx.embedded === true;
+  const vals = { ...DEFAULTS, ...(saved || {}) };
+  if (vals.goalWeightKg === null) vals.goalWeightKg = '';
 
-function aiCard(ctx, settings) {
-  const card = h('section', { class: 'card stack profil-keys' }, h('h2', { class: 'card-title' }, 'KI-Zugang'));
-  if (!settings) {
-    card.appendChild(h('p', { class: 'hint' }, 'Die KI-Einstellungen konnten nicht geladen werden. Lade die Seite neu, um es erneut zu versuchen.'));
-    return card;
-  }
+  let step = 0;
+  let previewBox = null;   // Vorschau-Container der gerade sichtbaren Ansicht
+  let hintParts = [];      // Stil-Hinweise mit Kohlenhydraten, werden bei jeder Eingabe neu gefüllt
+  let submitBtn = null;
+  let stepBox = null;
+  let progressFill = null;
+  let progressTxt = null;
+  let backBtn = null;
+  let nextBtn = null;
+  let errBox = null;
 
-  const s = {
-    geminiKey: String(settings.geminiKey ?? ''),
-    openrouterKey: String(settings.openrouterKey ?? ''),
-    geminiModel: String(settings.geminiModel ?? ''),
-    openrouterModel: String(settings.openrouterModel ?? ''),
-  };
-  let stored = { ...s };
+  ensureProfilStyles();
 
-  const geminiIn = h('input', { class: 'input', type: 'password', autocomplete: 'off', spellcheck: 'false', value: s.geminiKey });
-  const openrouterIn = h('input', { class: 'input', type: 'password', autocomplete: 'off', spellcheck: 'false', value: s.openrouterKey });
-  const gModelIn = h('input', { class: 'input', type: 'text', autocomplete: 'off', spellcheck: 'false', value: s.geminiModel });
-  const oModelIn = h('input', { class: 'input', type: 'text', autocomplete: 'off', spellcheck: 'false', value: s.openrouterModel });
-  const showBox = h('input', {
-    type: 'checkbox',
-    onchange: () => {
-      const t = showBox.checked ? 'text' : 'password';
-      geminiIn.type = t;
-      openrouterIn.type = t;
-    },
-  });
-
-  const saveBtn = h('button', { class: 'btn btn-primary', type: 'button', onclick: onSave }, 'Speichern');
-  const testBtn = h('button', { class: 'btn btn-ghost', type: 'button', onclick: onTest }, 'KI testen');
-  const clearBtn = h('button', { class: 'btn btn-danger btn-small', type: 'button', onclick: onClear }, 'Keys löschen');
-  const result = h('div', { 'aria-live': 'polite' });
-
-  card.append(
-    h('p', { class: 'muted' }, 'Mit einem Key erkennt die KI deine eingetippten Zutaten. Ohne Key arbeitet die App mit dem eingebauten Parser. Die Keys bleiben nur in diesem Browser gespeichert und gehen ausschließlich an Google bzw. OpenRouter. Auf jedem Gerät einmal eintragen.'),
-    field('Google-AI-Key (Gemini)', geminiIn, 'Kostenlos unter aistudio.google.com/apikey. Projekt ohne hinterlegte Abrechnung nutzen, dann bleibt es gratis.'),
-    field('OpenRouter-Key', openrouterIn, 'Kostenlos unter openrouter.ai/keys. Wird nur genutzt, wenn Gemini nicht antwortet.'),
-    h('label', { class: 'key-toggle' }, showBox, h('span', null, 'Keys anzeigen')),
-    h('details', null,
-      h('summary', null, 'Erweitert'),
-      h('div', { class: 'stack' },
-        field('Gemini-Modell', gModelIn),
-        field('OpenRouter-Modell', oModelIn),
-        h('p', { class: 'hint' }, 'Nur ändern, wenn ein Modell nicht mehr verfügbar ist.'))),
-    h('div', { class: 'row' }, saveBtn, testBtn, clearBtn),
-    result);
-
-  function collect() {
+  function read() {
     return {
-      geminiKey: geminiIn.value.trim(),
-      openrouterKey: openrouterIn.value.trim(),
-      geminiModel: gModelIn.value.trim(),
-      openrouterModel: oModelIn.value.trim(),
+      sex: vals.sex,
+      age: num(vals.age),
+      heightCm: num(vals.heightCm),
+      weightKg: num(vals.weightKg),
+      activity: vals.activity,
+      goal: vals.goal,
+      style: vals.style,
+      meals: Number(vals.meals),
+      goalWeightKg: num(vals.goalWeightKg),
     };
   }
 
-  async function store(data) {
-    const saved = await ctx.api.saveSettings(data);
-    stored = saved && typeof saved === 'object' ? { ...data, ...saved } : { ...data };
-  }
-
-  async function onSave() {
-    saveBtn.disabled = true;
-    try {
-      await store(collect());
-      ctx.toast('KI-Zugang gespeichert', 'ok');
-      await ctx.refresh();
-    } catch (err) {
-      ctx.toast(errText(err, 'Die Einstellungen konnten nicht gespeichert werden.'), 'error');
-    } finally {
-      saveBtn.disabled = false;
+  function updatePreview() {
+    const p = read();
+    if (previewBox) fill(previewBox, previewNode(p));
+    for (const part of hintParts) {
+      part.el.textContent = [part.hint, carbsText(part.key, p)].filter(Boolean).join(' · ');
     }
   }
 
-  async function onTest() {
-    testBtn.disabled = true;
-    testBtn.textContent = 'Teste …';
-    fill(result);
-    try {
-      await store(collect());
-      const r = await ctx.api.parseIngredients('100 g Butter');
-      const text = r.provider === 'gemini'
-        ? 'Gemini antwortet.'
-        : r.provider === 'openrouter'
-          ? 'OpenRouter antwortet. (Gemini hat nicht geantwortet.)'
-          : 'Keine KI erreichbar. Die App nutzt den eingebauten Parser.';
-      const warnings = Array.isArray(r.warnings) ? r.warnings.filter(Boolean) : [];
-      fill(result, h('div', { class: 'hint' },
-        h('p', null, text),
-        warnings.length ? h('ul', null, ...warnings.map((w) => h('li', null, String(w)))) : null));
-    } catch (err) {
-      ctx.toast(errText(err, 'Der KI-Test ist fehlgeschlagen.'), 'error');
-    } finally {
-      testBtn.disabled = false;
-      testBtn.textContent = 'KI testen';
+  function pick(name, raw) {
+    vals[name] = name === 'meals' ? Number(raw) : raw;
+    updatePreview();
+  }
+
+  function numInput(name) {
+    const r = RANGES[name];
+    return h('input', {
+      class: 'input', type: 'number', inputmode: 'decimal', name,
+      value: vals[name] ?? '', min: r.min, max: r.max, step: r.step,
+      oninput: (ev) => { vals[name] = ev.target.value; updatePreview(); },
+    });
+  }
+
+  // Radio-Gruppe als Segmente oder Karten. carbs = true: Hinweis mit Kohlenhydraten je Tag (Stile).
+  function radioGroup(legend, name, options, { cards = false, carbs = false } = {}) {
+    const group = h('div', { class: ['segmented', cards && 'cards'], role: 'radiogroup' });
+    for (const [value, label, hint] of options) {
+      const key = String(value);
+      let small = hint ? h('small', null, hint) : null;
+      if (carbs) {
+        small = h('small', null, hint || '');
+        hintParts.push({ key: value, el: small, hint: hint || '' });
+      }
+      group.appendChild(h('label', null,
+        h('input', { type: 'radio', name, value: key, checked: key === String(vals[name]), onchange: (ev) => pick(name, ev.target.value) }),
+        h('span', { class: 'seg-face' }, h('strong', null, label), small)));
+    }
+    return h('fieldset', { class: 'fieldset' }, h('legend', null, legend), group);
+  }
+
+  // ---------- Bearbeiten (Profil vorhanden): ein Formular mit Vorschau ----------
+  function buildEdit() {
+    hintParts = [];
+    previewBox = h('div', { class: 'stack', 'aria-live': 'polite' });
+    submitBtn = h('button', { class: 'btn btn-primary', type: 'submit' }, 'Änderungen speichern');
+    const form = h('form', { class: 'card stack profil-form', novalidate: true, onsubmit: (ev) => { ev.preventDefault(); save(); } },
+      radioGroup('Geschlecht', 'sex', SEX),
+      h('div', { class: 'form-grid' },
+        field('Alter (Jahre)', numInput('age')),
+        field('Größe (cm)', numInput('heightCm')),
+        field('Gewicht (kg)', numInput('weightKg')),
+        field('Wunschgewicht (kg, optional)', numInput('goalWeightKg'))),
+      radioGroup('Alltag und Bewegung', 'activity', ACTIVITY, { cards: true }),
+      radioGroup('Ziel', 'goal', GOAL),
+      radioGroup('Ernährungsstil', 'style', STYLE_OPTIONS, { cards: true, carbs: true }),
+      radioGroup('Mahlzeiten pro Tag', 'meals', MEALS),
+      h('div', { class: 'row' }, submitBtn));
+    const aside = h('aside', { class: 'card card-lux preview stack', 'aria-label': 'Vorschau deiner Tagesziele' },
+      h('h2', { class: 'card-title' }, 'Deine Tagesziele'),
+      previewBox,
+      h('p', { class: 'hint' }, 'Die Werte sind Orientierung und ersetzen keine ärztliche oder ernährungsfachliche Beratung.'));
+    updatePreview();
+    return h('div', { class: 'grid-2' }, form, aside);
+  }
+
+  // ---------- Assistent (kein Profil): Schritt für Schritt ----------
+  function stepNodes(i) {
+    hintParts = [];
+    previewBox = null;
+    switch (i) {
+      case 0:
+        return [h('div', { class: 'profil-welcome stack' },
+          h('div', { class: 'wizard-logo', 'aria-hidden': 'true' }, icon('sparkle', 72)),
+          h('p', { class: 'muted' }, 'Dein persönlicher Makro-Concierge.'))];
+      case 1:
+        return [
+          radioGroup('Geschlecht', 'sex', SEX),
+          h('div', { class: 'form-grid' },
+            field('Alter (Jahre)', numInput('age')),
+            field('Größe (cm)', numInput('heightCm')),
+            field('Gewicht (kg)', numInput('weightKg'))),
+        ];
+      case 2:
+        return [radioGroup('Alltag und Bewegung', 'activity', ACTIVITY, { cards: true })];
+      case 3:
+        return [
+          radioGroup('Ziel', 'goal', GOAL),
+          field('Wunschgewicht (kg, optional)', numInput('goalWeightKg')),
+        ];
+      case 4:
+        return [radioGroup('Ernährungsstil', 'style', STYLE_OPTIONS, { cards: true, carbs: true })];
+      default:
+        previewBox = h('div', { class: 'stack', 'aria-live': 'polite' });
+        return [radioGroup('Mahlzeiten pro Tag', 'meals', MEALS), previewBox];
     }
   }
 
-  async function onClear() {
-    const ok = await confirmDialog('Beide Keys aus diesem Browser löschen?', 'Löschen');
-    if (!ok) return;
-    clearBtn.disabled = true;
-    try {
-      // Modelle bleiben erhalten, nur die Keys werden geleert.
-      await store({ geminiKey: '', openrouterKey: '', geminiModel: stored.geminiModel, openrouterModel: stored.openrouterModel });
-      geminiIn.value = '';
-      openrouterIn.value = '';
-      ctx.toast('Keys gelöscht', 'ok');
-      await ctx.refresh();
-    } catch (err) {
-      ctx.toast(errText(err, 'Die Keys konnten nicht gelöscht werden.'), 'error');
-    } finally {
-      clearBtn.disabled = false;
+  function showError(msg) {
+    errBox.textContent = msg;
+    errBox.style.display = '';
+  }
+
+  function drawStep({ focus = false } = {}) {
+    fill(stepBox, h('h2', { class: 'section-title' }, STEP_TITLES[step]), ...stepNodes(step));
+    progressTxt.textContent = `Schritt ${step + 1} von ${STEP_TITLES.length}`;
+    progressFill.style.width = `${((step + 1) / STEP_TITLES.length) * 100}%`;
+    backBtn.style.display = step === 0 ? 'none' : '';
+    nextBtn.textContent = step === 0 ? 'Beginnen' : step === LAST_STEP ? 'Los geht’s' : 'Weiter';
+    errBox.style.display = 'none';
+    updatePreview();
+    if (focus) {
+      const first = stepBox.querySelector('input.input') || stepBox.querySelector('input');
+      if (first) first.focus();
     }
   }
 
-  return card;
-}
-
-function backupCard(ctx) {
-  const exportBtn = h('button', { class: 'btn btn-primary', type: 'button', onclick: onExport }, 'Sicherung herunterladen');
-  const fileIn = h('input', { class: 'input', type: 'file', accept: 'application/json,.json', onchange: onFile });
-
-  async function onExport() {
-    exportBtn.disabled = true;
-    try {
-      const data = await ctx.api.exportData();
-      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = h('a', { href: url, download: `makrokueche-${todayISO()}.json`, style: { display: 'none' } });
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      ctx.toast('Sicherung gespeichert', 'ok');
-    } catch (err) {
-      ctx.toast(errText(err, 'Die Sicherung konnte nicht erstellt werden.'), 'error');
-    } finally {
-      exportBtn.disabled = false;
-    }
+  function back() {
+    if (step === 0) return;
+    step -= 1;
+    drawStep({ focus: true });
   }
 
-  async function onFile() {
-    const file = fileIn.files && fileIn.files[0];
-    fileIn.value = '';
-    if (!file) return;
-    if (file.size > MAX_BACKUP_BYTES) {
-      ctx.toast('Die Datei ist größer als 2 MB.', 'error');
+  function next() {
+    if (step > 0) {
+      const missing = problems(read());
+      if (missing.length) {
+        showError(`Bitte prüfen: ${missing.join(', ')}.`);
+        return;
+      }
+    }
+    if (step < LAST_STEP) {
+      step += 1;
+      drawStep({ focus: true });
       return;
     }
-    let data;
-    try {
-      data = JSON.parse(await file.text());
-    } catch {
-      ctx.toast('Die Datei ist keine gültige Sicherung.', 'error');
+    save();
+  }
+
+  function buildWizard() {
+    progressFill = h('span');
+    progressTxt = h('span', { class: 'overline' });
+    stepBox = h('div', { class: 'stack wizard-step', 'aria-live': 'polite' });
+    errBox = h('p', { class: 'hint hint-warn', role: 'alert' });
+    backBtn = h('button', { class: 'btn btn-ghost', type: 'button', onclick: back }, 'Zurück');
+    nextBtn = h('button', { class: 'btn btn-primary', type: 'submit' }, 'Weiter');
+    submitBtn = nextBtn;
+    const form = h('form', { class: 'card card-lux stack profil-wizard', novalidate: true, onsubmit: (ev) => { ev.preventDefault(); next(); } },
+      h('div', { class: 'stack' },
+        progressTxt,
+        h('div', { class: 'progress', role: 'progressbar', 'aria-valuemin': 1, 'aria-valuemax': STEP_TITLES.length }, progressFill)),
+      stepBox,
+      errBox,
+      h('div', { class: 'row wizard-foot' }, backBtn, nextBtn));
+    drawStep();
+    return form;
+  }
+
+  async function save() {
+    const p = read();
+    const missing = problems(p);
+    if (missing.length) {
+      const msg = `Bitte prüfen: ${missing.join(', ')}.`;
+      if (wizard) showError(msg);
+      else ctx.toast(msg, 'warn');
       return;
     }
-    const ok = await confirmDialog('Die Sicherung ersetzt alle Daten in diesem Browser. Fortfahren?', 'Ersetzen');
-    if (!ok) return;
+    submitBtn.disabled = true;
     try {
-      await ctx.api.importData(data);
-      ctx.toast('Daten eingespielt', 'ok');
+      await ctx.api.saveProfile(p);
+      if (wizard) await ctx.api.savePrefs({ onboarded: true });
+      ctx.toast('Profil gespeichert.', 'ok');
       await ctx.refresh();
+      if (wizard) ctx.navigate('#/heute');
     } catch (err) {
-      ctx.toast(errText(err, 'Die Sicherung konnte nicht eingespielt werden.'), 'error');
+      ctx.toast(err.message, 'error');
+      submitBtn.disabled = false;
     }
   }
 
-  return h('section', { class: 'card stack profil-backup' },
-    h('h2', { class: 'card-title' }, 'Daten sichern'),
-    h('p', { class: 'muted' }, 'Deine Daten liegen nur in diesem Browser. Mit einer Sicherung ziehst du sie auf ein anderes Gerät um oder schützt sie davor, dass der Browser sie beim Aufräumen löscht. Die Keys sind nicht Teil der Sicherung.'),
-    h('div', { class: 'row' }, exportBtn),
-    field('Sicherung einspielen', fileIn, 'Nur Dateien aus dieser App (JSON, höchstens 2 MB).'));
+  const body = wizard ? buildWizard() : buildEdit();
+  fill(root, embedded
+    ? h('div', { class: 'stack' }, body)
+    : h('div', { class: 'page' },
+      h('h1', { class: 'page-title' }, 'Profil'),
+      wizard ? h('p', { class: 'page-sub' }, 'Ein paar Angaben, und die App rechnet deine persönlichen Tagesziele aus.') : null,
+      body));
 }

@@ -19,7 +19,10 @@ const PROFILE = { sex: 'w', age: 47, heightCm: 171, weightKg: 83.7, activity: 'l
 const PER100 = { kcal: 740, protein: 0.7, fat: 82, carbs: 0.6, fiber: 0 };
 const INGREDIENT = { name: 'Butter', grams: 20, foodId: 'butter', per100: PER100, source: 'db', note: '' };
 const RECIPE = { name: 'Butterfleisch', portions: 2, ingredients: [INGREDIENT] };
-const EMPTY = { profile: null, weights: [], recipes: [], shopping: { selections: [], manual: [], checked: {} } };
+const EMPTY = {
+  profile: null, weights: [], recipes: [], shopping: { selections: [], manual: [], checked: {} },
+  diary: {}, plan: {}, prefs: { theme: 'nacht', onboarded: false },
+};
 
 test('Startzustand ist leer', () => {
   assert.deepEqual(createStore(fakeStorage()).getState(), EMPTY);
@@ -123,7 +126,7 @@ test('Export enthält keine Keys', () => {
   s.saveSettings({ geminiKey: 'GEHEIM-G', openrouterKey: 'GEHEIM-O' });
   const ex = s.exportData();
   assert.equal(ex.app, 'makrokueche');
-  assert.equal(ex.version, 1);
+  assert.equal(ex.version, 2);
   assert.ok(!Number.isNaN(Date.parse(ex.exportedAt)));
   assert.deepEqual(ex.state.profile, PROFILE);
   const text = JSON.stringify(ex);
@@ -162,7 +165,7 @@ test('Import: Rezept ohne id/createdAt bekommt neue Werte', () => {
 test('Import mit falscher app oder version wird abgelehnt', () => {
   const s = createStore(fakeStorage());
   const state = EMPTY;
-  for (const bad of [null, 'text', [], {}, { app: 'andere', version: 1, state }, { app: 'makrokueche', version: 2, state }, { app: 'makrokueche', state }]) {
+  for (const bad of [null, 'text', [], {}, { app: 'andere', version: 1, state }, { app: 'makrokueche', version: 3, state }, { app: 'makrokueche', state }]) {
     assert.throws(() => s.importData(bad), /keine Makroküche-Sicherung/);
   }
 });
@@ -225,4 +228,135 @@ test('Rückgaben sind Kopien, keine Referenzen', () => {
   const settings = s.getSettings();
   settings.geminiKey = 'x';
   assert.equal(s.getSettings().geminiKey, '');
+});
+
+// ---------- v2: Tagebuch, Plan, Prefs ----------
+
+const MACROS = { kcal: 320, protein: 22, fat: 24, carbs: 2, fiber: 0 };
+const ENTRY = { slot: 'mittag', name: 'Rührei', recipeId: null, portions: 1, macros: MACROS };
+
+test('Tagebuch: anlegen, sortieren, löschen, Grenzen', () => {
+  const s = createStore(fakeStorage());
+  const list = s.addDiaryEntry('2026-12-09', ENTRY);
+  assert.equal(list.length, 1);
+  assert.match(list[0].id, /^[0-9a-f-]{36}$/);
+  assert.ok(!Number.isNaN(Date.parse(list[0].createdAt)));
+  s.addDiaryEntry('2026-12-09', { ...ENTRY, id: 'a', name: 'Früh', createdAt: '2020-01-01T00:00:00.000Z' });
+  const l2 = s.getState().diary['2026-12-09'];
+  assert.deepEqual(l2.map((e) => e.name), ['Früh', 'Rührei']);
+  assert.deepEqual(s.deleteDiaryEntry('2026-12-09', 'a').map((e) => e.name), ['Rührei']);
+  s.deleteDiaryEntry('2026-12-09', list[0].id);
+  assert.deepEqual(s.getState().diary, {});
+  for (const patch of [{ slot: 'x' }, { name: '' }, { name: 'x'.repeat(121) }, { portions: 0.1 }, { portions: 51 },
+    { macros: { ...MACROS, kcal: 10001 } }, { macros: { ...MACROS, fat: -1 } }, { macros: { ...MACROS, carbs: 2001 } }, { macros: null }]) {
+    assert.throws(() => s.addDiaryEntry('2026-12-09', { ...ENTRY, ...patch }), Error, JSON.stringify(patch));
+  }
+  assert.throws(() => s.addDiaryEntry('2026-02-30', ENTRY), /existiert nicht/);
+  assert.equal(s.addDiaryEntry('2026-12-10', { ...ENTRY, portions: null }).length, 1);
+  for (let i = 0; i < 59; i++) s.addDiaryEntry('2026-12-11', ENTRY);
+  s.addDiaryEntry('2026-12-11', ENTRY);
+  assert.throws(() => s.addDiaryEntry('2026-12-11', ENTRY), /höchstens 60/);
+});
+
+test('Plan: setzen, entfernen, leeren Tag entfernen', () => {
+  const s = createStore(fakeStorage());
+  assert.deepEqual(s.setPlanItem('2026-12-09', 'abend', { recipeId: 'x', portions: 2 }), { abend: { recipeId: 'x', portions: 2 } });
+  s.setPlanItem('2026-12-09', 'mittag', { recipeId: 'y', portions: 1 });
+  assert.deepEqual(s.setPlanItem('2026-12-09', 'abend', null), { mittag: { recipeId: 'y', portions: 1 } });
+  assert.deepEqual(s.setPlanItem('2026-12-09', 'mittag', null), {});
+  assert.deepEqual(s.getState().plan, {});
+  assert.throws(() => s.setPlanItem('2026-12-09', 'nachts', { recipeId: 'x', portions: 1 }), /Mahlzeit/);
+  assert.throws(() => s.setPlanItem('2026-12-09', 'abend', { recipeId: 'x', portions: 0 }), /Portionen/);
+  assert.throws(() => s.setPlanItem('2026-12-09', 'abend', { recipeId: '', portions: 1 }), /Plan-Eintrag/);
+});
+
+test('deleteRecipe räumt den Plan auf, Tagebuch bleibt', () => {
+  const s = createStore(fakeStorage());
+  const r = s.createRecipe(RECIPE);
+  s.setPlanItem('2026-12-09', 'abend', { recipeId: r.id, portions: 2 });
+  s.setPlanItem('2026-12-09', 'mittag', { recipeId: 'andere', portions: 1 });
+  s.setPlanItem('2026-12-10', 'abend', { recipeId: r.id, portions: 1 });
+  s.addDiaryEntry('2026-12-09', { ...ENTRY, recipeId: r.id });
+  s.deleteRecipe(r.id);
+  const st = s.getState();
+  assert.deepEqual(st.plan, { '2026-12-09': { mittag: { recipeId: 'andere', portions: 1 } } });
+  assert.equal(st.diary['2026-12-09'].length, 1);
+});
+
+test('Rezept: Zusatzfelder werden validiert und gespeichert', () => {
+  const s = createStore(fakeStorage());
+  const r = s.createRecipe({ ...RECIPE, steps: ['Braten.'], minutes: 15, slot: 'abend', origin: 'starter:x' });
+  assert.deepEqual([r.steps, r.minutes, r.slot, r.origin], [['Braten.'], 15, 'abend', 'starter:x']);
+  assert.equal(s.updateRecipe(r.id, { ...RECIPE, minutes: 20 }).minutes, 20);
+  for (const patch of [{ steps: Array(13).fill('a') }, { steps: ['x'.repeat(301)] }, { minutes: 0 }, { minutes: 601 }, { slot: 'x' }, { origin: 'o'.repeat(81) }]) {
+    assert.throws(() => s.createRecipe({ ...RECIPE, ...patch }), Error, JSON.stringify(patch));
+  }
+  assert.equal(s.getState().recipes.length, 1);
+});
+
+test('savePrefs: gültig, ungültig, Teilupdate', () => {
+  const s = createStore(fakeStorage());
+  assert.deepEqual(s.savePrefs({ theme: 'elfenbein' }), { theme: 'elfenbein', onboarded: false });
+  assert.deepEqual(s.savePrefs({ onboarded: true }), { theme: 'elfenbein', onboarded: true });
+  assert.throws(() => s.savePrefs({ theme: 'rot' }), /Design/);
+  assert.throws(() => s.savePrefs({ onboarded: 'ja' }), /Einführung/);
+  assert.deepEqual(s.getState().prefs, { theme: 'elfenbein', onboarded: true });
+});
+
+test('v1-Zustand im Speicher lädt mit Standardwerten und behält Daten', () => {
+  const v1 = { profile: PROFILE, weights: [{ date: '2026-03-01', kg: 80 }], recipes: [{ id: 'r1', ...RECIPE, createdAt: '2026-01-01T00:00:00.000Z' }], shopping: EMPTY.shopping };
+  const s = createStore(fakeStorage({ [STATE_KEY]: JSON.stringify(v1) }));
+  const st = s.getState();
+  assert.deepEqual(st, { ...v1, diary: {}, plan: {}, prefs: { theme: 'nacht', onboarded: false } });
+});
+
+test('Export v2 enthält Tagebuch/Plan/Prefs, Import von v1 und v2', () => {
+  const a = createStore(fakeStorage());
+  const r = a.createRecipe(RECIPE);
+  a.addDiaryEntry('2026-12-09', ENTRY);
+  a.setPlanItem('2026-12-09', 'abend', { recipeId: r.id, portions: 2 });
+  a.savePrefs({ theme: 'auto', onboarded: true });
+  a.saveSettings({ geminiKey: 'GEHEIM' });
+  const ex = JSON.parse(JSON.stringify(a.exportData()));
+  assert.equal(ex.version, 2);
+  assert.ok(!JSON.stringify(ex).includes('GEHEIM'));
+  const b = createStore(fakeStorage());
+  assert.deepEqual(b.importData(ex), a.getState());
+  assert.deepEqual(b.getState(), a.getState());
+  const c = createStore(fakeStorage());
+  const r1 = c.importData({ app: 'makrokueche', version: 1, state: { profile: null, weights: [], recipes: [], shopping: EMPTY.shopping } });
+  assert.deepEqual(r1.diary, {});
+  assert.deepEqual(r1.prefs, { theme: 'nacht', onboarded: false });
+});
+
+test('Import mit ungültigem Tagebuch/Plan/Prefs ändert nichts', () => {
+  const s = createStore(fakeStorage());
+  s.createRecipe(RECIPE);
+  s.addDiaryEntry('2026-12-09', ENTRY);
+  const before = s.getState();
+  const mk = (extra) => ({ app: 'makrokueche', version: 2, state: { ...EMPTY, ...extra } });
+  const cases = [
+    mk({ diary: { '2026-12-09': [{ ...ENTRY, macros: { ...MACROS, kcal: -1 } }] } }),
+    mk({ diary: { '2026-12-09': [ENTRY, { ...ENTRY, slot: 'x' }] } }),
+    mk({ diary: { morgen: [ENTRY] } }),
+    mk({ plan: { '2026-12-09': { abend: { recipeId: 'x', portions: 0 } } } }),
+    mk({ plan: { '2026-12-09': { nachts: { recipeId: 'x', portions: 1 } } } }),
+    mk({ prefs: { theme: 'rot' } }),
+  ];
+  for (const c of cases) assert.throws(() => s.importData(c), Error);
+  assert.deepEqual(s.getState(), before);
+});
+
+test('v2-Rückgaben sind Kopien', () => {
+  const s = createStore(fakeStorage());
+  const list = s.addDiaryEntry('2026-12-09', ENTRY);
+  list[0].name = 'X';
+  list.length = 0;
+  assert.equal(s.getState().diary['2026-12-09'][0].name, 'Rührei');
+  const day = s.setPlanItem('2026-12-09', 'abend', { recipeId: 'x', portions: 1 });
+  day.abend.portions = 9;
+  assert.equal(s.getState().plan['2026-12-09'].abend.portions, 1);
+  const prefs = s.savePrefs({ theme: 'auto' });
+  prefs.theme = 'nacht';
+  assert.equal(s.getState().prefs.theme, 'auto');
 });

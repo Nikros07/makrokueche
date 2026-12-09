@@ -1,8 +1,52 @@
-/* Rezepte: Zusatzstile zu app.css */
-.rezepte-kopf { align-items: center; margin-bottom: 1rem; }
-.rezepte-kopf .input { flex: 1 1 220px; min-width: 0; }
+/* Rezepte: Zusatzstile zu app.css (Maison Noir) */
+.rezepte-tabs { margin-bottom: 1.25rem; }
+.rezepte-tabs .seg-tabs { width: 100%; }
+.rezepte-chips { flex-wrap: wrap; gap: 8px; margin: 0.25rem 0 0.5rem; }
+.rezepte-chips .chip { min-height: 36px; cursor: pointer; }
+
+.recipe-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+@media (min-width: 1200px) {
+  .recipe-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.recipe-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+  cursor: pointer;
+  transition: border-color .2s var(--ease), transform .2s var(--ease);
+}
+.recipe-card:hover { border-color: var(--hairline); }
+.recipe-card:active { transform: scale(.985); }
+.recipe-card:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 2px; }
+.recipe-card-media { display: block; width: 96px; }
+.recipe-card-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.recipe-card-body .card-title { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+.recipe-card-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
 .rezept-name { overflow-wrap: anywhere; }
 .rezept-makros { font-size: 0.95rem; }
+.rezept-radar { display: flex; justify-content: center; }
+.rezept-radar .radar { max-width: 320px; }
+.rezept-sheet { gap: 16px; }
+.rezept-schritte { margin: 0; padding-left: 1.25rem; display: grid; gap: 6px; }
 .rezept-zutat {
   display: flex;
   flex-wrap: wrap;
@@ -11,10 +55,5 @@
   gap: 4px 12px;
 }
 .rezept-zutat > span:first-child { min-width: 0; overflow-wrap: anywhere; }
-.rezept-details summary {
-  cursor: pointer;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-}
-.rezept-aktionen { margin-top: 0.25rem; }
+.rezept-aktionen { flex-wrap: wrap; gap: 8px; margin-top: 0.25rem; }
+.rezept-aktionen .btn { flex: 1 1 auto; }

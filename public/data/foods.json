@@ -1,0 +1,3980 @@
+[
+  {
+    "id": "rinderhack",
+    "name": "Rinderhackfleisch",
+    "aliases": [
+      "Hackfleisch Rind",
+      "Rinderhack",
+      "Hack vom Rind",
+      "Rindfleisch gehackt"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 250,
+      "protein": 17.2,
+      "fat": 20,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "rinderhueftsteak",
+    "name": "Rinderhüftsteak",
+    "aliases": [
+      "Hüftsteak",
+      "Rinderhüfte",
+      "Hüfte vom Rind",
+      "Rindersteak Hüfte"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 127,
+      "protein": 21.5,
+      "fat": 4.5,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "rumpsteak",
+    "name": "Rumpsteak",
+    "aliases": [
+      "Rinderrumpsteak",
+      "Rumpsteak vom Rind",
+      "Steak",
+      "Rindersteak"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 140,
+      "protein": 21,
+      "fat": 6,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "ribeye",
+    "name": "Ribeye-Steak",
+    "aliases": [
+      "Entrecôte",
+      "Entrecote",
+      "Ribeye",
+      "Rib-Eye-Steak"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 215,
+      "protein": 19,
+      "fat": 15,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "rindergulasch",
+    "name": "Rindergulasch",
+    "aliases": [
+      "Gulasch vom Rind",
+      "Rindfleisch Gulasch",
+      "Rindergulaschfleisch"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 114,
+      "protein": 21,
+      "fat": 3.5,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "rinderleber",
+    "name": "Rinderleber",
+    "aliases": [
+      "Leber vom Rind",
+      "Rindsleber"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 125,
+      "protein": 20.5,
+      "fat": 3.6,
+      "carbs": 2.2,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "schweinehack",
+    "name": "Schweinehackfleisch",
+    "aliases": [
+      "Schweinehack",
+      "Hackfleisch Schwein",
+      "Hack vom Schwein"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 238,
+      "protein": 17.5,
+      "fat": 19,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "schweineschnitzel",
+    "name": "Schweineschnitzel",
+    "aliases": [
+      "Schnitzel vom Schwein",
+      "Schweineschnitzel natur",
+      "Schnitzel natur"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 105,
+      "protein": 22,
+      "fat": 1.8,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "schweinefilet",
+    "name": "Schweinefilet",
+    "aliases": [
+      "Filet vom Schwein",
+      "Schweinelende"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 107,
+      "protein": 22,
+      "fat": 2,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "schweinebauch",
+    "name": "Schweinebauch",
+    "aliases": [
+      "Bauchfleisch",
+      "Bauchfleisch vom Schwein",
+      "Schweinebauchfleisch"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 330,
+      "protein": 14,
+      "fat": 30,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "schweinekotelett",
+    "name": "Schweinekotelett",
+    "aliases": [
+      "Kotelett vom Schwein",
+      "Schweinekoteletts",
+      "Koteletts"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 125,
+      "protein": 21,
+      "fat": 4.5,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "gemischtes-hack",
+    "name": "Gemischtes Hackfleisch",
+    "aliases": [
+      "Hackfleisch",
+      "Hack gemischt",
+      "Gehacktes",
+      "Hackfleisch halb und halb"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 230,
+      "protein": 17.5,
+      "fat": 17.5,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "haehnchenbrust",
+    "name": "Hähnchenbrust",
+    "aliases": [
+      "Hühnerbrust",
+      "Hähnchenbrustfilet",
+      "Hühnchenbrust",
+      "Hühnerbrustfilet",
+      "Chicken Breast",
+      "Hähnchen",
+      "Huhn"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 106,
+      "protein": 23,
+      "fat": 1.2,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "haehnchenschenkel",
+    "name": "Hähnchenschenkel mit Haut",
+    "aliases": [
+      "Hähnchenkeule",
+      "Hühnerschenkel",
+      "Hähnchenunterschenkel",
+      "Hühnerkeule"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 176,
+      "protein": 17,
+      "fat": 12,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "haehnchenfluegel",
+    "name": "Hähnchenflügel",
+    "aliases": [
+      "Hühnerflügel",
+      "Chicken Wings",
+      "Hähnchenflügel mit Haut"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 189,
+      "protein": 18,
+      "fat": 13,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 80
+    }
+  },
+  {
+    "id": "putenbrust",
+    "name": "Putenbrust",
+    "aliases": [
+      "Putenbrustfilet",
+      "Truthahnbrust",
+      "Pute Brust"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 105,
+      "protein": 24,
+      "fat": 1,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "putenhack",
+    "name": "Putenhackfleisch",
+    "aliases": [
+      "Putenhack",
+      "Hackfleisch Pute",
+      "Truthahnhack"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 134,
+      "protein": 20,
+      "fat": 6,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "lammkotelett",
+    "name": "Lammkotelett",
+    "aliases": [
+      "Lammkoteletts",
+      "Kotelett vom Lamm",
+      "Lammrücken"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 248,
+      "protein": 17,
+      "fat": 20,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "lammkeule",
+    "name": "Lammkeule",
+    "aliases": [
+      "Keule vom Lamm",
+      "Lammfleisch Keule"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 161,
+      "protein": 20,
+      "fat": 9,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "ente",
+    "name": "Ente (Fleisch mit Haut)",
+    "aliases": [
+      "Entenfleisch",
+      "Entenbrust",
+      "Entenkeule"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 250,
+      "protein": 17.5,
+      "fat": 20,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "bacon",
+    "name": "Bacon",
+    "aliases": [
+      "Frühstücksspeck",
+      "Speck",
+      "Baconstreifen",
+      "Bacon Streifen",
+      "Bauchspeck"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 373,
+      "protein": 14,
+      "fat": 35,
+      "carbs": 0.5,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 15
+    }
+  },
+  {
+    "id": "kochschinken",
+    "name": "Kochschinken",
+    "aliases": [
+      "Schinken gekocht",
+      "Schinken",
+      "Formfleisch-Schinken"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 109,
+      "protein": 20,
+      "fat": 3,
+      "carbs": 0.5,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 20
+    }
+  },
+  {
+    "id": "rohschinken",
+    "name": "Rohschinken",
+    "aliases": [
+      "Schinken roh",
+      "Parmaschinken",
+      "Serranoschinken",
+      "Prosciutto"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 214,
+      "protein": 26,
+      "fat": 12,
+      "carbs": 0.5,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 15
+    }
+  },
+  {
+    "id": "salami",
+    "name": "Salami",
+    "aliases": [
+      "Salamiwurst",
+      "Salami Scheiben"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 399,
+      "protein": 20,
+      "fat": 35,
+      "carbs": 1,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 5
+    }
+  },
+  {
+    "id": "bratwurst",
+    "name": "Bratwurst",
+    "aliases": [
+      "Bratwürste",
+      "Rostbratwurst",
+      "Schweinebratwurst"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 290,
+      "protein": 13,
+      "fat": 26,
+      "carbs": 1,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 100
+    }
+  },
+  {
+    "id": "wiener",
+    "name": "Wiener Würstchen",
+    "aliases": [
+      "Wiener",
+      "Wienerle",
+      "Würstchen",
+      "Wiener Würstchen"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 259,
+      "protein": 12,
+      "fat": 23,
+      "carbs": 1,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 50
+    }
+  },
+  {
+    "id": "leberwurst",
+    "name": "Leberwurst",
+    "aliases": [
+      "Leberwurst fein",
+      "Streichleberwurst",
+      "Kalbsleberwurst"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 308,
+      "protein": 12,
+      "fat": 28,
+      "carbs": 2,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 20,
+      "el": 20
+    }
+  },
+  {
+    "id": "knochenbruehe",
+    "name": "Knochenbrühe",
+    "aliases": [
+      "Rinderknochenbrühe",
+      "Bone Broth",
+      "Fleischbrühe"
+    ],
+    "category": "fleisch",
+    "per100": {
+      "kcal": 10,
+      "protein": 1.5,
+      "fat": 0.3,
+      "carbs": 0.2,
+      "fiber": 0
+    },
+    "units": {
+      "ml": 1,
+      "tasse": 250
+    }
+  },
+  {
+    "id": "lachs",
+    "name": "Lachsfilet",
+    "aliases": [
+      "Lachs",
+      "Lachs frisch",
+      "Frischer Lachs",
+      "Lachsfilets"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 201,
+      "protein": 20,
+      "fat": 13.5,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "raeucherlachs",
+    "name": "Räucherlachs",
+    "aliases": [
+      "Lachs geräuchert",
+      "Geräucherter Lachs",
+      "Smoked Salmon"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 210,
+      "protein": 21,
+      "fat": 14,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 25
+    }
+  },
+  {
+    "id": "thunfisch-frisch",
+    "name": "Thunfisch (frisch)",
+    "aliases": [
+      "Thunfischsteak",
+      "Frischer Thunfisch",
+      "Thunfischfilet"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 130,
+      "protein": 23,
+      "fat": 4.5,
+      "carbs": 0,
+      "fiber": 0
+    }
+  },
+  {
+    "id": "thunfisch-dose-saft",
+    "name": "Thunfisch in eigenem Saft (Dose)",
+    "aliases": [
+      "Thunfisch",
+      "Thunfischkonserve",
+      "Thunfisch Dose",
+      "Thunfisch im eigenen Saft"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 109,
+      "protein": 25,
+      "fat": 1,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "dose": 130
+    }
+  },
+  {
+    "id": "thunfisch-dose-oel",
+    "name": "Thunfisch in Öl (Dose)",
+    "aliases": [
+      "Thunfisch in Öl",
+      "Thunfisch Öl Dose",
+      "Thunfisch in Olivenöl"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 217,
+      "protein": 25,
+      "fat": 13,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "dose": 130
+    }
+  },
+  {
+    "id": "kabeljau",
+    "name": "Kabeljau",
+    "aliases": [
+      "Kabeljaufilet",
+      "Dorsch",
+      "Kabeljau Filet"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 76,
+      "protein": 17.5,
+      "fat": 0.7,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "seelachs",
+    "name": "Seelachs",
+    "aliases": [
+      "Seelachsfilet",
+      "Köhler",
+      "Seelachs Filet"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 81,
+      "protein": 18,
+      "fat": 1,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "forelle",
+    "name": "Forelle",
+    "aliases": [
+      "Forellenfilet",
+      "Regenbogenforelle",
+      "Forelle frisch"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 107,
+      "protein": 20,
+      "fat": 3,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 200
+    }
+  },
+  {
+    "id": "makrele",
+    "name": "Makrele",
+    "aliases": [
+      "Makrelenfilet",
+      "Makrele frisch"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 184,
+      "protein": 19,
+      "fat": 12,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "hering",
+    "name": "Hering",
+    "aliases": [
+      "Heringsfilet",
+      "Matjes",
+      "Hering frisch"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 198,
+      "protein": 18,
+      "fat": 14,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 100
+    }
+  },
+  {
+    "id": "sardinen-dose",
+    "name": "Sardinen (Dose)",
+    "aliases": [
+      "Sardinen",
+      "Sardinen in Öl",
+      "Sardinenkonserve"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 195,
+      "protein": 24,
+      "fat": 11,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "dose": 90
+    }
+  },
+  {
+    "id": "garnelen",
+    "name": "Garnelen",
+    "aliases": [
+      "Shrimps",
+      "Riesengarnelen",
+      "Crevetten",
+      "Scampi"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 91,
+      "protein": 20,
+      "fat": 1,
+      "carbs": 0.5,
+      "fiber": 0
+    },
+    "units": {
+      "handvoll": 60
+    }
+  },
+  {
+    "id": "zander",
+    "name": "Zander",
+    "aliases": [
+      "Zanderfilet",
+      "Zander Filet"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 82,
+      "protein": 19,
+      "fat": 0.7,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "fischstaebchen",
+    "name": "Fischstäbchen",
+    "aliases": [
+      "Fischstäbchen paniert",
+      "Fischstaebchen",
+      "Fischstäbchen TK"
+    ],
+    "category": "fisch",
+    "per100": {
+      "kcal": 205,
+      "protein": 13,
+      "fat": 9,
+      "carbs": 16,
+      "fiber": 1
+    },
+    "units": {
+      "stueck": 30
+    }
+  },
+  {
+    "id": "ei",
+    "name": "Ei",
+    "aliases": [
+      "Eier",
+      "Hühnerei",
+      "Hühnereier",
+      "Hühnerei Größe M"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 142,
+      "protein": 12.5,
+      "fat": 10,
+      "carbs": 0.5,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 60
+    }
+  },
+  {
+    "id": "eigelb",
+    "name": "Eigelb",
+    "aliases": [
+      "Eidotter",
+      "Eigelbe",
+      "Dotter"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 344,
+      "protein": 16,
+      "fat": 31,
+      "carbs": 0.3,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 20
+    }
+  },
+  {
+    "id": "eiklar",
+    "name": "Eiklar",
+    "aliases": [
+      "Eiweiß",
+      "Eiklare",
+      "Hühnereiweiß"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 48,
+      "protein": 11,
+      "fat": 0.2,
+      "carbs": 0.7,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 33
+    }
+  },
+  {
+    "id": "butter",
+    "name": "Butter",
+    "aliases": [
+      "Süßrahmbutter",
+      "Markenbutter",
+      "Deutsche Markenbutter"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 743,
+      "protein": 0.7,
+      "fat": 82,
+      "carbs": 0.6,
+      "fiber": 0
+    },
+    "units": {
+      "el": 14,
+      "tl": 5,
+      "stueck": 250
+    }
+  },
+  {
+    "id": "butterschmalz",
+    "name": "Butterschmalz",
+    "aliases": [
+      "Ghee",
+      "Butterfett",
+      "Geklärte Butter",
+      "Bratbutter"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 895,
+      "protein": 0.1,
+      "fat": 99.5,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 12,
+      "tl": 4
+    }
+  },
+  {
+    "id": "sahne-30",
+    "name": "Sahne (30 %)",
+    "aliases": [
+      "Schlagsahne",
+      "Sahne",
+      "Schlagobers",
+      "Rahm",
+      "Sahne 30 Prozent"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 292,
+      "protein": 2.3,
+      "fat": 30,
+      "carbs": 3.3,
+      "fiber": 0
+    },
+    "units": {
+      "el": 15,
+      "becher": 200,
+      "ml": 1
+    }
+  },
+  {
+    "id": "schmand",
+    "name": "Schmand",
+    "aliases": [
+      "Schmand 24 %",
+      "Saure Sahne",
+      "Sauerrahm"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 242,
+      "protein": 3,
+      "fat": 24,
+      "carbs": 3.5,
+      "fiber": 0
+    },
+    "units": {
+      "el": 20,
+      "becher": 200
+    }
+  },
+  {
+    "id": "creme-fraiche",
+    "name": "Crème fraîche",
+    "aliases": [
+      "Creme fraiche",
+      "Crème fraiche",
+      "Creme fraîche"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 295,
+      "protein": 2.5,
+      "fat": 30,
+      "carbs": 3,
+      "fiber": 0
+    },
+    "units": {
+      "el": 20,
+      "becher": 150
+    }
+  },
+  {
+    "id": "vollmilch",
+    "name": "Vollmilch",
+    "aliases": [
+      "Milch",
+      "Milch 3,5 %",
+      "Kuhmilch",
+      "Frischmilch"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 65,
+      "protein": 3.4,
+      "fat": 3.6,
+      "carbs": 4.8,
+      "fiber": 0
+    },
+    "units": {
+      "ml": 1.03,
+      "tasse": 250,
+      "el": 15
+    }
+  },
+  {
+    "id": "milch-fettarm",
+    "name": "Milch fettarm (1,5 %)",
+    "aliases": [
+      "Fettarme Milch",
+      "Milch 1,5 %",
+      "Halbfettmilch",
+      "Leichtmilch"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 47,
+      "protein": 3.4,
+      "fat": 1.5,
+      "carbs": 4.9,
+      "fiber": 0
+    },
+    "units": {
+      "ml": 1.03,
+      "tasse": 250,
+      "el": 15
+    }
+  },
+  {
+    "id": "naturjoghurt",
+    "name": "Naturjoghurt 3,5 %",
+    "aliases": [
+      "Joghurt",
+      "Joghurt natur",
+      "Naturjoghurt",
+      "Vollmilchjoghurt"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 64,
+      "protein": 3.5,
+      "fat": 3.5,
+      "carbs": 4.7,
+      "fiber": 0
+    },
+    "units": {
+      "becher": 150,
+      "el": 20
+    }
+  },
+  {
+    "id": "griechischer-joghurt",
+    "name": "Griechischer Joghurt 10 %",
+    "aliases": [
+      "Joghurt griechisch",
+      "Griechischer Joghurt",
+      "Joghurt griechischer Art",
+      "Greek Yogurt"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 130,
+      "protein": 5.5,
+      "fat": 10,
+      "carbs": 3.5,
+      "fiber": 0
+    },
+    "units": {
+      "becher": 150,
+      "el": 20
+    }
+  },
+  {
+    "id": "skyr",
+    "name": "Skyr",
+    "aliases": [
+      "Skyr natur",
+      "Isländischer Joghurt",
+      "Skyr Natur"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 62,
+      "protein": 11,
+      "fat": 0.2,
+      "carbs": 4,
+      "fiber": 0
+    },
+    "units": {
+      "becher": 150,
+      "el": 25
+    }
+  },
+  {
+    "id": "magerquark",
+    "name": "Magerquark",
+    "aliases": [
+      "Quark",
+      "Quark mager",
+      "Quark 0,2 %",
+      "Mager-Quark"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 66,
+      "protein": 12,
+      "fat": 0.3,
+      "carbs": 3.5,
+      "fiber": 0
+    },
+    "units": {
+      "el": 30,
+      "becher": 250
+    }
+  },
+  {
+    "id": "speisequark-40",
+    "name": "Speisequark 40 %",
+    "aliases": [
+      "Quark 40 %",
+      "Sahnequark",
+      "Quark Vollfett",
+      "Speisequark"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 152,
+      "protein": 11,
+      "fat": 11,
+      "carbs": 3,
+      "fiber": 0
+    },
+    "units": {
+      "el": 30,
+      "becher": 250
+    }
+  },
+  {
+    "id": "huettenkaese",
+    "name": "Hüttenkäse",
+    "aliases": [
+      "Cottage Cheese",
+      "Hüttenkäse natur",
+      "Körniger Frischkäse"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 98,
+      "protein": 12,
+      "fat": 4.3,
+      "carbs": 3,
+      "fiber": 0
+    },
+    "units": {
+      "becher": 200,
+      "el": 25
+    }
+  },
+  {
+    "id": "frischkaese",
+    "name": "Frischkäse (Doppelrahm)",
+    "aliases": [
+      "Frischkäse",
+      "Frischkäse Doppelrahmstufe",
+      "Doppelrahmfrischkäse",
+      "Rahmfrischkäse"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 252,
+      "protein": 5.5,
+      "fat": 24,
+      "carbs": 3.5,
+      "fiber": 0
+    },
+    "units": {
+      "el": 20,
+      "becher": 200
+    }
+  },
+  {
+    "id": "mozzarella",
+    "name": "Mozzarella",
+    "aliases": [
+      "Mozzarella Kugel",
+      "Büffelmozzarella",
+      "Mozzarella Kugeln"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 245,
+      "protein": 18,
+      "fat": 18,
+      "carbs": 1,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 125,
+      "scheibe": 20
+    }
+  },
+  {
+    "id": "feta",
+    "name": "Feta",
+    "aliases": [
+      "Fetakäse",
+      "Schafskäse",
+      "Feta Käse",
+      "Hirtenkäse"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 255,
+      "protein": 15,
+      "fat": 21,
+      "carbs": 1,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 30,
+      "handvoll": 30
+    }
+  },
+  {
+    "id": "gouda",
+    "name": "Gouda",
+    "aliases": [
+      "Käse",
+      "Gouda Scheiben",
+      "Schnittkäse",
+      "Gouda jung"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 352,
+      "protein": 25,
+      "fat": 28,
+      "carbs": 0.1,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 25
+    }
+  },
+  {
+    "id": "emmentaler",
+    "name": "Emmentaler",
+    "aliases": [
+      "Emmentaler Käse",
+      "Emmentaler Scheiben",
+      "Schweizer Käse"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 390,
+      "protein": 28,
+      "fat": 30,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 25
+    }
+  },
+  {
+    "id": "parmesan",
+    "name": "Parmesan",
+    "aliases": [
+      "Parmigiano Reggiano",
+      "Parmesan gerieben",
+      "Grana Padano",
+      "Hartkäse gerieben"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 396,
+      "protein": 36,
+      "fat": 28,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 7,
+      "scheibe": 10
+    }
+  },
+  {
+    "id": "cheddar",
+    "name": "Cheddar",
+    "aliases": [
+      "Cheddar Käse",
+      "Cheddar Scheiben",
+      "Cheddarkäse"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 399,
+      "protein": 25,
+      "fat": 33,
+      "carbs": 0.5,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 25
+    }
+  },
+  {
+    "id": "camembert",
+    "name": "Camembert",
+    "aliases": [
+      "Camembert Käse",
+      "Brie",
+      "Weichkäse"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 282,
+      "protein": 20,
+      "fat": 22,
+      "carbs": 0.5,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 125
+    }
+  },
+  {
+    "id": "mascarpone",
+    "name": "Mascarpone",
+    "aliases": [
+      "Mascarpone Käse",
+      "Mascarponecreme"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 410,
+      "protein": 4.5,
+      "fat": 42,
+      "carbs": 3.5,
+      "fiber": 0
+    },
+    "units": {
+      "el": 25
+    }
+  },
+  {
+    "id": "halloumi",
+    "name": "Halloumi",
+    "aliases": [
+      "Grillkäse",
+      "Halloumi Käse",
+      "Grillkäse Halloumi"
+    ],
+    "category": "eier-milch",
+    "per100": {
+      "kcal": 294,
+      "protein": 22,
+      "fat": 22,
+      "carbs": 2,
+      "fiber": 0
+    },
+    "units": {
+      "scheibe": 30
+    }
+  },
+  {
+    "id": "brokkoli",
+    "name": "Brokkoli",
+    "aliases": [
+      "Broccoli",
+      "Brokkoliröschen",
+      "Spargelkohl"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 33,
+      "protein": 3.4,
+      "fat": 0.4,
+      "carbs": 2.7,
+      "fiber": 3
+    },
+    "units": {
+      "stueck": 300,
+      "handvoll": 60
+    }
+  },
+  {
+    "id": "blumenkohl",
+    "name": "Blumenkohl",
+    "aliases": [
+      "Karfiol",
+      "Blumenkohlröschen",
+      "Cauliflower"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 27,
+      "protein": 2.5,
+      "fat": 0.3,
+      "carbs": 2.3,
+      "fiber": 2.9
+    },
+    "units": {
+      "stueck": 600,
+      "handvoll": 60
+    }
+  },
+  {
+    "id": "zucchini",
+    "name": "Zucchini",
+    "aliases": [
+      "Zucchinis",
+      "Zucchetti",
+      "Courgette"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 20,
+      "protein": 2.1,
+      "fat": 0.4,
+      "carbs": 2,
+      "fiber": 1.1
+    },
+    "units": {
+      "stueck": 250
+    }
+  },
+  {
+    "id": "aubergine",
+    "name": "Aubergine",
+    "aliases": [
+      "Auberginen",
+      "Eierfrucht"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 22,
+      "protein": 1.2,
+      "fat": 0.2,
+      "carbs": 2.5,
+      "fiber": 3
+    },
+    "units": {
+      "stueck": 250
+    }
+  },
+  {
+    "id": "paprika-rot",
+    "name": "Paprika rot",
+    "aliases": [
+      "Rote Paprika",
+      "Paprika",
+      "Paprikaschote rot",
+      "Paprikaschoten"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 28,
+      "protein": 1,
+      "fat": 0.3,
+      "carbs": 4.2,
+      "fiber": 2
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "tomate",
+    "name": "Tomate",
+    "aliases": [
+      "Tomaten",
+      "Fleischtomate",
+      "Strauchtomate"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 18,
+      "protein": 0.9,
+      "fat": 0.2,
+      "carbs": 2.6,
+      "fiber": 1
+    },
+    "units": {
+      "stueck": 100
+    }
+  },
+  {
+    "id": "kirschtomaten",
+    "name": "Kirschtomaten",
+    "aliases": [
+      "Cherrytomaten",
+      "Cocktailtomaten",
+      "Datteltomaten"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 20,
+      "protein": 0.9,
+      "fat": 0.2,
+      "carbs": 3,
+      "fiber": 1.2
+    },
+    "units": {
+      "stueck": 15,
+      "handvoll": 80
+    }
+  },
+  {
+    "id": "gurke",
+    "name": "Gurke",
+    "aliases": [
+      "Salatgurke",
+      "Gurken",
+      "Schlangengurke"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 12,
+      "protein": 0.6,
+      "fat": 0.1,
+      "carbs": 1.8,
+      "fiber": 0.5
+    },
+    "units": {
+      "stueck": 400
+    }
+  },
+  {
+    "id": "spinat",
+    "name": "Spinat",
+    "aliases": [
+      "Blattspinat",
+      "Babyspinat",
+      "Spinat frisch"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 21,
+      "protein": 2.6,
+      "fat": 0.4,
+      "carbs": 0.6,
+      "fiber": 2.2
+    },
+    "units": {
+      "handvoll": 30
+    }
+  },
+  {
+    "id": "feldsalat",
+    "name": "Feldsalat",
+    "aliases": [
+      "Rapunzel",
+      "Vogerlsalat",
+      "Ackersalat"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 17,
+      "protein": 2,
+      "fat": 0.4,
+      "carbs": 0.7,
+      "fiber": 1.5
+    },
+    "units": {
+      "handvoll": 25
+    }
+  },
+  {
+    "id": "rucola",
+    "name": "Rucola",
+    "aliases": [
+      "Rauke",
+      "Ruccola",
+      "Arugula"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 28,
+      "protein": 2.6,
+      "fat": 0.7,
+      "carbs": 2.1,
+      "fiber": 1.6
+    },
+    "units": {
+      "handvoll": 20
+    }
+  },
+  {
+    "id": "eisbergsalat",
+    "name": "Eisbergsalat",
+    "aliases": [
+      "Eisberg",
+      "Eissalat",
+      "Eisbergsalat Kopf"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 15,
+      "protein": 0.9,
+      "fat": 0.2,
+      "carbs": 1.8,
+      "fiber": 1.3
+    },
+    "units": {
+      "stueck": 500,
+      "handvoll": 25
+    }
+  },
+  {
+    "id": "kopfsalat",
+    "name": "Kopfsalat",
+    "aliases": [
+      "Salat",
+      "Grüner Salat",
+      "Blattsalat",
+      "Buttersalat"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 14,
+      "protein": 1.3,
+      "fat": 0.2,
+      "carbs": 1.1,
+      "fiber": 1.5
+    },
+    "units": {
+      "stueck": 250,
+      "handvoll": 25
+    }
+  },
+  {
+    "id": "gruenkohl",
+    "name": "Grünkohl",
+    "aliases": [
+      "Braunkohl",
+      "Kale",
+      "Federkohl"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 42,
+      "protein": 4.3,
+      "fat": 0.9,
+      "carbs": 2.5,
+      "fiber": 4.2
+    },
+    "units": {
+      "handvoll": 40
+    }
+  },
+  {
+    "id": "weisskohl",
+    "name": "Weißkohl",
+    "aliases": [
+      "Weisskohl",
+      "Weißkraut",
+      "Kappes",
+      "Krautkopf"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 25,
+      "protein": 1.3,
+      "fat": 0.2,
+      "carbs": 3.3,
+      "fiber": 2.5
+    },
+    "units": {
+      "stueck": 1000
+    }
+  },
+  {
+    "id": "rotkohl",
+    "name": "Rotkohl",
+    "aliases": [
+      "Blaukraut",
+      "Rotkraut",
+      "Blaukohl"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 27,
+      "protein": 1.5,
+      "fat": 0.2,
+      "carbs": 3.5,
+      "fiber": 2.5
+    },
+    "units": {
+      "stueck": 1000
+    }
+  },
+  {
+    "id": "rosenkohl",
+    "name": "Rosenkohl",
+    "aliases": [
+      "Sprossenkohl",
+      "Rosenkohlröschen"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 40,
+      "protein": 4.5,
+      "fat": 0.4,
+      "carbs": 3.3,
+      "fiber": 3.8
+    },
+    "units": {
+      "handvoll": 60
+    }
+  },
+  {
+    "id": "spitzkohl",
+    "name": "Spitzkohl",
+    "aliases": [
+      "Spitzkraut",
+      "Spitzkohlkopf"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 26,
+      "protein": 1.5,
+      "fat": 0.2,
+      "carbs": 3.2,
+      "fiber": 2.5
+    },
+    "units": {
+      "stueck": 600
+    }
+  },
+  {
+    "id": "champignons",
+    "name": "Champignons",
+    "aliases": [
+      "Pilze",
+      "Egerlinge",
+      "Champignon",
+      "Zuchtchampignons"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 19,
+      "protein": 2.7,
+      "fat": 0.3,
+      "carbs": 0.5,
+      "fiber": 1.5
+    },
+    "units": {
+      "stueck": 20,
+      "handvoll": 50
+    }
+  },
+  {
+    "id": "zwiebel",
+    "name": "Zwiebel",
+    "aliases": [
+      "Zwiebeln",
+      "Küchenzwiebel",
+      "Gemüsezwiebel"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 38,
+      "protein": 1.2,
+      "fat": 0.2,
+      "carbs": 8,
+      "fiber": 1.7
+    },
+    "units": {
+      "stueck": 90
+    }
+  },
+  {
+    "id": "knoblauch",
+    "name": "Knoblauch",
+    "aliases": [
+      "Knoblauchzehe",
+      "Knoblauchzehen",
+      "Knobi"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 140,
+      "protein": 6.4,
+      "fat": 0.1,
+      "carbs": 28,
+      "fiber": 2
+    },
+    "units": {
+      "zehe": 3,
+      "stueck": 3
+    }
+  },
+  {
+    "id": "lauch",
+    "name": "Lauch",
+    "aliases": [
+      "Porree",
+      "Lauchstange",
+      "Lauchstangen"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 28,
+      "protein": 2.1,
+      "fat": 0.3,
+      "carbs": 3,
+      "fiber": 2.3
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "fruehlingszwiebel",
+    "name": "Frühlingszwiebel",
+    "aliases": [
+      "Frühlingszwiebeln",
+      "Lauchzwiebel",
+      "Lauchzwiebeln"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 30,
+      "protein": 1.8,
+      "fat": 0.2,
+      "carbs": 4,
+      "fiber": 2.6
+    },
+    "units": {
+      "stueck": 15,
+      "bund": 80
+    }
+  },
+  {
+    "id": "karotte",
+    "name": "Karotte",
+    "aliases": [
+      "Karotten",
+      "Möhre",
+      "Möhren",
+      "Mohrrübe",
+      "Gelbe Rübe"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 32,
+      "protein": 0.9,
+      "fat": 0.2,
+      "carbs": 5,
+      "fiber": 2.8
+    },
+    "units": {
+      "stueck": 80
+    }
+  },
+  {
+    "id": "sellerie-knolle",
+    "name": "Sellerie (Knolle)",
+    "aliases": [
+      "Knollensellerie",
+      "Sellerieknolle",
+      "Sellerie"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 26,
+      "protein": 1.5,
+      "fat": 0.3,
+      "carbs": 2.3,
+      "fiber": 4.2
+    },
+    "units": {
+      "stueck": 400
+    }
+  },
+  {
+    "id": "staudensellerie",
+    "name": "Staudensellerie",
+    "aliases": [
+      "Bleichsellerie",
+      "Stangensellerie",
+      "Selleriestange"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 14,
+      "protein": 0.9,
+      "fat": 0.2,
+      "carbs": 1.4,
+      "fiber": 1.6
+    },
+    "units": {
+      "stueck": 40
+    }
+  },
+  {
+    "id": "kuerbis-hokkaido",
+    "name": "Kürbis (Hokkaido)",
+    "aliases": [
+      "Hokkaido",
+      "Hokkaido-Kürbis",
+      "Hokkaidokürbis",
+      "Kürbis"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 32,
+      "protein": 1.8,
+      "fat": 0.3,
+      "carbs": 5,
+      "fiber": 2.5
+    },
+    "units": {
+      "stueck": 800
+    }
+  },
+  {
+    "id": "spargel",
+    "name": "Spargel",
+    "aliases": [
+      "Grüner Spargel",
+      "Weißer Spargel",
+      "Spargelstangen"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 20,
+      "protein": 1.9,
+      "fat": 0.2,
+      "carbs": 2,
+      "fiber": 1.3
+    },
+    "units": {
+      "stueck": 20
+    }
+  },
+  {
+    "id": "gruene-bohnen",
+    "name": "Grüne Bohnen",
+    "aliases": [
+      "Brechbohnen",
+      "Buschbohnen",
+      "Gartenbohnen",
+      "Prinzessbohnen"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 30,
+      "protein": 2.4,
+      "fat": 0.2,
+      "carbs": 4,
+      "fiber": 2.8
+    },
+    "units": {
+      "handvoll": 50
+    }
+  },
+  {
+    "id": "fenchel",
+    "name": "Fenchel",
+    "aliases": [
+      "Fenchelknolle",
+      "Knollenfenchel"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 24,
+      "protein": 1.2,
+      "fat": 0.2,
+      "carbs": 3,
+      "fiber": 3
+    },
+    "units": {
+      "stueck": 250
+    }
+  },
+  {
+    "id": "kohlrabi",
+    "name": "Kohlrabi",
+    "aliases": [
+      "Kohlrabiknolle"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 25,
+      "protein": 1.7,
+      "fat": 0.1,
+      "carbs": 3.7,
+      "fiber": 1.4
+    },
+    "units": {
+      "stueck": 200
+    }
+  },
+  {
+    "id": "radieschen",
+    "name": "Radieschen",
+    "aliases": [
+      "Radies",
+      "Radieserl"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 17,
+      "protein": 1.1,
+      "fat": 0.2,
+      "carbs": 2,
+      "fiber": 1.6
+    },
+    "units": {
+      "stueck": 12,
+      "bund": 100
+    }
+  },
+  {
+    "id": "rote-bete",
+    "name": "Rote Bete",
+    "aliases": [
+      "Rote Beete",
+      "Rote Rübe",
+      "Rotebete",
+      "Rande"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 40,
+      "protein": 1.6,
+      "fat": 0.1,
+      "carbs": 7,
+      "fiber": 2.5
+    },
+    "units": {
+      "stueck": 100
+    }
+  },
+  {
+    "id": "avocado",
+    "name": "Avocado",
+    "aliases": [
+      "Avocados",
+      "Avokado"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 160,
+      "protein": 2,
+      "fat": 15,
+      "carbs": 1.8,
+      "fiber": 6.3
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "oliven",
+    "name": "Oliven",
+    "aliases": [
+      "Olive",
+      "Grüne Oliven",
+      "Schwarze Oliven",
+      "Oliven entsteint"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 122,
+      "protein": 1,
+      "fat": 12,
+      "carbs": 1,
+      "fiber": 3
+    },
+    "units": {
+      "stueck": 4,
+      "handvoll": 30
+    }
+  },
+  {
+    "id": "sauerkraut",
+    "name": "Sauerkraut",
+    "aliases": [
+      "Sauerkohl",
+      "Sauerkraut roh"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 17,
+      "protein": 1.1,
+      "fat": 0.2,
+      "carbs": 1.5,
+      "fiber": 2.2
+    },
+    "units": {
+      "el": 20,
+      "handvoll": 50
+    }
+  },
+  {
+    "id": "suesskartoffel",
+    "name": "Süßkartoffel",
+    "aliases": [
+      "Süßkartoffeln",
+      "Batate",
+      "Sweet Potato"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 82,
+      "protein": 1.6,
+      "fat": 0.1,
+      "carbs": 17,
+      "fiber": 3
+    },
+    "units": {
+      "stueck": 200
+    }
+  },
+  {
+    "id": "kartoffel-roh",
+    "name": "Kartoffel roh",
+    "aliases": [
+      "Kartoffeln",
+      "Kartoffel",
+      "Erdäpfel",
+      "Speisekartoffeln"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 72,
+      "protein": 2,
+      "fat": 0.1,
+      "carbs": 15.5,
+      "fiber": 2
+    },
+    "units": {
+      "stueck": 90
+    }
+  },
+  {
+    "id": "kartoffel-gekocht",
+    "name": "Kartoffel gekocht",
+    "aliases": [
+      "Kartoffeln gekocht",
+      "Salzkartoffeln",
+      "Pellkartoffeln",
+      "Gekochte Kartoffeln"
+    ],
+    "category": "gemuese",
+    "per100": {
+      "kcal": 70,
+      "protein": 1.8,
+      "fat": 0.1,
+      "carbs": 15,
+      "fiber": 1.6
+    },
+    "units": {
+      "stueck": 80
+    }
+  },
+  {
+    "id": "apfel",
+    "name": "Apfel",
+    "aliases": [
+      "Äpfel",
+      "Tafelapfel",
+      "Apfel mit Schale"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 54,
+      "protein": 0.3,
+      "fat": 0.4,
+      "carbs": 11.4,
+      "fiber": 2
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "banane",
+    "name": "Banane",
+    "aliases": [
+      "Bananen"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 92,
+      "protein": 1.1,
+      "fat": 0.3,
+      "carbs": 20.5,
+      "fiber": 2
+    },
+    "units": {
+      "stueck": 120
+    }
+  },
+  {
+    "id": "erdbeeren",
+    "name": "Erdbeeren",
+    "aliases": [
+      "Erdbeere"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 32,
+      "protein": 0.7,
+      "fat": 0.4,
+      "carbs": 5.5,
+      "fiber": 2
+    },
+    "units": {
+      "handvoll": 60
+    }
+  },
+  {
+    "id": "himbeeren",
+    "name": "Himbeeren",
+    "aliases": [
+      "Himbeere"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 36,
+      "protein": 1.2,
+      "fat": 0.3,
+      "carbs": 4.8,
+      "fiber": 4.7
+    },
+    "units": {
+      "handvoll": 60
+    }
+  },
+  {
+    "id": "heidelbeeren",
+    "name": "Heidelbeeren",
+    "aliases": [
+      "Blaubeeren",
+      "Heidelbeere",
+      "Blaubeere"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 53,
+      "protein": 0.7,
+      "fat": 0.5,
+      "carbs": 9,
+      "fiber": 4.9
+    },
+    "units": {
+      "handvoll": 60
+    }
+  },
+  {
+    "id": "brombeeren",
+    "name": "Brombeeren",
+    "aliases": [
+      "Brombeere"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 40,
+      "protein": 1.2,
+      "fat": 0.5,
+      "carbs": 5,
+      "fiber": 5
+    },
+    "units": {
+      "handvoll": 60
+    }
+  },
+  {
+    "id": "orange",
+    "name": "Orange",
+    "aliases": [
+      "Orangen",
+      "Apfelsine",
+      "Apfelsinen"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 43,
+      "protein": 0.9,
+      "fat": 0.2,
+      "carbs": 8.3,
+      "fiber": 2.2
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "zitronensaft",
+    "name": "Zitronensaft",
+    "aliases": [
+      "Zitrone (Saft)",
+      "Saft von Zitrone",
+      "Zitronensaft frisch"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 13,
+      "protein": 0.4,
+      "fat": 0.2,
+      "carbs": 2.5,
+      "fiber": 0
+    },
+    "units": {
+      "el": 15,
+      "tl": 5,
+      "ml": 1.03
+    }
+  },
+  {
+    "id": "weintrauben",
+    "name": "Weintrauben",
+    "aliases": [
+      "Trauben",
+      "Weintraube",
+      "Tafeltrauben"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 71,
+      "protein": 0.7,
+      "fat": 0.2,
+      "carbs": 16,
+      "fiber": 1.5
+    },
+    "units": {
+      "handvoll": 60
+    }
+  },
+  {
+    "id": "birne",
+    "name": "Birne",
+    "aliases": [
+      "Birnen",
+      "Tafelbirne"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 58,
+      "protein": 0.4,
+      "fat": 0.3,
+      "carbs": 12,
+      "fiber": 3
+    },
+    "units": {
+      "stueck": 150
+    }
+  },
+  {
+    "id": "kiwi",
+    "name": "Kiwi",
+    "aliases": [
+      "Kiwis",
+      "Kiwifrucht"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 49,
+      "protein": 1,
+      "fat": 0.6,
+      "carbs": 9,
+      "fiber": 1.9
+    },
+    "units": {
+      "stueck": 80
+    }
+  },
+  {
+    "id": "mango",
+    "name": "Mango",
+    "aliases": [
+      "Mangos",
+      "Mangofrucht"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 60,
+      "protein": 0.5,
+      "fat": 0.3,
+      "carbs": 13,
+      "fiber": 1.8
+    },
+    "units": {
+      "stueck": 250
+    }
+  },
+  {
+    "id": "ananas",
+    "name": "Ananas",
+    "aliases": [
+      "Ananasfrucht",
+      "Frische Ananas"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 52,
+      "protein": 0.5,
+      "fat": 0.2,
+      "carbs": 11.5,
+      "fiber": 1.4
+    }
+  },
+  {
+    "id": "wassermelone",
+    "name": "Wassermelone",
+    "aliases": [
+      "Melone",
+      "Wassermelonen"
+    ],
+    "category": "obst",
+    "per100": {
+      "kcal": 33,
+      "protein": 0.6,
+      "fat": 0.2,
+      "carbs": 7.5,
+      "fiber": 0.4
+    }
+  },
+  {
+    "id": "mandeln",
+    "name": "Mandeln",
+    "aliases": [
+      "Mandelkerne",
+      "Mandeln ganz",
+      "Mandel",
+      "Gemahlene Mandeln",
+      "Mandeln gemahlen"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 580,
+      "protein": 21,
+      "fat": 50,
+      "carbs": 5,
+      "fiber": 10
+    },
+    "units": {
+      "handvoll": 25,
+      "el": 10
+    }
+  },
+  {
+    "id": "walnuesse",
+    "name": "Walnüsse",
+    "aliases": [
+      "Walnusskerne",
+      "Walnuss",
+      "Walnüsse ohne Schale"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 680,
+      "protein": 15,
+      "fat": 65,
+      "carbs": 4,
+      "fiber": 7
+    },
+    "units": {
+      "handvoll": 25,
+      "el": 8
+    }
+  },
+  {
+    "id": "haselnuesse",
+    "name": "Haselnüsse",
+    "aliases": [
+      "Haselnusskerne",
+      "Haselnuss"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 650,
+      "protein": 14,
+      "fat": 61,
+      "carbs": 7,
+      "fiber": 10
+    },
+    "units": {
+      "handvoll": 25,
+      "el": 10
+    }
+  },
+  {
+    "id": "cashews",
+    "name": "Cashews",
+    "aliases": [
+      "Cashewkerne",
+      "Cashewnüsse",
+      "Cashew"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 582,
+      "protein": 18,
+      "fat": 44,
+      "carbs": 27,
+      "fiber": 3
+    },
+    "units": {
+      "handvoll": 25,
+      "el": 10
+    }
+  },
+  {
+    "id": "macadamia",
+    "name": "Macadamia",
+    "aliases": [
+      "Macadamianüsse",
+      "Macadamia-Nüsse",
+      "Macadamia Nuss"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 740,
+      "protein": 8,
+      "fat": 76,
+      "carbs": 5,
+      "fiber": 8
+    },
+    "units": {
+      "handvoll": 25
+    }
+  },
+  {
+    "id": "pekannuesse",
+    "name": "Pekannüsse",
+    "aliases": [
+      "Pecannüsse",
+      "Pekannuss",
+      "Pecans"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 710,
+      "protein": 9,
+      "fat": 72,
+      "carbs": 4,
+      "fiber": 9
+    },
+    "units": {
+      "handvoll": 25
+    }
+  },
+  {
+    "id": "paranuesse",
+    "name": "Paranüsse",
+    "aliases": [
+      "Paranuss",
+      "Paranusskerne"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 680,
+      "protein": 14,
+      "fat": 66,
+      "carbs": 4,
+      "fiber": 7
+    },
+    "units": {
+      "stueck": 5,
+      "handvoll": 25
+    }
+  },
+  {
+    "id": "erdnuesse",
+    "name": "Erdnüsse",
+    "aliases": [
+      "Erdnuss",
+      "Erdnusskerne",
+      "Erdnüsse ungesalzen"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 593,
+      "protein": 26,
+      "fat": 49,
+      "carbs": 8,
+      "fiber": 8
+    },
+    "units": {
+      "handvoll": 25,
+      "el": 10
+    }
+  },
+  {
+    "id": "erdnussbutter",
+    "name": "Erdnussbutter",
+    "aliases": [
+      "Erdnussmus",
+      "Peanutbutter",
+      "Peanut Butter"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 602,
+      "protein": 25,
+      "fat": 50,
+      "carbs": 10,
+      "fiber": 6
+    },
+    "units": {
+      "el": 16,
+      "tl": 5
+    }
+  },
+  {
+    "id": "mandelmus",
+    "name": "Mandelmus",
+    "aliases": [
+      "Mandelbutter",
+      "Mandelpaste",
+      "Mandelmus hell"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 627,
+      "protein": 21,
+      "fat": 55,
+      "carbs": 7,
+      "fiber": 10
+    },
+    "units": {
+      "el": 16,
+      "tl": 5
+    }
+  },
+  {
+    "id": "chiasamen",
+    "name": "Chiasamen",
+    "aliases": [
+      "Chia",
+      "Chia Samen",
+      "Chia-Samen"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 440,
+      "protein": 17,
+      "fat": 31,
+      "carbs": 2,
+      "fiber": 34
+    },
+    "units": {
+      "el": 12,
+      "tl": 4
+    }
+  },
+  {
+    "id": "leinsamen",
+    "name": "Leinsamen",
+    "aliases": [
+      "Leinsaat",
+      "Leinsamen ganz",
+      "Leinsamen geschrotet"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 460,
+      "protein": 18,
+      "fat": 35,
+      "carbs": 2,
+      "fiber": 27
+    },
+    "units": {
+      "el": 10,
+      "tl": 3
+    }
+  },
+  {
+    "id": "sonnenblumenkerne",
+    "name": "Sonnenblumenkerne",
+    "aliases": [
+      "Sonnenblumenkern",
+      "Sonnenblumensamen"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 592,
+      "protein": 21,
+      "fat": 50,
+      "carbs": 10,
+      "fiber": 9
+    },
+    "units": {
+      "el": 10,
+      "handvoll": 25
+    }
+  },
+  {
+    "id": "kuerbiskerne",
+    "name": "Kürbiskerne",
+    "aliases": [
+      "Kürbiskern",
+      "Kürbissamen"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 566,
+      "protein": 30,
+      "fat": 46,
+      "carbs": 5,
+      "fiber": 6
+    },
+    "units": {
+      "el": 10,
+      "handvoll": 25
+    }
+  },
+  {
+    "id": "sesam",
+    "name": "Sesam",
+    "aliases": [
+      "Sesamsamen",
+      "Sesamkörner"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 610,
+      "protein": 18,
+      "fat": 58,
+      "carbs": 1,
+      "fiber": 12
+    },
+    "units": {
+      "el": 10,
+      "tl": 3
+    }
+  },
+  {
+    "id": "kokosraspeln",
+    "name": "Kokosraspeln",
+    "aliases": [
+      "Kokosflocken",
+      "Kokosraspel",
+      "Kokos geraspelt"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 644,
+      "protein": 7,
+      "fat": 62,
+      "carbs": 7,
+      "fiber": 15
+    },
+    "units": {
+      "el": 6
+    }
+  },
+  {
+    "id": "mandelmehl",
+    "name": "Mandelmehl (teilentölt)",
+    "aliases": [
+      "Mandelmehl",
+      "Mandelmehl entölt"
+    ],
+    "category": "nuesse-samen",
+    "per100": {
+      "kcal": 314,
+      "protein": 38,
+      "fat": 12,
+      "carbs": 7,
+      "fiber": 13
+    },
+    "units": {
+      "el": 8
+    }
+  },
+  {
+    "id": "olivenoel",
+    "name": "Olivenöl",
+    "aliases": [
+      "Olivenöl nativ extra",
+      "Olivenöl extra vergine",
+      "Olive Oil"
+    ],
+    "category": "fette-oele",
+    "per100": {
+      "kcal": 884,
+      "protein": 0,
+      "fat": 100,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 12,
+      "tl": 4,
+      "ml": 0.92
+    }
+  },
+  {
+    "id": "rapsoel",
+    "name": "Rapsöl",
+    "aliases": [
+      "Öl",
+      "Speiseöl",
+      "Pflanzenöl",
+      "Bratöl"
+    ],
+    "category": "fette-oele",
+    "per100": {
+      "kcal": 884,
+      "protein": 0,
+      "fat": 100,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 12,
+      "tl": 4,
+      "ml": 0.92
+    }
+  },
+  {
+    "id": "kokosoel",
+    "name": "Kokosöl",
+    "aliases": [
+      "Kokosfett",
+      "Kokosöl nativ",
+      "Coconut Oil"
+    ],
+    "category": "fette-oele",
+    "per100": {
+      "kcal": 885,
+      "protein": 0,
+      "fat": 99,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 12,
+      "tl": 4
+    }
+  },
+  {
+    "id": "schweineschmalz",
+    "name": "Schweineschmalz",
+    "aliases": [
+      "Schmalz",
+      "Schweinefett",
+      "Bratfett"
+    ],
+    "category": "fette-oele",
+    "per100": {
+      "kcal": 890,
+      "protein": 0,
+      "fat": 99.5,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 12,
+      "tl": 4
+    }
+  },
+  {
+    "id": "rindertalg",
+    "name": "Rindertalg",
+    "aliases": [
+      "Talg",
+      "Rinderfett",
+      "Rindfleischfett"
+    ],
+    "category": "fette-oele",
+    "per100": {
+      "kcal": 895,
+      "protein": 0,
+      "fat": 99.8,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 12,
+      "tl": 4
+    }
+  },
+  {
+    "id": "mayonnaise",
+    "name": "Mayonnaise",
+    "aliases": [
+      "Mayo",
+      "Majonäse",
+      "Mayonaise"
+    ],
+    "category": "fette-oele",
+    "per100": {
+      "kcal": 713,
+      "protein": 1.2,
+      "fat": 78,
+      "carbs": 1.5,
+      "fiber": 0
+    },
+    "units": {
+      "el": 15,
+      "tl": 5
+    }
+  },
+  {
+    "id": "mct-oel",
+    "name": "MCT-Öl",
+    "aliases": [
+      "MCT Öl",
+      "MCT-Oil",
+      "Mittelkettige Triglyceride"
+    ],
+    "category": "fette-oele",
+    "per100": {
+      "kcal": 830,
+      "protein": 0,
+      "fat": 100,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 12,
+      "tl": 4,
+      "ml": 0.94
+    }
+  },
+  {
+    "id": "leinoel",
+    "name": "Leinöl",
+    "aliases": [
+      "Leinsamenöl",
+      "Leinöl kaltgepresst"
+    ],
+    "category": "fette-oele",
+    "per100": {
+      "kcal": 884,
+      "protein": 0,
+      "fat": 100,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 12,
+      "tl": 4,
+      "ml": 0.92
+    }
+  },
+  {
+    "id": "haferflocken",
+    "name": "Haferflocken",
+    "aliases": [
+      "Haferflocken zart",
+      "Haferflocken kernig",
+      "Oats",
+      "Porridge Hafer"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 377,
+      "protein": 13.5,
+      "fat": 7,
+      "carbs": 60,
+      "fiber": 10
+    },
+    "units": {
+      "el": 8,
+      "handvoll": 30,
+      "tasse": 90
+    }
+  },
+  {
+    "id": "reis-roh",
+    "name": "Reis roh",
+    "aliases": [
+      "Reis",
+      "Basmatireis",
+      "Langkornreis",
+      "Jasminreis",
+      "Reis ungekocht"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 346,
+      "protein": 7,
+      "fat": 0.8,
+      "carbs": 77,
+      "fiber": 1.4
+    },
+    "units": {
+      "tasse": 180,
+      "el": 15
+    }
+  },
+  {
+    "id": "reis-gekocht",
+    "name": "Reis gekocht",
+    "aliases": [
+      "Gekochter Reis",
+      "Reis gegart",
+      "Basmatireis gekocht"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 126,
+      "protein": 2.5,
+      "fat": 0.3,
+      "carbs": 28,
+      "fiber": 0.4
+    },
+    "units": {
+      "tasse": 160,
+      "el": 15
+    }
+  },
+  {
+    "id": "nudeln-roh",
+    "name": "Nudeln roh",
+    "aliases": [
+      "Nudeln",
+      "Pasta",
+      "Spaghetti",
+      "Nudeln trocken",
+      "Penne"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 350,
+      "protein": 12.5,
+      "fat": 1.5,
+      "carbs": 70,
+      "fiber": 3
+    },
+    "units": {
+      "handvoll": 50
+    }
+  },
+  {
+    "id": "nudeln-gekocht",
+    "name": "Nudeln gekocht",
+    "aliases": [
+      "Gekochte Nudeln",
+      "Pasta gekocht",
+      "Spaghetti gekocht",
+      "Nudeln gegart"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 136,
+      "protein": 5,
+      "fat": 0.9,
+      "carbs": 26,
+      "fiber": 1.8
+    },
+    "units": {
+      "tasse": 150
+    }
+  },
+  {
+    "id": "vollkornnudeln-roh",
+    "name": "Vollkornnudeln roh",
+    "aliases": [
+      "Vollkornnudeln",
+      "Vollkornpasta",
+      "Vollkornspaghetti"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 340,
+      "protein": 13,
+      "fat": 2.5,
+      "carbs": 63,
+      "fiber": 7
+    },
+    "units": {
+      "handvoll": 50
+    }
+  },
+  {
+    "id": "vollkornbrot",
+    "name": "Vollkornbrot",
+    "aliases": [
+      "Vollkornbrot Scheibe",
+      "Schwarzbrot",
+      "Roggenvollkornbrot",
+      "Körnerbrot"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 215,
+      "protein": 7,
+      "fat": 1.5,
+      "carbs": 40,
+      "fiber": 7
+    },
+    "units": {
+      "scheibe": 50
+    }
+  },
+  {
+    "id": "weissbrot-toast",
+    "name": "Weißbrot / Toast",
+    "aliases": [
+      "Toast",
+      "Toastbrot",
+      "Weißbrot",
+      "Weizentoast"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 257,
+      "protein": 8,
+      "fat": 3,
+      "carbs": 48,
+      "fiber": 3
+    },
+    "units": {
+      "scheibe": 30
+    }
+  },
+  {
+    "id": "broetchen",
+    "name": "Brötchen",
+    "aliases": [
+      "Semmel",
+      "Schrippe",
+      "Weizenbrötchen",
+      "Brötchen weiß",
+      "Weckle"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 259,
+      "protein": 9,
+      "fat": 1,
+      "carbs": 52,
+      "fiber": 3
+    },
+    "units": {
+      "stueck": 60
+    }
+  },
+  {
+    "id": "quinoa-roh",
+    "name": "Quinoa roh",
+    "aliases": [
+      "Quinoa",
+      "Quinoasamen",
+      "Quinoa ungekocht"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 356,
+      "protein": 14,
+      "fat": 6,
+      "carbs": 58,
+      "fiber": 7
+    },
+    "units": {
+      "tasse": 170
+    }
+  },
+  {
+    "id": "couscous-roh",
+    "name": "Couscous roh",
+    "aliases": [
+      "Couscous",
+      "Couscous trocken",
+      "Cous Cous"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 350,
+      "protein": 12.5,
+      "fat": 1.5,
+      "carbs": 70,
+      "fiber": 3
+    },
+    "units": {
+      "tasse": 160
+    }
+  },
+  {
+    "id": "weizenmehl-405",
+    "name": "Weizenmehl 405",
+    "aliases": [
+      "Weizenmehl",
+      "Mehl",
+      "Mehl Type 405"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 348,
+      "protein": 10,
+      "fat": 1,
+      "carbs": 73,
+      "fiber": 3.5
+    },
+    "units": {
+      "el": 10,
+      "tasse": 130
+    }
+  },
+  {
+    "id": "kokosmehl",
+    "name": "Kokosmehl",
+    "aliases": [
+      "Kokosnussmehl",
+      "Coconut Flour"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 350,
+      "protein": 19,
+      "fat": 15,
+      "carbs": 20,
+      "fiber": 38
+    },
+    "units": {
+      "el": 8
+    }
+  },
+  {
+    "id": "flohsamenschalen",
+    "name": "Flohsamenschalen",
+    "aliases": [
+      "Flohsamen",
+      "Psyllium",
+      "Psylliumschalen",
+      "Flohsamenschalenpulver"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 180,
+      "protein": 2,
+      "fat": 0.5,
+      "carbs": 2,
+      "fiber": 80
+    },
+    "units": {
+      "tl": 4,
+      "el": 10
+    }
+  },
+  {
+    "id": "muesli-ungesuesst",
+    "name": "Müsli (ungesüßt)",
+    "aliases": [
+      "Müsli",
+      "Basismüsli",
+      "Müsli ohne Zucker",
+      "Früchtemüsli ungesüßt"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 353,
+      "protein": 11,
+      "fat": 6.5,
+      "carbs": 58,
+      "fiber": 9
+    },
+    "units": {
+      "el": 12,
+      "handvoll": 40
+    }
+  },
+  {
+    "id": "tortilla-wrap",
+    "name": "Tortilla-Wrap",
+    "aliases": [
+      "Wrap",
+      "Tortilla",
+      "Weizentortilla",
+      "Wraps"
+    ],
+    "category": "getreide-beilagen",
+    "per100": {
+      "kcal": 297,
+      "protein": 9,
+      "fat": 7,
+      "carbs": 48,
+      "fiber": 3
+    },
+    "units": {
+      "stueck": 60
+    }
+  },
+  {
+    "id": "linsen-roh",
+    "name": "Linsen roh",
+    "aliases": [
+      "Linsen",
+      "Tellerlinsen",
+      "Berglinsen",
+      "Linsen trocken"
+    ],
+    "category": "huelsenfruechte",
+    "per100": {
+      "kcal": 300,
+      "protein": 23.5,
+      "fat": 1.4,
+      "carbs": 42,
+      "fiber": 10
+    },
+    "units": {
+      "tasse": 200
+    }
+  },
+  {
+    "id": "rote-linsen-roh",
+    "name": "Rote Linsen roh",
+    "aliases": [
+      "Rote Linsen",
+      "Linsen rot",
+      "Rote Linsen trocken"
+    ],
+    "category": "huelsenfruechte",
+    "per100": {
+      "kcal": 325,
+      "protein": 24,
+      "fat": 1.5,
+      "carbs": 46,
+      "fiber": 10
+    },
+    "units": {
+      "tasse": 200
+    }
+  },
+  {
+    "id": "kichererbsen-dose",
+    "name": "Kichererbsen (Dose)",
+    "aliases": [
+      "Kichererbsen",
+      "Kichererbsen abgetropft",
+      "Kichererbsen Konserve"
+    ],
+    "category": "huelsenfruechte",
+    "per100": {
+      "kcal": 117,
+      "protein": 7,
+      "fat": 2.5,
+      "carbs": 14,
+      "fiber": 5
+    },
+    "units": {
+      "dose": 240,
+      "el": 15
+    }
+  },
+  {
+    "id": "kidneybohnen-dose",
+    "name": "Kidneybohnen (Dose)",
+    "aliases": [
+      "Kidneybohnen",
+      "Rote Bohnen",
+      "Kidneybohnen abgetropft"
+    ],
+    "category": "huelsenfruechte",
+    "per100": {
+      "kcal": 97,
+      "protein": 7,
+      "fat": 0.5,
+      "carbs": 13,
+      "fiber": 6
+    },
+    "units": {
+      "dose": 240,
+      "el": 15
+    }
+  },
+  {
+    "id": "weisse-bohnen-dose",
+    "name": "Weiße Bohnen (Dose)",
+    "aliases": [
+      "Weiße Bohnen",
+      "Weisse Bohnen",
+      "Cannellinibohnen",
+      "Weiße Bohnen abgetropft"
+    ],
+    "category": "huelsenfruechte",
+    "per100": {
+      "kcal": 98,
+      "protein": 6.5,
+      "fat": 0.5,
+      "carbs": 13,
+      "fiber": 5.5
+    },
+    "units": {
+      "dose": 240,
+      "el": 15
+    }
+  },
+  {
+    "id": "erbsen-tk",
+    "name": "Erbsen (TK)",
+    "aliases": [
+      "Erbsen",
+      "Tiefkühlerbsen",
+      "Erbsen tiefgekühlt",
+      "Grüne Erbsen"
+    ],
+    "category": "huelsenfruechte",
+    "per100": {
+      "kcal": 75,
+      "protein": 6,
+      "fat": 0.5,
+      "carbs": 9,
+      "fiber": 5
+    },
+    "units": {
+      "handvoll": 50,
+      "el": 15
+    }
+  },
+  {
+    "id": "tofu-natur",
+    "name": "Tofu natur",
+    "aliases": [
+      "Tofu",
+      "Naturtofu",
+      "Tofu pur"
+    ],
+    "category": "huelsenfruechte",
+    "per100": {
+      "kcal": 113,
+      "protein": 12,
+      "fat": 6.5,
+      "carbs": 1,
+      "fiber": 1
+    },
+    "units": {
+      "stueck": 200,
+      "scheibe": 40
+    }
+  },
+  {
+    "id": "edamame",
+    "name": "Edamame",
+    "aliases": [
+      "Sojabohnen grün",
+      "Edamame Bohnen",
+      "Edamame TK"
+    ],
+    "category": "huelsenfruechte",
+    "per100": {
+      "kcal": 124,
+      "protein": 12,
+      "fat": 5.5,
+      "carbs": 4,
+      "fiber": 5
+    },
+    "units": {
+      "handvoll": 50
+    }
+  },
+  {
+    "id": "salz",
+    "name": "Salz",
+    "aliases": [
+      "Speisesalz",
+      "Meersalz",
+      "Kochsalz",
+      "Jodsalz"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "tl": 5,
+      "prise": 0.4,
+      "el": 15
+    }
+  },
+  {
+    "id": "pfeffer",
+    "name": "Pfeffer",
+    "aliases": [
+      "Schwarzer Pfeffer",
+      "Pfeffer gemahlen",
+      "Pfeffer schwarz"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 175,
+      "protein": 10,
+      "fat": 3.3,
+      "carbs": 13,
+      "fiber": 25
+    },
+    "units": {
+      "tl": 2.5,
+      "prise": 0.4
+    }
+  },
+  {
+    "id": "senf",
+    "name": "Senf",
+    "aliases": [
+      "Senf mittelscharf",
+      "Mittelscharfer Senf",
+      "Tafelsenf"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 95,
+      "protein": 6,
+      "fat": 6,
+      "carbs": 4,
+      "fiber": 3
+    },
+    "units": {
+      "tl": 5,
+      "el": 15
+    }
+  },
+  {
+    "id": "tomatenmark",
+    "name": "Tomatenmark",
+    "aliases": [
+      "Tomatenmark dreifach konzentriert",
+      "Tomatenpüree"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 95,
+      "protein": 4.5,
+      "fat": 0.5,
+      "carbs": 17,
+      "fiber": 4
+    },
+    "units": {
+      "el": 15,
+      "tl": 5
+    }
+  },
+  {
+    "id": "passierte-tomaten",
+    "name": "Passierte Tomaten",
+    "aliases": [
+      "Tomaten passiert",
+      "Passata",
+      "Tomatenpassata",
+      "Tomatensoße passiert"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 25,
+      "protein": 1.3,
+      "fat": 0.2,
+      "carbs": 4,
+      "fiber": 1.3
+    },
+    "units": {
+      "dose": 400,
+      "ml": 1.04,
+      "el": 15
+    }
+  },
+  {
+    "id": "ketchup",
+    "name": "Ketchup",
+    "aliases": [
+      "Tomatenketchup",
+      "Tomatenketchup klassisch"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 105,
+      "protein": 1.5,
+      "fat": 0.2,
+      "carbs": 24,
+      "fiber": 0.8
+    },
+    "units": {
+      "el": 20,
+      "tl": 7
+    }
+  },
+  {
+    "id": "sojasauce",
+    "name": "Sojasauce",
+    "aliases": [
+      "Sojasoße",
+      "Soja Sauce",
+      "Soyasauce",
+      "Shoyu"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 50,
+      "protein": 8,
+      "fat": 0,
+      "carbs": 4,
+      "fiber": 0
+    },
+    "units": {
+      "el": 15,
+      "tl": 5,
+      "ml": 1.15
+    }
+  },
+  {
+    "id": "balsamico",
+    "name": "Balsamicoessig",
+    "aliases": [
+      "Balsamico",
+      "Aceto Balsamico",
+      "Balsamessig"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 62,
+      "protein": 0.5,
+      "fat": 0,
+      "carbs": 15,
+      "fiber": 0
+    },
+    "units": {
+      "el": 15,
+      "tl": 5,
+      "ml": 1.1
+    }
+  },
+  {
+    "id": "apfelessig",
+    "name": "Apfelessig",
+    "aliases": [
+      "Apfelessig naturtrüb",
+      "Obstessig"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 3,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0.5,
+      "fiber": 0
+    },
+    "units": {
+      "el": 15,
+      "tl": 5,
+      "ml": 1.01
+    }
+  },
+  {
+    "id": "honig",
+    "name": "Honig",
+    "aliases": [
+      "Bienenhonig",
+      "Blütenhonig",
+      "Waldhonig"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 320,
+      "protein": 0.4,
+      "fat": 0,
+      "carbs": 82,
+      "fiber": 0
+    },
+    "units": {
+      "el": 20,
+      "tl": 7,
+      "ml": 1.4
+    }
+  },
+  {
+    "id": "zucker",
+    "name": "Zucker",
+    "aliases": [
+      "Haushaltszucker",
+      "Kristallzucker",
+      "Weißer Zucker",
+      "Rohrzucker"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 400,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 100,
+      "fiber": 0
+    },
+    "units": {
+      "el": 12,
+      "tl": 4
+    }
+  },
+  {
+    "id": "erythrit",
+    "name": "Erythrit",
+    "aliases": [
+      "Erythritol",
+      "Erythrit Süßungsmittel",
+      "Zuckerersatz Erythrit"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 12,
+      "tl": 4
+    }
+  },
+  {
+    "id": "zartbitterschokolade-85",
+    "name": "Zartbitterschokolade 85 %",
+    "aliases": [
+      "Bitterschokolade",
+      "Zartbitterschokolade",
+      "Schokolade 85 %",
+      "Dunkle Schokolade"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 580,
+      "protein": 11,
+      "fat": 50,
+      "carbs": 14,
+      "fiber": 12
+    },
+    "units": {
+      "stueck": 10
+    }
+  },
+  {
+    "id": "kakaopulver",
+    "name": "Kakaopulver (schwach entölt)",
+    "aliases": [
+      "Kakao",
+      "Backkakao",
+      "Kakaopulver",
+      "Kakao ungesüßt"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 275,
+      "protein": 20,
+      "fat": 11,
+      "carbs": 10,
+      "fiber": 28
+    },
+    "units": {
+      "el": 8,
+      "tl": 3
+    }
+  },
+  {
+    "id": "gemuesebruehe",
+    "name": "Gemüsebrühe (zubereitet)",
+    "aliases": [
+      "Gemüsebrühe",
+      "Gemüsefond",
+      "Brühe Gemüse",
+      "Gemüsebrühe flüssig"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 5,
+      "protein": 0.3,
+      "fat": 0.1,
+      "carbs": 0.8,
+      "fiber": 0
+    },
+    "units": {
+      "ml": 1,
+      "tasse": 250
+    }
+  },
+  {
+    "id": "kokosmilch-dose",
+    "name": "Kokosmilch (Dose)",
+    "aliases": [
+      "Kokosmilch",
+      "Kokosnussmilch",
+      "Coconut Milk"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 174,
+      "protein": 2,
+      "fat": 17,
+      "carbs": 3,
+      "fiber": 0.5
+    },
+    "units": {
+      "dose": 400,
+      "ml": 1,
+      "el": 15
+    }
+  },
+  {
+    "id": "pesto-basilikum",
+    "name": "Pesto (Basilikum)",
+    "aliases": [
+      "Pesto",
+      "Basilikumpesto",
+      "Pesto Genovese",
+      "Pesto verde"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 445,
+      "protein": 5,
+      "fat": 45,
+      "carbs": 4,
+      "fiber": 2
+    },
+    "units": {
+      "el": 15,
+      "tl": 5
+    }
+  },
+  {
+    "id": "proteinpulver-whey",
+    "name": "Proteinpulver (Whey, neutral)",
+    "aliases": [
+      "Whey",
+      "Whey Protein",
+      "Proteinpulver",
+      "Eiweißpulver",
+      "Molkenprotein"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 394,
+      "protein": 80,
+      "fat": 6,
+      "carbs": 5,
+      "fiber": 0
+    },
+    "units": {
+      "stueck": 30,
+      "el": 10
+    }
+  },
+  {
+    "id": "gelatine",
+    "name": "Gelatine",
+    "aliases": [
+      "Gelatinepulver",
+      "Speisegelatine",
+      "Gelatine gemahlen"
+    ],
+    "category": "gewuerze-sonstiges",
+    "per100": {
+      "kcal": 340,
+      "protein": 85,
+      "fat": 0,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "el": 10,
+      "stueck": 2
+    }
+  },
+  {
+    "id": "wasser",
+    "name": "Wasser",
+    "aliases": [
+      "Leitungswasser",
+      "Mineralwasser",
+      "Trinkwasser"
+    ],
+    "category": "getraenke",
+    "per100": {
+      "kcal": 0,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 0,
+      "fiber": 0
+    },
+    "units": {
+      "ml": 1,
+      "tasse": 250
+    }
+  },
+  {
+    "id": "kaffee",
+    "name": "Kaffee schwarz",
+    "aliases": [
+      "Kaffee",
+      "Filterkaffee",
+      "Schwarzer Kaffee",
+      "Espresso"
+    ],
+    "category": "getraenke",
+    "per100": {
+      "kcal": 2,
+      "protein": 0.2,
+      "fat": 0,
+      "carbs": 0.3,
+      "fiber": 0
+    },
+    "units": {
+      "ml": 1,
+      "tasse": 200
+    }
+  },
+  {
+    "id": "mandeldrink",
+    "name": "Mandeldrink ungesüßt",
+    "aliases": [
+      "Mandelmilch",
+      "Mandeldrink",
+      "Mandelmilch ungesüßt"
+    ],
+    "category": "getraenke",
+    "per100": {
+      "kcal": 13,
+      "protein": 0.5,
+      "fat": 1.1,
+      "carbs": 0.2,
+      "fiber": 0
+    },
+    "units": {
+      "ml": 1,
+      "tasse": 250
+    }
+  },
+  {
+    "id": "haferdrink",
+    "name": "Haferdrink",
+    "aliases": [
+      "Hafermilch",
+      "Haferdrink natur",
+      "Oatmilk",
+      "Haferdrink ungesüßt"
+    ],
+    "category": "getraenke",
+    "per100": {
+      "kcal": 48,
+      "protein": 0.4,
+      "fat": 1.5,
+      "carbs": 9,
+      "fiber": 0.3
+    },
+    "units": {
+      "ml": 1.03,
+      "tasse": 250
+    }
+  },
+  {
+    "id": "orangensaft",
+    "name": "Orangensaft",
+    "aliases": [
+      "O-Saft",
+      "Orangensaft Direktsaft",
+      "Saft Orange"
+    ],
+    "category": "getraenke",
+    "per100": {
+      "kcal": 39,
+      "protein": 0.7,
+      "fat": 0.2,
+      "carbs": 8.5,
+      "fiber": 0.2
+    },
+    "units": {
+      "ml": 1.04,
+      "tasse": 200
+    }
+  },
+  {
+    "id": "cola",
+    "name": "Cola",
+    "aliases": [
+      "Coca-Cola",
+      "Cola Getränk",
+      "Limonade Cola",
+      "Softdrink Cola"
+    ],
+    "category": "getraenke",
+    "per100": {
+      "kcal": 42,
+      "protein": 0,
+      "fat": 0,
+      "carbs": 10.6,
+      "fiber": 0
+    },
+    "units": {
+      "ml": 1.04
+    }
+  }
+]

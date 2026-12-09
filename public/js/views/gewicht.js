@@ -1,5 +1,5 @@
 // Gewichts-Tracker: Eintragen, Kennzahlen, Verlaufsdiagramm und Einträge. Kein innerHTML.
-import { h, fill, fmt, fmtKg, todayISO, formatDate, statTile, field, confirmDialog, emptyState } from '../ui.js';
+import { h, fill, fmt, fmtKg, todayISO, formatDate, statTile, field, confirmDialog, emptyState, ring } from '../ui.js';
 import { sortEntries, movingAverage, weightStats } from '../core/weight.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -169,6 +169,21 @@ export async function render(root, ctx) {
           far ? (stats.toGoal < 0 ? 'weniger als jetzt' : 'mehr als jetzt') : null));
       }
       sections.push(h('div', { class: 'stat-grid' }, ...tiles));
+
+      // Weg zum Ziel: nur mit Wunschgewicht und wenn Start und Wunsch verschieden sind.
+      if (goal !== null && Math.abs(stats.start - goal) >= 0.05) {
+        const raw = ((stats.start - stats.current) / (stats.start - goal)) * 100;
+        const pct = Math.round(raw);
+        sections.push(h('section', { class: 'card card-lux stack goal-card' },
+          h('h2', { class: 'card-title' }, 'Weg zum Ziel'),
+          h('div', { class: 'goal-ring' },
+            ring(raw, {
+              size: 180,
+              label: `${fmt(pct)} %`,
+              sub: `bis ${fmtKg(goal)}`,
+              over: raw > 100,
+            }))));
+      }
     }
 
     // Verlauf
@@ -233,7 +248,11 @@ export async function render(root, ctx) {
     sections.push(listCard);
   }
 
-  fill(root, 
+  if (ctx.embedded) {
+    fill(root, h('div', { class: 'stack' }, ...sections));
+    return;
+  }
+  fill(root,
     h('div', { class: 'page' },
       h('h1', { class: 'page-title' }, 'Gewicht'),
       h('div', { class: 'stack' }, ...sections)));

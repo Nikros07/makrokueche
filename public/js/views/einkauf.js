@@ -1,12 +1,19 @@
-// Einkaufsliste: Rezepte mit Portionen, berechnete Liste zum Abhaken, eigene Einträge.
-import { h, fill, fmt, emptyState, confirmDialog, field } from '../ui.js';
+// Einkaufsliste: Rezepte mit Portionen, berechnete Liste zum Abhaken, eigene Einträge,
+// Übernahme aus dem Wochenplan und Teilen.
+import { h, fill, fmt, emptyState, confirmDialog, field, todayISO } from '../ui.js';
 import { buildShoppingList, formatAmount, CATEGORY_LABELS } from '../core/shopping.js';
+import { planSelections } from '../core/plan.js';
+import { weekDates } from '../core/diary.js';
 
 const MAX_PORTIONS = 50;
 const MAX_MANUAL = 200;
 const MAX_TEXT = 200;
 
 export async function render(root, ctx) {
+  if (!document.querySelector('link[href="css/views/einkauf.css"]')) {
+    document.head.appendChild(h('link', { rel: 'stylesheet', href: 'css/views/einkauf.css' }));
+  }
+
   const recipes = ctx.state.recipes || [];
   const foods = ctx.foods || [];
   const foodById = new Map(foods.map((f) => [f.id, f]));
@@ -44,10 +51,13 @@ export async function render(root, ctx) {
 
   // ---------- Statische Teile ----------
   const topSlot = h('div', { class: 'stack' });
+  const planSlot = h('div', { class: 'stack' });
   const recipesSlot = h('div', { class: 'stack' });
   const shoppingSlot = h('div', { class: 'stack' });
   const manualList = h('div');
   const countEl = h('p', { class: 'muted', 'aria-live': 'polite' });
+  const progressBar = h('span');
+  const progressEl = h('div', { class: 'progress', 'aria-hidden': 'true' }, progressBar);
 
   const manualInput = h('input', {
     class: 'input', type: 'text', maxlength: MAX_TEXT, placeholder: 'z. B. Küchenrolle', autocomplete: 'off',
@@ -61,15 +71,18 @@ export async function render(root, ctx) {
     manualForm,
     manualList);
 
-  const actionsRow = h('div', { class: 'row' },
-    h('button', { class: 'btn btn-ghost', type: 'button', onclick: onCopy }, 'Liste kopieren'),
+  const actionsRow = h('div', { class: 'row einkauf-actions' },
+    h('button', { class: 'btn btn-ghost', type: 'button', onclick: onShare }, 'Teilen'),
     h('button', { class: 'btn btn-ghost', type: 'button', onclick: onResetChecks }, 'Haken zurücksetzen'),
     h('button', { class: 'btn btn-danger', type: 'button', onclick: onClearAll }, 'Liste leeren'));
 
-  fill(root, 
+  fill(root,
     h('div', { class: 'page' },
-      h('h1', { class: 'page-title' }, 'Einkaufsliste'),
+      h('div', { class: 'page-head' },
+        h('span', { class: 'overline' }, 'Besorgungen'),
+        h('h1', { class: 'page-title' }, 'Einkauf')),
       topSlot,
+      planSlot,
       recipesSlot,
       shoppingSlot,
       manualCard,
@@ -90,6 +103,9 @@ export async function render(root, ctx) {
         () => ctx.navigate('#/rezepte'))
       : null);
 
+    const planSels = planSelectionsNow();
+    fill(planSlot, planSels.length ? planCard(planSels) : null);
+
     fill(recipesSlot, isEmpty ? null : recipesCard(sels));
 
     currentList = buildShoppingList(recipes, sels, foods);
@@ -99,11 +115,26 @@ export async function render(root, ctx) {
     drawCount();
   }
 
+  // Wochenplan der aktuellen Woche, nur Rezepte, die es noch gibt.
+  function planSelectionsNow() {
+    const today = ctx.today || todayISO();
+    return planSelections(ctx.state.plan || {}, weekDates(today))
+      .filter((s) => recipes.some((r) => r.id === s.recipeId));
+  }
+
+  function planCard(planSels) {
+    const count = planSels.length;
+    return h('section', { class: 'card card-lux stack', 'aria-labelledby': 'einkauf-plan-title' },
+      h('h2', { class: 'card-title', id: 'einkauf-plan-title' }, 'Wochenplan'),
+      h('p', { class: 'muted' },
+        `${fmt(count)} ${count === 1 ? 'Rezept ist' : 'Rezepte sind'} in dieser Woche geplant.`),
+      h('div', { class: 'row' },
+        h('button', { class: 'btn btn-ghost', type: 'button', onclick: () => onFromPlan(planSels) },
+          'Aus Wochenplan übernehmen')));
+  }
+
   function recipesCard(sels) {
     const list = h('ul', { class: 'list' });
-    if (!sels.length) {
-      fill(list);
-    }
     for (const sel of sels) {
       const recipe = recipeOf(sel.recipeId);
       const name = recipe ? recipe.name : '';
@@ -136,7 +167,7 @@ export async function render(root, ctx) {
       for (const it of items) {
         if (it.category !== lastCat) {
           lastCat = it.category;
-          body.push(h('h3', { class: 'card-title' }, CATEGORY_LABELS[it.category] || it.category));
+          body.push(h('h3', { class: 'section-title' }, CATEGORY_LABELS[it.category] || it.category));
           ul = h('ul', { class: 'list' });
           body.push(ul);
         }
@@ -158,9 +189,9 @@ export async function render(root, ctx) {
                 : null))));
       }
     }
-    return h('section', { class: 'card stack', 'aria-labelledby': 'einkauf-shop-title' },
+    return h('section', { class: 'card card-lux stack', 'aria-labelledby': 'einkauf-shop-title' },
       h('h2', { class: 'card-title', id: 'einkauf-shop-title' }, 'Einkaufen'),
-      items.length ? countEl : null,
+      items.length ? h('div', { class: 'einkauf-progress' }, countEl, progressEl) : null,
       body);
   }
 
@@ -186,11 +217,13 @@ export async function render(root, ctx) {
     return ul;
   }
 
-  // Nur die Zählzeile; die Checkboxen behalten ihren Zustand (Fokus bleibt).
+  // Nur die Zählzeile und der Balken; die Checkboxen behalten ihren Zustand (Fokus bleibt).
   function drawCount() {
     if (!currentList.length) return;
     const done = currentList.filter((it) => shop.checked[it.key] === true).length;
+    const pct = (done / currentList.length) * 100;
     countEl.textContent = `${fmt(done)} von ${fmt(currentList.length)} erledigt`;
+    progressBar.style.width = `${pct}%`;
   }
 
   // ---------- Aktionen ----------
@@ -263,7 +296,18 @@ export async function render(root, ctx) {
     save();
   }
 
-  async function onCopy() {
+  async function onFromPlan(planSels) {
+    const ok = await confirmDialog(
+      'Die aktuelle Rezeptauswahl durch den Wochenplan dieser Woche ersetzen?', 'Ersetzen');
+    if (!ok) return;
+    shop.selections = planSels.map((s) => ({ recipeId: s.recipeId, portions: s.portions }));
+    draw();
+    save();
+    ctx.toast('Aus dem Wochenplan übernommen', 'ok');
+  }
+
+  // Text der Liste ohne abgehakte Einträge.
+  function buildText() {
     const lines = [];
     let lastCat = null;
     for (const it of currentList) {
@@ -281,7 +325,21 @@ export async function render(root, ctx) {
       lines.push('Eigene Einträge');
       for (const e of openManual) lines.push(`- ${e.text}`);
     }
-    const text = lines.join('\n') + '\n';
+    return lines.join('\n') + '\n';
+  }
+
+  // Teilen über das System, falls möglich; sonst in die Zwischenablage kopieren.
+  async function onShare() {
+    const text = buildText();
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: 'Einkaufsliste', text });
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        ctx.toast('Teilen nicht möglich', 'warn');
+      }
+      return;
+    }
     try {
       await navigator.clipboard.writeText(text);
       ctx.toast('Liste kopiert', 'ok');

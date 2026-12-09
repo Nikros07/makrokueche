@@ -1,14 +1,24 @@
 {
   "name": "Makroküche",
   "short_name": "Makroküche",
-  "description": "Persönliche Makro-Ziele, Rezepte, Einkaufsliste und Gewichtsverlauf.",
+  "description": "Persönliche Makro-Ziele, Tagebuch, Rezepte, Wochenplan, Einkaufsliste und Gewichtsverlauf.",
   "lang": "de",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f1e5",
-  "theme_color": "#2c5f48",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#0a0a0c",
+  "theme_color": "#0a0a0c",
+  "categories": ["health", "food", "lifestyle"],
   "icons": [
-    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Heute", "short_name": "Heute", "url": "./#/heute" },
+    { "name": "Rechner", "short_name": "Rechner", "url": "./#/rechner" }
   ]
 }

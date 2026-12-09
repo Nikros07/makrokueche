@@ -1,0 +1,6 @@
+/* Einkaufsliste: Zusatzstile zu app.css */
+.einkauf-actions { flex-wrap: wrap; }
+.einkauf-progress { display: flex; flex-direction: column; gap: 8px; }
+.einkauf-progress .progress { margin: 0; }
+.einkauf-progress .progress > span { background: var(--gold-grad); }
+.einkauf-progress p { margin: 0; }

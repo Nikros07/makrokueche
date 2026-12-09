@@ -39,6 +39,23 @@ Die App läuft ohne eigenen Server als statische Seite (GitHub Pages, Unterpfad 
 - **Lokale Vorschau:** `server.js` ist nur noch ein kleiner statischer Dateiserver für `public/`.
 - **Veröffentlichung:** `.github/workflows/pages.yml` lädt `public/` zu GitHub Pages hoch.
 
+## Umbau 12/2026: "Maison Noir" (installierbare App, hat Vorrang vor älteren Abschnitten)
+
+- **Design:** Gold auf Tiefschwarz (Nacht) und Elfenbein, per `data-theme` auf `<html>` (`nacht`, `elfenbein`, sonst automatisch).
+  Theme in `state.prefs.theme` und als Text unter `makrokueche.theme`. Nur Variablen aus `app.css`, keine festen Farben in Ansichten.
+- **Routen:** Tabs `#/heute` (Start), `#/rechner`, `#/rezepte/<entdecken|meine|plan>`, `#/einkauf`, `#/ich/<gewicht|profil|einstellungen>`.
+  Alias: `#/gewicht`, `#/profil`, `#/plan`. Ohne Profil immer `#/ich/profil` (Willkommens-Assistent). `heute` nimmt auch ein Datum als Unterroute.
+- **ctx** zusätzlich: `sub, setSub, today, prefs, starters, applyTheme, install, embedded` (embedded nur in Unteransichten von "Ich").
+- **State v2** (additiv): `diary { "YYYY-MM-DD": DiaryEntry[] }`, `plan { datum: { fruehstueck|mittag|abend|snack: {recipeId, portions} } }`,
+  `prefs { theme, onboarded }`; Rezepte optional mit `steps, minutes, slot, origin`. Export `version: 2`, Import akzeptiert 1 und 2.
+  API neu: `addDiaryEntry, deleteDiaryEntry, setPlanItem, savePrefs`. `deleteRecipe` räumt den Plan auf, Tagebuch bleibt (Schnappschuss).
+- **Starter-Rezepte** (`data/recipes.json`, 30 Stück): "Zu meinen Rezepten" legt eine Kopie mit `origin: "starter:<id>"` an (`ensureOwnRecipe`, nie doppelt).
+- **Radar** (`core/radar.js`, `ui.radar()`): 6 Achsen Energie, Eiweiß, Fett, Kohlenhydrate, Ballaststoffe, Sättigung; äußerer Ring = 150 % des Ziels.
+  `core/suggest.js` schlägt Lückenfüller vor, `core/diary.js` und `core/plan.js` rechnen Tagebuch und Wochenplan.
+- **PWA:** Manifest mit Icons und Shortcuts, `sw.js` cached alle Dateien (offline lauffähig). Neue Datei unter `public/` => `SHELL` in `sw.js` ergänzen (`node --test` meldet es).
+- **Veraltet:** Die Abschnitte "API (alles JSON)" und "KI-Kette (server/ai.js)" gelten nur noch als Beschreibung der Datenformen und der Kette; Ort ist `public/js/api.js`, `store.js`, `ai.js`.
+- **Git:** `.gitignore` darf `public/data/` nicht ausschließen (Muster `/data/` statt `data/`).
+
 ## Regeln
 
 - Keine npm-Abhängigkeiten. Nur Node 24 Bordmittel (`node:http`, `node:fs`, `node:test`, globales `fetch`).
@@ -62,19 +79,19 @@ Die App läuft ohne eigenen Server als statische Seite (GitHub Pages, Unterpfad 
 ## Dateien
 
 ```
-server.js                  HTTP-Server: statische Dateien aus public/, JSON-API unter /api
-server/store.js            Persistenz in data/db.json (atomar schreiben)
-server/ai.js               KI-Kette: Gemini → OpenRouter → lokaler Parser
-data/db.json               Nutzerdaten (wird zur Laufzeit angelegt, nicht im Repo)
-public/index.html          App-Hülle
-public/css/app.css         Design-System
-public/js/app.js           Router, Navigation, ctx
-public/js/ui.js            h(), Formatierer, Toast
-public/js/api.js           fetch-Wrapper für /api
-public/js/core/*.js        reine Logik ohne DOM (läuft in Browser und Node)
-public/js/views/*.js       je Ansicht eine Datei
-public/data/foods.json     Lebensmitteltabelle
-public/manifest.webmanifest, public/sw.js, public/icon.svg   PWA
+server.js                  kleiner statischer Dateiserver für public/ (nur lokale Vorschau)
+public/index.html          App-Hülle (CSP, Manifest, Splash, theme-boot.js)
+public/css/app.css         Design-System "Maison Noir" (Variablen, Themes, Komponenten; Kommentarblock listet alle Klassen)
+public/css/views/*.css     Zusatzstile je Ansicht (Präfix .heute- .plan- .einst- usw.)
+public/js/app.js           Router, Navigation, ctx, Theme, Installation, Service Worker
+public/js/theme-boot.js    setzt data-theme vor dem ersten Zeichnen
+public/js/ui.js            h(), fill(), Formatierer, Toast, icon(), radar(), ring(), sparkline(), openSheet(), segmented(), stepper(), countUp()
+public/js/api.js, store.js, ai.js   lokale API über localStorage, KI direkt aus dem Browser
+public/js/core/*.js        reine Logik: macros, foodmatch, targets, shopping, weight, radar, suggest, diary, plan, starter
+public/js/views/*.js       heute, rechner, rezepte, plan (Reiter in Rezepte), einkauf, ich (Container), gewicht, profil, einstellungen
+public/data/foods.json     Lebensmitteltabelle;  public/data/recipes.json  30 Starter-Rezepte (nur lesbar)
+public/sw.js               Service Worker (Cache makrokueche-v3, volle Dateiliste; test/pwa.test.js hält sie aktuell)
+public/manifest.webmanifest, public/icon.svg, public/icons/*.png   PWA; PNGs erzeugt von scripts/make-icons.mjs
 test/*.test.js             node:test
 ```
 

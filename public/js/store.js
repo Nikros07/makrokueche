@@ -9,7 +9,14 @@ const DEFAULT_OPENROUTER_MODEL = 'openrouter/free';
 const WRITE_ERROR = 'Speichern im Browser nicht möglich. Ist der Speicher voll oder gesperrt?';
 
 export function emptyState() {
-  return { profile: null, weights: [], recipes: [], shopping: { selections: [], manual: [], checked: {} } };
+  return {
+    profile: null, weights: [], recipes: [], shopping: { selections: [], manual: [], checked: {} },
+    diary: {}, plan: {}, prefs: defaultPrefs(),
+  };
+}
+
+function defaultPrefs() {
+  return { theme: 'nacht', onboarded: false };
 }
 
 // ---------- Validierung ----------
@@ -24,6 +31,10 @@ const ACTIVITY = ['sitzend', 'leicht', 'aktiv', 'sehr-aktiv'];
 const GOALS = ['abnehmen', 'halten', 'aufbauen'];
 const STYLES = ['ausgewogen', 'low-carb', 'keto', 'primal', 'carnivore'];
 const SOURCES = ['db', 'ai', 'manual'];
+const SLOTS = ['fruehstueck', 'mittag', 'abend', 'snack'];
+const THEMES = ['nacht', 'elfenbein', 'auto'];
+const MAX_ENTRIES_PER_DAY = 60;
+const MAX_DAYS = 800;
 
 export function validateProfile(p) {
   if (!isObj(p)) throw bad('Profil fehlt oder ist ungültig.');
@@ -80,7 +91,113 @@ export function validateRecipeInput(b) {
   if (typeof b.name !== 'string' || b.name.trim().length < 1 || b.name.trim().length > 120) throw bad('Der Rezeptname muss 1 bis 120 Zeichen lang sein.');
   if (!(inRange(b.portions, 1, 50) && Number.isInteger(b.portions))) throw bad('Portionen müssen zwischen 1 und 50 liegen.');
   if (!Array.isArray(b.ingredients) || b.ingredients.length > 100) throw bad('Zutaten müssen eine Liste mit höchstens 100 Einträgen sein.');
-  return { name: b.name.trim(), portions: b.portions, ingredients: b.ingredients.map(validateIngredient) };
+  const out = { name: b.name.trim(), portions: b.portions, ingredients: b.ingredients.map(validateIngredient) };
+  if (b.steps !== undefined && b.steps !== null) {
+    if (!Array.isArray(b.steps) || b.steps.length > 12) throw bad('Die Zubereitung darf höchstens 12 Schritte haben.');
+    out.steps = b.steps.map((t) => {
+      if (typeof t !== 'string' || !t.trim() || t.length > 300) throw bad('Jeder Schritt muss 1 bis 300 Zeichen lang sein.');
+      return t.trim();
+    });
+  }
+  if (b.minutes !== undefined && b.minutes !== null) {
+    if (!inRange(b.minutes, 1, 600)) throw bad('Die Zubereitungszeit muss zwischen 1 und 600 Minuten liegen.');
+    out.minutes = b.minutes;
+  }
+  if (b.slot !== undefined && b.slot !== null) {
+    if (!SLOTS.includes(b.slot)) throw bad('Die Mahlzeit ist ungültig.');
+    out.slot = b.slot;
+  }
+  if (b.origin !== undefined && b.origin !== null) {
+    if (typeof b.origin !== 'string' || b.origin.length > 80) throw bad('Die Herkunft ist ungültig (höchstens 80 Zeichen).');
+    out.origin = b.origin;
+  }
+  return out;
+}
+
+function validateMacros(m) {
+  if (!isObj(m)) throw bad('Die Nährwerte des Eintrags fehlen.');
+  const out = {};
+  for (const k of ['kcal', 'protein', 'fat', 'carbs', 'fiber']) {
+    const max = k === 'kcal' ? 10000 : 2000;
+    if (!inRange(m[k], 0, max)) throw bad(`Nährwert „${k}“ des Eintrags ist ungültig.`);
+    out[k] = m[k];
+  }
+  return out;
+}
+
+export function validateDiaryEntry(e) {
+  if (!isObj(e)) throw bad('Tagebuch-Eintrag fehlt oder ist ungültig.');
+  if (!SLOTS.includes(e.slot)) throw bad('Die Mahlzeit des Eintrags ist ungültig.');
+  if (typeof e.name !== 'string' || e.name.trim().length < 1 || e.name.trim().length > 120) throw bad('Der Name des Eintrags muss 1 bis 120 Zeichen lang sein.');
+  const recipeId = e.recipeId ?? null;
+  if (recipeId !== null && (typeof recipeId !== 'string' || !recipeId || recipeId.length > 80)) throw bad('Die Rezept-ID des Eintrags ist ungültig.');
+  const portions = e.portions ?? null;
+  if (portions !== null && !inRange(portions, 0.25, 50)) throw bad('Portionen müssen zwischen 0,25 und 50 liegen.');
+  let id = e.id;
+  if (id === undefined || id === null) id = globalThis.crypto.randomUUID();
+  else if (typeof id !== 'string' || !id || id.length > 80) throw bad('Die ID des Eintrags ist ungültig.');
+  let createdAt = e.createdAt;
+  if (createdAt === undefined || createdAt === null) createdAt = new Date().toISOString();
+  else if (typeof createdAt !== 'string' || Number.isNaN(Date.parse(createdAt))) throw bad('Das Datum des Eintrags ist ungültig.');
+  return { id, slot: e.slot, name: e.name.trim(), recipeId, portions, macros: validateMacros(e.macros), createdAt };
+}
+
+export function validatePlanItem(it) {
+  if (!isObj(it) || typeof it.recipeId !== 'string' || !it.recipeId || it.recipeId.length > 80) throw bad('Der Plan-Eintrag ist ungültig.');
+  if (!inRange(it.portions, 0.25, 50)) throw bad('Portionen müssen zwischen 0,25 und 50 liegen.');
+  return { recipeId: it.recipeId, portions: it.portions };
+}
+
+function validateDiary(d) {
+  if (!isObj(d)) throw bad('Das Tagebuch ist ungültig.');
+  const out = {};
+  const keys = Object.keys(d);
+  if (keys.length > MAX_DAYS) throw bad(`Das Tagebuch umfasst höchstens ${MAX_DAYS} Tage.`);
+  for (const date of keys) {
+    validateDate(date);
+    if (!Array.isArray(d[date]) || d[date].length > MAX_ENTRIES_PER_DAY) throw bad(`Pro Tag sind höchstens ${MAX_ENTRIES_PER_DAY} Einträge erlaubt.`);
+    const list = d[date].map(validateDiaryEntry).sort(byCreated);
+    if (list.length) out[date] = list;
+  }
+  return out;
+}
+
+function validatePlanDay(day) {
+  if (!isObj(day)) throw bad('Der Plan-Tag ist ungültig.');
+  const out = {};
+  for (const [slot, item] of Object.entries(day)) {
+    if (!SLOTS.includes(slot)) throw bad('Die Mahlzeit im Plan ist ungültig.');
+    out[slot] = validatePlanItem(item);
+  }
+  return out;
+}
+
+function validatePlan(p) {
+  if (!isObj(p)) throw bad('Der Plan ist ungültig.');
+  const out = {};
+  const keys = Object.keys(p);
+  if (keys.length > MAX_DAYS) throw bad(`Der Plan umfasst höchstens ${MAX_DAYS} Tage.`);
+  for (const date of keys) {
+    validateDate(date);
+    const day = validatePlanDay(p[date]);
+    if (Object.keys(day).length) out[date] = day;
+  }
+  return out;
+}
+
+// Teil-Prefs prüfen (nur die genannten Schlüssel).
+function validatePrefsPartial(p) {
+  if (!isObj(p)) throw bad('Einstellungen fehlen oder sind ungültig.');
+  const out = {};
+  if (p.theme !== undefined) {
+    if (!THEMES.includes(p.theme)) throw bad('Das Design ist ungültig.');
+    out.theme = p.theme;
+  }
+  if (p.onboarded !== undefined) {
+    if (typeof p.onboarded !== 'boolean') throw bad('Der Einführungs-Status ist ungültig.');
+    out.onboarded = p.onboarded;
+  }
+  return out;
 }
 
 export function validateShopping(s) {
@@ -125,6 +242,7 @@ function validateSettings(s) {
 }
 
 const byDate = (x, y) => (x.date < y.date ? -1 : x.date > y.date ? 1 : 0);
+function byCreated(x, y) { return x.createdAt < y.createdAt ? -1 : x.createdAt > y.createdAt ? 1 : 0; }
 
 // ---------- Store ----------
 
@@ -157,6 +275,9 @@ export function createStore(storage = globalThis.localStorage) {
         weights: Array.isArray(parsed.weights) ? parsed.weights : base.weights,
         recipes: Array.isArray(parsed.recipes) ? parsed.recipes : base.recipes,
         shopping: { ...base.shopping, ...(isObj(parsed.shopping) ? parsed.shopping : {}) },
+        diary: isObj(parsed.diary) ? parsed.diary : base.diary,
+        plan: isObj(parsed.plan) ? parsed.plan : base.plan,
+        prefs: { ...base.prefs, ...(isObj(parsed.prefs) ? parsed.prefs : {}) },
       };
       return state;
     } catch {
@@ -223,6 +344,12 @@ export function createStore(storage = globalThis.localStorage) {
       const i = s.recipes.findIndex((x) => x.id === id);
       if (i < 0) throw new Error('Rezept nicht gefunden.');
       s.recipes.splice(i, 1);
+      for (const date of Object.keys(s.plan)) {
+        for (const slot of Object.keys(s.plan[date])) {
+          if (s.plan[date][slot]?.recipeId === id) delete s.plan[date][slot];
+        }
+        if (!Object.keys(s.plan[date]).length) delete s.plan[date];
+      }
       return { ok: true };
     });
   }
@@ -230,6 +357,49 @@ export function createStore(storage = globalThis.localStorage) {
   function saveShopping(sh) {
     const shopping = validateShopping(sh);
     return update((s) => { s.shopping = shopping; return shopping; });
+  }
+
+  function addDiaryEntry(date, entry) {
+    const d = validateDate(date);
+    const e = validateDiaryEntry(entry);
+    return update((s) => {
+      const list = Array.isArray(s.diary[d]) ? s.diary[d] : [];
+      if (list.length >= MAX_ENTRIES_PER_DAY) throw bad(`Pro Tag sind höchstens ${MAX_ENTRIES_PER_DAY} Einträge erlaubt.`);
+      if (!(d in s.diary) && Object.keys(s.diary).length >= MAX_DAYS) throw bad(`Das Tagebuch umfasst höchstens ${MAX_DAYS} Tage.`);
+      list.push(e);
+      list.sort(byCreated);
+      s.diary[d] = list;
+      return list;
+    });
+  }
+
+  function deleteDiaryEntry(date, id) {
+    const d = validateDate(date);
+    return update((s) => {
+      const list = (Array.isArray(s.diary[d]) ? s.diary[d] : []).filter((x) => x.id !== id);
+      if (list.length) s.diary[d] = list; else delete s.diary[d];
+      return list;
+    });
+  }
+
+  function setPlanItem(date, slot, item) {
+    const d = validateDate(date);
+    if (!SLOTS.includes(slot)) throw bad('Die Mahlzeit im Plan ist ungültig.');
+    const it = item === null || item === undefined ? null : validatePlanItem(item);
+    return update((s) => {
+      const day = isObj(s.plan[d]) ? s.plan[d] : {};
+      if (it) {
+        if (!(d in s.plan) && Object.keys(s.plan).length >= MAX_DAYS) throw bad(`Der Plan umfasst höchstens ${MAX_DAYS} Tage.`);
+        day[slot] = it;
+      } else delete day[slot];
+      if (Object.keys(day).length) s.plan[d] = day; else delete s.plan[d];
+      return day;
+    });
+  }
+
+  function savePrefs(partial) {
+    const p = validatePrefsPartial(partial);
+    return update((s) => { s.prefs = { ...s.prefs, ...p }; return s.prefs; });
   }
 
   function getSettings() {
@@ -252,11 +422,11 @@ export function createStore(storage = globalThis.localStorage) {
   }
 
   function exportData() {
-    return { app: 'makrokueche', version: 1, exportedAt: new Date().toISOString(), state: getState() };
+    return { app: 'makrokueche', version: 2, exportedAt: new Date().toISOString(), state: getState() };
   }
 
   function importData(obj) {
-    if (!isObj(obj) || obj.app !== 'makrokueche' || obj.version !== 1) throw bad('Das ist keine Makroküche-Sicherung.');
+    if (!isObj(obj) || obj.app !== 'makrokueche' || (obj.version !== 1 && obj.version !== 2)) throw bad('Das ist keine Makroküche-Sicherung.');
     const st = obj.state;
     if (!isObj(st)) throw bad('Die Sicherung enthält keinen gültigen Zustand.');
     // Erst alles prüfen, dann ersetzen.
@@ -277,13 +447,16 @@ export function createStore(storage = globalThis.localStorage) {
       return { id, ...input, createdAt };
     });
     const shopping = validateShopping(st.shopping ?? emptyState().shopping);
-    const next = { profile, weights, recipes, shopping };
+    const diary = validateDiary(st.diary ?? {});
+    const plan = validatePlan(st.plan ?? {});
+    const prefs = { ...defaultPrefs(), ...validatePrefsPartial(st.prefs ?? {}) };
+    const next = { profile, weights, recipes, shopping, diary, plan, prefs };
     write(STATE_KEY, next);
     return structuredClone(next);
   }
 
   return {
     getState, saveProfile, setWeight, deleteWeight, createRecipe, updateRecipe, deleteRecipe,
-    saveShopping, getSettings, saveSettings, exportData, importData,
+    saveShopping, addDiaryEntry, deleteDiaryEntry, setPlanItem, savePrefs, getSettings, saveSettings, exportData, importData,
   };
 }

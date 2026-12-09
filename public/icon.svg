@@ -1,10 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" fill="#2c5f48"/>
-  <g transform="translate(256 270)" fill="none" stroke="#f7f1e5" stroke-width="22" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-130 -20 H130 A130 130 0 0 1 -130 -20 Z" fill="#f7f1e5"/>
-    <path d="M-60 -70 C-80 -110 -40 -130 -50 -170"/>
-    <path d="M0 -70 C-20 -110 20 -130 10 -170"/>
-    <path d="M60 -70 C40 -110 80 -130 70 -170"/>
+  <defs>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="512" y2="512">
+      <stop offset="0" stop-color="#f1dba3"/>
+      <stop offset="0.5" stop-color="#d4af6a"/>
+      <stop offset="1" stop-color="#9b7b3d"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="113" fill="#0a0a0c"/>
+  <g fill="none" stroke="url(#gold)" stroke-linejoin="round" stroke-linecap="round">
+    <polygon points="256.0,81.9 406.8,169.0 406.8,343.0 256.0,430.1 105.2,343.0 105.2,169.0" stroke-width="8"/>
+    <g stroke-width="3.5">
+      <line x1="256" y1="256" x2="256.0" y2="81.9"/>
+      <line x1="256" y1="256" x2="406.8" y2="169.0"/>
+      <line x1="256" y1="256" x2="406.8" y2="343.0"/>
+      <line x1="256" y1="256" x2="256.0" y2="430.1"/>
+      <line x1="256" y1="256" x2="105.2" y2="343.0"/>
+      <line x1="256" y1="256" x2="105.2" y2="169.0"/>
+    </g>
   </g>
-  <circle cx="256" cy="395" r="12" fill="#b4521f"/>
+  <polygon points="256.0,148.1 328.4,214.2 367.6,320.4 256.0,329.1 168.6,306.5 135.4,186.4" fill="url(#gold)" fill-opacity="0.35" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/>
 </svg>

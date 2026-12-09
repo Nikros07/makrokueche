@@ -1,10 +1,19 @@
 // Makro-Rechner: Zutaten erfassen (Freitext/KI, Tabelle, eigene), Werte je Portion, Rezept speichern.
-import { h, fill, fmt, field, macroSummary, confirmDialog, emptyState } from '../ui.js';
+import { h, fill, fmt, field, macroSummary, confirmDialog, emptyState, radar, openSheet, segmented, stepper, icon } from '../ui.js';
 import { ingredientMacros, sumMacros, perPortion, macroPercents, checkPer100, atwaterKcal } from '../core/macros.js';
 import { searchFoods } from '../core/foodmatch.js';
 import { styleFit } from '../core/targets.js';
+import { radarValues } from '../core/radar.js';
+import { remaining, suggestFillers } from '../core/suggest.js';
+import { entryFromDraft, SLOTS } from '../core/diary.js';
 
 const DRAFT_KEY = 'makrokueche.draft';
+const DEFAULT_MEAL = { kcal: 600, protein: 35, fat: 35, carbs: 50 };
+
+function defaultSlot(date = new Date()) {
+  const hr = date.getHours();
+  return hr < 11 ? 'fruehstueck' : hr < 16 ? 'mittag' : 'abend';
+}
 const KEYS = ['kcal', 'protein', 'fat', 'carbs', 'fiber'];
 
 function emptyDraft() {
@@ -337,12 +346,74 @@ export async function render(root, ctx) {
     },
   });
   const summaryBox = h('div', { class: 'stack', 'aria-live': 'polite' });
+  const heroBox = h('div', { class: 'stack', 'aria-live': 'polite' });
+  const fillerBox = h('div');
+
+  function addFiller(s) {
+    draft.ingredients.push({
+      name: s.food.name, grams: s.grams, foodId: s.food.id, per100: copyPer100(s.food.per100), source: 'db', note: '',
+    });
+    persist();
+    renderList();
+    updateSummary();
+  }
+
+  function addToDiary(per) {
+    void per;
+    let slot = defaultSlot();
+    let eaten = 1;
+    const sheet = openSheet({
+      title: 'Zum Tagebuch',
+      content: (api) => h('div', { class: 'stack' },
+        h('div', { class: 'field-label' }, 'Mahlzeit'),
+        segmented(SLOTS.map((s) => ({ value: s.id, label: s.label })), slot, (v) => { slot = v; }),
+        h('div', { class: 'field-label' }, 'Gegessene Portionen'),
+        stepper({ value: 1, onChange: (v) => { eaten = v; }, label: 'Portionen' }),
+        h('button', {
+          class: 'btn btn-primary btn-block', type: 'button',
+          onclick: async () => {
+            try {
+              const entryDraft = {
+                name: draft.name.trim(), portions: draft.portions,
+                ingredients: draft.ingredients.filter((i) => validGrams(Number(i.grams))),
+              };
+              await ctx.api.addDiaryEntry(ctx.today, entryFromDraft(entryDraft, eaten, slot));
+              ctx.toast('Zum Tagebuch hinzugefügt', 'ok');
+              api.close();
+            } catch (err) {
+              ctx.toast(err.message, 'error');
+            }
+          },
+        }, 'Hinzufügen')),
+    });
+    return sheet;
+  }
 
   function updateSummary() {
     const total = sumMacros(draft.ingredients.map(effective));
     const per = perPortion(total, draft.portions);
     const pct = macroPercents(per);
     const t = ctx.targets;
+    const target = t ? t.perMeal : DEFAULT_MEAL;
+    const hasIng = draft.ingredients.length > 0;
+    const heroNodes = [
+      radar(radarValues(per, target), { size: 320, title: 'Makro-Profil je Portion' }),
+      h('div', { class: 'kcal-big' }, fmt(per.kcal), h('span', { class: 'muted' }, ' kcal je Portion')),
+    ];
+    if (t) heroNodes.push(h('div', null, h('span', { class: 'chip chip-gold' }, styleFit(per, t).label)));
+    else heroNodes.push(h('div', { class: 'hint' }, 'Referenz-Mahlzeit'));
+    heroNodes.push(h('button', {
+      class: 'btn btn-ghost', type: 'button', disabled: !hasIng, onclick: () => addToDiary(per),
+    }, icon('plus', 18), ' Zum Tagebuch'));
+    fill(heroBox, ...heroNodes);
+    const gap = remaining(target, per);
+    const sugg = hasIng && gap.kcal >= 100
+      ? suggestFillers(gap, foods, { style: t ? t.style : undefined, limit: 3 }) : [];
+    fill(fillerBox, sugg.length ? h('div', { class: 'stack' },
+      h('h3', { class: 'section-title' }, 'Lückenfüller'),
+      ...sugg.map((s) => h('button', {
+        class: 'btn btn-ghost', type: 'button', onclick: () => addFiller(s),
+      }, `${fmt(s.grams)} g ${s.food.name} · ${s.reason}`))) : null);
     const nodes = [
       h('div', { class: 'rc-total' },
         h('strong', null, 'Gesamt:'),
@@ -356,15 +427,13 @@ export async function render(root, ctx) {
         `E ${fmt(pct.protein)} % · F ${fmt(pct.fat)} % · KH ${fmt(pct.carbs)} % · Ballaststoffe ${fmt(per.fiber, 1)} g`),
     ];
     if (t) {
-      const fit = styleFit(per, t);
       nodes.push(
-        h('div', null, h('span', { class: 'chip' }, fit.label)),
         h('div', { class: 'rc-small' },
           `Dein Ziel je Mahlzeit: ${fmt(t.perMeal.kcal)} kcal · E ${fmt(t.perMeal.protein)} g · F ${fmt(t.perMeal.fat)} g · KH ${fmt(t.perMeal.carbs)} g`));
     } else {
       nodes.push(h('div', { class: 'hint stack' },
         h('p', null, 'Ohne Profil gibt es keine Zielwerte.'),
-        h('button', { class: 'btn btn-small', type: 'button', onclick: () => ctx.navigate('#/profil') }, 'Profil ausfüllen')));
+        h('button', { class: 'btn btn-small', type: 'button', onclick: () => ctx.navigate('#/ich/profil') }, 'Profil ausfüllen')));
     }
     fill(summaryBox, ...nodes);
   }
@@ -453,7 +522,12 @@ export async function render(root, ctx) {
 
   fill(root, 
     h('div', { class: 'page' },
-      h('h1', { class: 'page-title' }, 'Rechner'),
+      h('header', { class: 'page-head' },
+        h('div', { class: 'overline' }, 'Makro-Rechner'),
+        h('h1', { class: 'page-title' }, 'Rechner')),
+      h('section', { class: 'card card-lux hero', 'aria-label': 'Makro-Profil je Portion' }, heroBox),
+      fillerBox,
+      h('h2', { class: 'section-title' }, 'Zutaten'),
       inputCard,
       h('div', { class: 'grid-2' }, listCard, summaryCard)));
 

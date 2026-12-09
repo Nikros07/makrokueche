@@ -1,62 +1,39 @@
-/* Profil: Zusatzstile für die Karten "KI-Zugang" und "Daten sichern" */
+/* Profil: Willkommens-Assistent (erster Start) und Formular mit Vorschau */
 
-.profil-extra {
-  gap: 1rem;
-}
-
-.profil-keys .key-toggle {
-  display: flex;
+.profil-welcome {
+  text-align: center;
   align-items: center;
-  gap: 0.6rem;
-  min-height: 44px;
-  cursor: pointer;
+  padding: 0.5rem 0;
 }
 
-.profil-keys .key-toggle input[type="checkbox"] {
-  width: 1.4rem;
-  height: 1.4rem;
-  margin: 0;
-  flex: none;
-}
-
-.profil-keys details {
-  border-top: 1px solid var(--border);
-  padding-top: 0.5rem;
-}
-
-.profil-keys summary {
-  min-height: 44px;
+.wizard-logo {
   display: flex;
-  align-items: center;
-  cursor: pointer;
-  font-weight: 600;
+  justify-content: center;
+  color: var(--gold-text);
 }
 
-.profil-keys .hint {
+.profil-wizard {
+  gap: 1.2rem;
+}
+
+.profil-wizard .section-title {
   margin: 0;
 }
 
-.profil-keys .btn,
-.profil-backup .btn {
+.profil-wizard .progress {
+  margin: 0;
+}
+
+.profil-wizard .hint-warn {
+  margin: 0;
+}
+
+.profil-wizard .wizard-foot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.profil-wizard .wizard-foot .btn {
   max-width: 100%;
   white-space: normal;
-}
-
-.profil-backup input[type="file"] {
-  width: 100%;
-  max-width: 100%;
-  min-height: 44px;
-  font-size: 1rem;
-}
-
-.profil-backup input[type="file"]::file-selector-button {
-  min-height: 44px;
-  margin-right: 0.75rem;
-  padding: 0 1rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface-2);
-  color: var(--text);
-  font: inherit;
-  cursor: pointer;
 }
