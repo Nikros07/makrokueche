@@ -11,7 +11,7 @@ const ROUTES = [
   { id: 'ich', label: 'Ich', icon: 'ich' },
 ];
 const DEFAULT_ROUTE = 'heute';
-const ALIASES = { gewicht: 'ich/gewicht', profil: 'ich/profil', plan: 'rezepte/plan' };
+const ALIASES = { gewicht: 'ich/gewicht', profil: 'ich/profil', plan: 'rezepte/plan', kuehlschrank: 'rezepte/kuehlschrank' };
 const THEME_COLORS = { nacht: '#0a0a0c', elfenbein: '#f6f1e6' };
 
 const appEl = document.getElementById('app');

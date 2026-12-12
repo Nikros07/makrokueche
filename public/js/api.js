@@ -53,6 +53,7 @@ export function createApi({ store, fetchImpl, foods } = {}) {
     async deleteDiaryEntry(date, id) { return getStore().deleteDiaryEntry(date, id); },
     async setPlanItem(date, slot, item) { return getStore().setPlanItem(date, slot, item); },
     async savePrefs(partial) { return getStore().savePrefs(partial); },
+    async savePantry(p) { return getStore().savePantry(p); },
     async getSettings() { return getStore().getSettings(); },
     async saveSettings(s) { return getStore().saveSettings(s); },
     async exportData() { return getStore().exportData(); },

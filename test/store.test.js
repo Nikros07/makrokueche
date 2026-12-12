@@ -21,7 +21,7 @@ const INGREDIENT = { name: 'Butter', grams: 20, foodId: 'butter', per100: PER100
 const RECIPE = { name: 'Butterfleisch', portions: 2, ingredients: [INGREDIENT] };
 const EMPTY = {
   profile: null, weights: [], recipes: [], shopping: { selections: [], manual: [], checked: {} },
-  diary: {}, plan: {}, prefs: { theme: 'nacht', onboarded: false },
+  diary: {}, plan: {}, prefs: { theme: 'nacht', onboarded: false }, pantry: { items: [], basics: true },
 };
 
 test('Startzustand ist leer', () => {
@@ -126,7 +126,7 @@ test('Export enthält keine Keys', () => {
   s.saveSettings({ geminiKey: 'GEHEIM-G', openrouterKey: 'GEHEIM-O' });
   const ex = s.exportData();
   assert.equal(ex.app, 'makrokueche');
-  assert.equal(ex.version, 2);
+  assert.equal(ex.version, 3);
   assert.ok(!Number.isNaN(Date.parse(ex.exportedAt)));
   assert.deepEqual(ex.state.profile, PROFILE);
   const text = JSON.stringify(ex);
@@ -165,7 +165,7 @@ test('Import: Rezept ohne id/createdAt bekommt neue Werte', () => {
 test('Import mit falscher app oder version wird abgelehnt', () => {
   const s = createStore(fakeStorage());
   const state = EMPTY;
-  for (const bad of [null, 'text', [], {}, { app: 'andere', version: 1, state }, { app: 'makrokueche', version: 3, state }, { app: 'makrokueche', state }]) {
+  for (const bad of [null, 'text', [], {}, { app: 'andere', version: 1, state }, { app: 'makrokueche', version: 4, state }, { app: 'makrokueche', state }]) {
     assert.throws(() => s.importData(bad), /keine Makroküche-Sicherung/);
   }
 });
@@ -307,10 +307,10 @@ test('v1-Zustand im Speicher lädt mit Standardwerten und behält Daten', () => 
   const v1 = { profile: PROFILE, weights: [{ date: '2026-03-01', kg: 80 }], recipes: [{ id: 'r1', ...RECIPE, createdAt: '2026-01-01T00:00:00.000Z' }], shopping: EMPTY.shopping };
   const s = createStore(fakeStorage({ [STATE_KEY]: JSON.stringify(v1) }));
   const st = s.getState();
-  assert.deepEqual(st, { ...v1, diary: {}, plan: {}, prefs: { theme: 'nacht', onboarded: false } });
+  assert.deepEqual(st, { ...v1, diary: {}, plan: {}, prefs: { theme: 'nacht', onboarded: false }, pantry: { items: [], basics: true } });
 });
 
-test('Export v2 enthält Tagebuch/Plan/Prefs, Import von v1 und v2', () => {
+test('Export (v3) enthält Tagebuch/Plan/Prefs, Import von v1 und v2', () => {
   const a = createStore(fakeStorage());
   const r = a.createRecipe(RECIPE);
   a.addDiaryEntry('2026-12-09', ENTRY);
@@ -318,7 +318,7 @@ test('Export v2 enthält Tagebuch/Plan/Prefs, Import von v1 und v2', () => {
   a.savePrefs({ theme: 'auto', onboarded: true });
   a.saveSettings({ geminiKey: 'GEHEIM' });
   const ex = JSON.parse(JSON.stringify(a.exportData()));
-  assert.equal(ex.version, 2);
+  assert.equal(ex.version, 3);
   assert.ok(!JSON.stringify(ex).includes('GEHEIM'));
   const b = createStore(fakeStorage());
   assert.deepEqual(b.importData(ex), a.getState());
@@ -327,6 +327,7 @@ test('Export v2 enthält Tagebuch/Plan/Prefs, Import von v1 und v2', () => {
   const r1 = c.importData({ app: 'makrokueche', version: 1, state: { profile: null, weights: [], recipes: [], shopping: EMPTY.shopping } });
   assert.deepEqual(r1.diary, {});
   assert.deepEqual(r1.prefs, { theme: 'nacht', onboarded: false });
+  assert.deepEqual(r1.pantry, { items: [], basics: true });
 });
 
 test('Import mit ungültigem Tagebuch/Plan/Prefs ändert nichts', () => {

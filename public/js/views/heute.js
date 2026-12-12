@@ -1,7 +1,7 @@
 // Heute: Tagebuch mit Kalorienring, Makro-Radar, Mahlzeiten, Lückenfüllern und Gewichts-Kurzinfo.
 import { h, fill, fmt, fmtKg, formatLongDate, greeting, icon, radar, ring, sparkline,
   openSheet, segmented, stepper, emptyState, statTile } from '../ui.js';
-import { SLOTS, dayTotals, groupBySlot, entryFromRecipe, entryFromFood, shiftDate, diaryStreak } from '../core/diary.js';
+import { SLOTS, dayTotals, groupBySlot, entryFromRecipe, entryFromFood, shiftDate, diaryStreak, isValidISODate } from '../core/diary.js';
 import { radarValues } from '../core/radar.js';
 import { remaining, suggestFillers } from '../core/suggest.js';
 import { ensureOwnRecipe, starterMacros } from '../core/starter.js';
@@ -10,7 +10,6 @@ import { sortEntries } from '../core/weight.js';
 
 const CSS_HREF = 'css/views/heute.css';
 const DISMISS_KEY = 'makrokueche.installDismissed';
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function ensureStylesheet() {
   if (document.querySelector(`link[href="${CSS_HREF}"]`)) return;
@@ -33,7 +32,8 @@ function installDismissed() {
 
 export async function render(root, ctx) {
   ensureStylesheet();
-  const date = ctx.sub && DATE_RE.test(ctx.sub) ? ctx.sub : ctx.today;
+  // Nur echte Kalenderdaten: "2026-02-31" würde sonst als 3. März angezeigt, aber unter dem 31.02. gespeichert.
+  const date = isValidISODate(ctx.sub) ? ctx.sub : ctx.today;
   const isToday = date === ctx.today;
   const entries = (ctx.state.diary && ctx.state.diary[date]) || [];
   const totals = dayTotals(entries);

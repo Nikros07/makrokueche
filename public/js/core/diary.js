@@ -28,6 +28,12 @@ export function shiftDate(iso, days) {
   return t.toISOString().slice(0, 10);
 }
 
+// Echtes Kalenderdatum im Format JJJJ-MM-TT? ("2026-02-31" nein, Schaltjahre richtig.)
+export function isValidISODate(iso) {
+  if (typeof iso !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return false;
+  return shiftDate(iso, 0) === iso;
+}
+
 export function weekDates(iso) {
   const [y, m, d] = iso.split("-").map(Number);
   const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0 = Sonntag

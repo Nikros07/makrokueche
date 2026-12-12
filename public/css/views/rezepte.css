@@ -1,6 +1,10 @@
 /* Rezepte: Zusatzstile zu app.css (Maison Noir) */
 .rezepte-tabs { margin-bottom: 1.25rem; }
 .rezepte-tabs .seg-tabs { width: 100%; }
+/* Vier Reiter (Entdecken, Meine, Plan, Kühlschrank): auf schmalen Bildschirmen enger setzen. */
+@media (max-width: 420px) {
+  .rezepte-tabs .seg-tabs > button { padding-inline: 6px; font-size: 0.85rem; letter-spacing: 0; }
+}
 .rezepte-chips { flex-wrap: wrap; gap: 8px; margin: 0.25rem 0 0.5rem; }
 .rezepte-chips .chip { min-height: 36px; cursor: pointer; }
 

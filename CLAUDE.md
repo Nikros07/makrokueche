@@ -56,6 +56,23 @@ Die App läuft ohne eigenen Server als statische Seite (GitHub Pages, Unterpfad 
 - **Veraltet:** Die Abschnitte "API (alles JSON)" und "KI-Kette (server/ai.js)" gelten nur noch als Beschreibung der Datenformen und der Kette; Ort ist `public/js/api.js`, `store.js`, `ai.js`.
 - **Git:** `.gitignore` darf `public/data/` nicht ausschließen (Muster `/data/` statt `data/`).
 
+## Kühlschrank 12/2026 (Reiter in Rezepte, ergänzt "Maison Noir")
+
+- **Route:** `#/rezepte/kuehlschrank` (vierter Reiter nach Entdecken, Meine, Plan; Alias `#/kuehlschrank`).
+  Unteransicht `views/kuehlschrank.js` wie `plan.js`: rendert nur Inhalt, kein `.page`. Stil `css/views/kuehlschrank.css` (Präfix `.kuehl-`).
+- **State (additiv):** `pantry: { items: [{ foodId: string|null, name }], basics: boolean }`, Standard `{ items: [], basics: true }`.
+  `store.validatePantry`: höchstens 300 Einträge, Name 1–80 Zeichen, Doppelte (gleiche foodId bzw. normalisierter Name) zusammengefasst.
+  Kaputter Vorrat im Speicher: brauchbare Einträge bleiben. **Export `version: 3`**, Import nimmt 1, 2 und 3 (ohne `pantry` → leerer Vorrat).
+- **API:** `api.savePantry(p)` → gespeicherter Vorrat. Fehlende Zutaten gehen über `api.saveShopping` als eigene Einträge (`manual`).
+- **core/fridge.js** (rein): `parsePantryText`, `pantryItemFromText`, `addPantryItems`, `removePantryItem`, `itemKey`,
+  `matchRecipe(recipe, pantry, foods)` → `{ have, missing, basics, coverage, weightShare, countShare, total, canCook }`
+  (coverage = Mittel aus Gewichts- und Anzahlanteil, Basisvorräte zählen nicht mit), `fridgeCandidates(eigene, starter, foods)`
+  (eigene Kopie ersetzt den Starter), `rankRecipes` (Abdeckung, dann weniger Fehlendes, dann styleFit, dann Name),
+  `budgetFit(perPortion, remaining)`, `addMissingToShopping` (keine offenen Doppelten, max. 200), `popularFoodIds`.
+- **Basisvorräte** sind die feste Liste `BASIC_IDS` (Salz, Pfeffer, Oliven-/Raps-/Kokosöl, Senf, Balsamico, Apfelessig, Gemüsebrühe),
+  nicht ganze Kategorien: in `gewuerze-sonstiges` stehen auch Kokosmilch, Pesto, Proteinpulver.
+- `sw.js`: Cache `makrokueche-v4`.
+
 ## Regeln
 
 - Keine npm-Abhängigkeiten. Nur Node 24 Bordmittel (`node:http`, `node:fs`, `node:test`, globales `fetch`).
@@ -87,10 +104,10 @@ public/js/app.js           Router, Navigation, ctx, Theme, Installation, Service
 public/js/theme-boot.js    setzt data-theme vor dem ersten Zeichnen
 public/js/ui.js            h(), fill(), Formatierer, Toast, icon(), radar(), ring(), sparkline(), openSheet(), segmented(), stepper(), countUp()
 public/js/api.js, store.js, ai.js   lokale API über localStorage, KI direkt aus dem Browser
-public/js/core/*.js        reine Logik: macros, foodmatch, targets, shopping, weight, radar, suggest, diary, plan, starter
-public/js/views/*.js       heute, rechner, rezepte, plan (Reiter in Rezepte), einkauf, ich (Container), gewicht, profil, einstellungen
+public/js/core/*.js        reine Logik: macros, foodmatch, targets, shopping, weight, radar, suggest, diary, plan, starter, fridge
+public/js/views/*.js       heute, rechner, rezepte, plan + kuehlschrank (Reiter in Rezepte), einkauf, ich (Container), gewicht, profil, einstellungen
 public/data/foods.json     Lebensmitteltabelle;  public/data/recipes.json  30 Starter-Rezepte (nur lesbar)
-public/sw.js               Service Worker (Cache makrokueche-v3, volle Dateiliste; test/pwa.test.js hält sie aktuell)
+public/sw.js               Service Worker (Cache makrokueche-v4, volle Dateiliste; test/pwa.test.js hält sie aktuell)
 public/manifest.webmanifest, public/icon.svg, public/icons/*.png   PWA; PNGs erzeugt von scripts/make-icons.mjs
 test/*.test.js             node:test
 ```

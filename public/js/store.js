@@ -1,6 +1,8 @@
 // Persistenz im Browser (localStorage) samt Validierung. Reines ES-Modul, läuft auch in Node (mit Fake-Storage).
 // Synchron; ungültige Eingaben werfen Error mit deutschem Text.
 
+import { normalize } from './core/foodmatch.js';
+
 const STATE_KEY = 'makrokueche.state.v1';
 const BROKEN_KEY = 'makrokueche.state.kaputt';
 const SETTINGS_KEY = 'makrokueche.settings.v1';
@@ -11,8 +13,12 @@ const WRITE_ERROR = 'Speichern im Browser nicht möglich. Ist der Speicher voll 
 export function emptyState() {
   return {
     profile: null, weights: [], recipes: [], shopping: { selections: [], manual: [], checked: {} },
-    diary: {}, plan: {}, prefs: defaultPrefs(),
+    diary: {}, plan: {}, prefs: defaultPrefs(), pantry: defaultPantry(),
   };
+}
+
+function defaultPantry() {
+  return { items: [], basics: true };
 }
 
 function defaultPrefs() {
@@ -35,6 +41,8 @@ const SLOTS = ['fruehstueck', 'mittag', 'abend', 'snack'];
 const THEMES = ['nacht', 'elfenbein', 'auto'];
 const MAX_ENTRIES_PER_DAY = 60;
 const MAX_DAYS = 800;
+const MAX_PANTRY_ITEMS = 300;
+const MAX_PANTRY_NAME = 80;
 
 export function validateProfile(p) {
   if (!isObj(p)) throw bad('Profil fehlt oder ist ungültig.');
@@ -222,6 +230,28 @@ export function validateShopping(s) {
   return { selections, manual, checked };
 }
 
+// Kühlschrank-Vorrat. Doppelte Einträge (gleiche foodId bzw. gleicher Name ohne foodId) werden zusammengefasst.
+export function validatePantry(p) {
+  if (!isObj(p)) throw bad('Der Vorrat fehlt oder ist ungültig.');
+  if (!Array.isArray(p.items) || p.items.length > MAX_PANTRY_ITEMS) throw bad(`Der Vorrat darf höchstens ${MAX_PANTRY_ITEMS} Einträge haben.`);
+  const seen = new Set();
+  const items = [];
+  for (const it of p.items) {
+    if (!isObj(it)) throw bad('Ein Eintrag im Vorrat ist ungültig.');
+    const name = typeof it.name === 'string' ? it.name.trim() : '';
+    if (!name || name.length > MAX_PANTRY_NAME) throw bad(`Ein Eintrag im Vorrat muss 1 bis ${MAX_PANTRY_NAME} Zeichen lang sein.`);
+    const foodId = it.foodId ?? null;
+    if (foodId !== null && (typeof foodId !== 'string' || !foodId || foodId.length > 80)) throw bad('Die Lebensmittel-ID im Vorrat ist ungültig.');
+    const key = foodId ?? `x:${normalize(name)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    items.push({ foodId, name });
+  }
+  const basics = p.basics ?? true;
+  if (typeof basics !== 'boolean') throw bad('Die Einstellung zu Basisvorräten ist ungültig.');
+  return { items, basics };
+}
+
 function validateSettings(s) {
   if (!isObj(s)) throw bad('Einstellungen fehlen oder sind ungültig.');
   const labels = {
@@ -270,19 +300,56 @@ export function createStore(storage = globalThis.localStorage) {
       const parsed = JSON.parse(raw);
       if (!isObj(parsed)) throw new Error('Form');
       const base = emptyState();
+      // Nur die Form reparieren (keine volle Validierung): null-Einträge oder falsche Typen
+      // würden sonst später mit englischen TypeErrors abbrechen.
+      const objs = (v) => (Array.isArray(v) ? v.filter(isObj) : []);
+      const shop = isObj(parsed.shopping) ? parsed.shopping : {};
+      const diary = {};
+      for (const [date, list] of Object.entries(isObj(parsed.diary) ? parsed.diary : {})) {
+        const entries = objs(list);
+        if (entries.length) diary[date] = entries;
+      }
+      const plan = {};
+      for (const [date, day] of Object.entries(isObj(parsed.plan) ? parsed.plan : {})) {
+        if (isObj(day)) plan[date] = day;
+      }
       const state = {
         profile: isObj(parsed.profile) ? parsed.profile : null,
-        weights: Array.isArray(parsed.weights) ? parsed.weights : base.weights,
-        recipes: Array.isArray(parsed.recipes) ? parsed.recipes : base.recipes,
-        shopping: { ...base.shopping, ...(isObj(parsed.shopping) ? parsed.shopping : {}) },
-        diary: isObj(parsed.diary) ? parsed.diary : base.diary,
-        plan: isObj(parsed.plan) ? parsed.plan : base.plan,
+        weights: objs(parsed.weights),
+        recipes: objs(parsed.recipes),
+        shopping: {
+          ...base.shopping,
+          ...shop,
+          selections: objs(shop.selections),
+          manual: objs(shop.manual),
+          checked: isObj(shop.checked) ? shop.checked : {},
+        },
+        diary,
+        plan,
         prefs: { ...base.prefs, ...(isObj(parsed.prefs) ? parsed.prefs : {}) },
+        pantry: loadPantry(parsed.pantry),
       };
       return state;
     } catch {
       try { storage.setItem(BROKEN_KEY, String(raw)); } catch { /* ignorieren */ }
       return emptyState();
+    }
+  }
+
+  // Vorrat aus dem Speicher: gültig übernehmen, sonst nur die brauchbaren Einträge retten.
+  function loadPantry(p) {
+    if (!isObj(p)) return defaultPantry();
+    try {
+      return validatePantry(p);
+    } catch {
+      const items = (Array.isArray(p.items) ? p.items : []).filter((it) => {
+        try { validatePantry({ items: [it] }); return true; } catch { return false; }
+      });
+      try {
+        return validatePantry({ items: items.slice(0, MAX_PANTRY_ITEMS), basics: typeof p.basics === 'boolean' ? p.basics : true });
+      } catch {
+        return defaultPantry();
+      }
     }
   }
 
@@ -402,6 +469,11 @@ export function createStore(storage = globalThis.localStorage) {
     return update((s) => { s.prefs = { ...s.prefs, ...p }; return s.prefs; });
   }
 
+  function savePantry(p) {
+    const pantry = validatePantry(p);
+    return update((s) => { s.pantry = pantry; return pantry; });
+  }
+
   function getSettings() {
     const raw = readRaw(SETTINGS_KEY);
     let parsed = {};
@@ -422,11 +494,11 @@ export function createStore(storage = globalThis.localStorage) {
   }
 
   function exportData() {
-    return { app: 'makrokueche', version: 2, exportedAt: new Date().toISOString(), state: getState() };
+    return { app: 'makrokueche', version: 3, exportedAt: new Date().toISOString(), state: getState() };
   }
 
   function importData(obj) {
-    if (!isObj(obj) || obj.app !== 'makrokueche' || (obj.version !== 1 && obj.version !== 2)) throw bad('Das ist keine Makroküche-Sicherung.');
+    if (!isObj(obj) || obj.app !== 'makrokueche' || ![1, 2, 3].includes(obj.version)) throw bad('Das ist keine Makroküche-Sicherung.');
     const st = obj.state;
     if (!isObj(st)) throw bad('Die Sicherung enthält keinen gültigen Zustand.');
     // Erst alles prüfen, dann ersetzen.
@@ -440,9 +512,13 @@ export function createStore(storage = globalThis.localStorage) {
     }
     const weights = [...byDay.values()].sort(byDate);
     if (!Array.isArray(st.recipes)) throw bad('Die Rezeptliste in der Sicherung ist ungültig.');
+    const seenIds = new Set();
     const recipes = st.recipes.map((r) => {
       const input = validateRecipeInput(r);
-      const id = typeof r.id === 'string' && r.id && r.id.length <= 80 ? r.id : globalThis.crypto.randomUUID();
+      let id = typeof r.id === 'string' && r.id && r.id.length <= 80 ? r.id : globalThis.crypto.randomUUID();
+      // Doppelte IDs (z. B. von Hand zusammengeführte Sicherungen) würden Bearbeiten/Löschen verwechseln.
+      if (seenIds.has(id)) id = globalThis.crypto.randomUUID();
+      seenIds.add(id);
       const createdAt = typeof r.createdAt === 'string' && r.createdAt ? r.createdAt : new Date().toISOString();
       return { id, ...input, createdAt };
     });
@@ -450,13 +526,14 @@ export function createStore(storage = globalThis.localStorage) {
     const diary = validateDiary(st.diary ?? {});
     const plan = validatePlan(st.plan ?? {});
     const prefs = { ...defaultPrefs(), ...validatePrefsPartial(st.prefs ?? {}) };
-    const next = { profile, weights, recipes, shopping, diary, plan, prefs };
+    const pantry = validatePantry(st.pantry ?? defaultPantry());
+    const next = { profile, weights, recipes, shopping, diary, plan, prefs, pantry };
     write(STATE_KEY, next);
     return structuredClone(next);
   }
 
   return {
     getState, saveProfile, setWeight, deleteWeight, createRecipe, updateRecipe, deleteRecipe,
-    saveShopping, addDiaryEntry, deleteDiaryEntry, setPlanItem, savePrefs, getSettings, saveSettings, exportData, importData,
+    saveShopping, addDiaryEntry, deleteDiaryEntry, setPlanItem, savePrefs, savePantry, getSettings, saveSettings, exportData, importData,
   };
 }

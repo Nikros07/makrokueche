@@ -1,4 +1,4 @@
-// Rezepte: Reiter Entdecken (Starter), Meine (eigene Rezepte) und Plan (Wochenplan, Unteransicht).
+// Rezepte: Reiter Entdecken (Starter), Meine (eigene Rezepte), Plan (Wochenplan) und Kühlschrank (Unteransichten).
 // Karten mit Mini-Radar, Detail-Sheet mit Zutaten, Schritten und Aktionen.
 import { h, fill, fmt, emptyState, confirmDialog, radar, segmented, stepper, openSheet } from '../ui.js';
 import { sumMacros, perPortion, ingredientMacros } from '../core/macros.js';
@@ -9,7 +9,7 @@ import { resolveStarter, starterMacros, ensureOwnRecipe, findOwnByOrigin } from 
 
 const DRAFT_KEY = 'makrokueche.draft';
 const STYLES_HREF = 'css/views/rezepte.css';
-const TABS = ['entdecken', 'meine', 'plan'];
+const TABS = ['entdecken', 'meine', 'plan', 'kuehlschrank'];
 const SEARCH_FROM = 6; // Suchfeld ab mehr als 5 Rezepten (bei Meine)
 const REF_MEAL = { kcal: 600, protein: 35, fat: 30, carbs: 60 }; // Ziel je Mahlzeit ohne Profil
 
@@ -294,10 +294,23 @@ export async function render(root, ctx) {
     }
   }
 
+  // Reiter Kühlschrank: Unteransicht aus kuehlschrank.js, ohne eigenes .page.
+  async function renderFridgeTab() {
+    const holder = h('div', { class: 'stack' });
+    fill(tabBox, holder);
+    try {
+      const { render: renderFridge } = await import('./kuehlschrank.js');
+      await renderFridge(holder, { ...ctx, embedded: true });
+    } catch (err) {
+      fill(holder, h('p', { class: 'hint hint-warn' }, 'Der Kühlschrank konnte nicht geladen werden.'));
+    }
+  }
+
   const segBox = segmented([
     { value: 'entdecken', label: 'Entdecken' },
     { value: 'meine', label: 'Meine' },
     { value: 'plan', label: 'Plan' },
+    { value: 'kuehlschrank', label: 'Kühlschrank' },
   ], tab, (v) => ctx.setSub(v), { label: 'Rezeptbereich' });
 
   fill(root,
@@ -310,5 +323,6 @@ export async function render(root, ctx) {
 
   if (tab === 'entdecken') renderDiscover();
   else if (tab === 'meine') renderMine();
-  else await renderPlanTab();
+  else if (tab === 'plan') await renderPlanTab();
+  else await renderFridgeTab();
 }

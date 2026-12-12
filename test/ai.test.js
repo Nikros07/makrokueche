@@ -264,6 +264,10 @@ test('api: Daten-Methoden reichen an den Store durch, Export ohne Keys', async (
   assert.equal((await api.getSettings()).geminiKey, KEY_G);
   const st = await api.importData(ex);
   assert.deepEqual(st.weights, [{ date: '2026-03-01', kg: 80 }]);
+  const pantry = await api.savePantry({ items: [{ foodId: 'butter', name: 'Butter' }], basics: false });
+  assert.deepEqual(pantry, { items: [{ foodId: 'butter', name: 'Butter' }], basics: false });
+  assert.deepEqual((await api.getState()).pantry, pantry);
+  await assert.rejects(api.savePantry({ items: 'x' }), /Vorrat/);
 });
 
 test('api: Foods werden einmalig geladen (Array oder { foods })', async () => {
