@@ -1,5 +1,5 @@
 // Service Worker: App-Hülle zwischenspeichern. Alle Pfade relativ zum Service-Worker-Ort (Unterpfad-tauglich).
-const CACHE = 'makrokueche-v3';
+const CACHE = 'makrokueche-v4';
 // Alle Dateien unter public/ außer sw.js, .nojekyll, styleguide.html, js/styleguide.js. Der Test test/pwa.test.js hält die Liste aktuell.
 const SHELL = [
   './',
@@ -26,6 +26,7 @@ const SHELL = [
   'js/app.js',
   'js/core/diary.js',
   'js/core/foodmatch.js',
+  'js/core/fridge.js',
   'js/core/macros.js',
   'js/core/plan.js',
   'js/core/radar.js',

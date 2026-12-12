@@ -53,3 +53,61 @@ test('Import: doppelte Rezept-IDs bekommen eine neue ID, Reihenfolge bleibt', ()
   assert.equal(out.recipes[2].id, 'b');
   assert.equal(new Set(out.recipes.map((x) => x.id)).size, 3);
 });
+
+// ---------- Kühlschrank-Vorrat ----------
+
+test('Vorrat: Standard, speichern, Doppelte zusammenfassen, Kopie zurück', () => {
+  const st = fakeStorage();
+  const s = createStore(st);
+  assert.deepEqual(s.getState().pantry, { items: [], basics: true });
+  const saved = s.savePantry({
+    items: [{ foodId: 'ei', name: 'Ei' }, { foodId: 'ei', name: 'Eier' }, { name: '  Grüne Soße ' }, { foodId: null, name: 'grüne soße' }],
+    basics: false,
+  });
+  assert.deepEqual(saved, { items: [{ foodId: 'ei', name: 'Ei' }, { foodId: null, name: 'Grüne Soße' }], basics: false });
+  assert.deepEqual(JSON.parse(st.getItem(STATE_KEY)).pantry, saved);
+  saved.items.length = 0;
+  assert.equal(s.getState().pantry.items.length, 2);
+  assert.equal(s.savePantry({ items: [] }).basics, true);
+});
+
+test('Vorrat: ungültige Eingaben werfen deutsche Fehler und ändern nichts', () => {
+  const s = createStore(fakeStorage());
+  s.savePantry({ items: [{ foodId: 'ei', name: 'Ei' }], basics: true });
+  const cases = [
+    [null, /Vorrat fehlt/],
+    [{ items: 'Ei' }, /höchstens 300/],
+    [{ items: Array.from({ length: 301 }, (_, i) => ({ name: `D${i}` })) }, /höchstens 300/],
+    [{ items: [null] }, /Eintrag im Vorrat ist ungültig/],
+    [{ items: [{ name: '' }] }, /1 bis 80 Zeichen/],
+    [{ items: [{ name: 'x'.repeat(81) }] }, /1 bis 80 Zeichen/],
+    [{ items: [{ name: 'Ei', foodId: 5 }] }, /Lebensmittel-ID/],
+    [{ items: [{ name: 'Ei', foodId: '' }] }, /Lebensmittel-ID/],
+    [{ items: [], basics: 'ja' }, /Basisvorräten/],
+  ];
+  for (const [input, re] of cases) assert.throws(() => s.savePantry(input), re, JSON.stringify(input)?.slice(0, 60));
+  assert.deepEqual(s.getState().pantry, { items: [{ foodId: 'ei', name: 'Ei' }], basics: true });
+});
+
+test('Vorrat im Speicher: kaputte Einträge werden aussortiert, Rest bleibt', () => {
+  const st = fakeStorage({ [STATE_KEY]: JSON.stringify({ pantry: { items: [{ foodId: 'ei', name: 'Ei' }, null, { name: '' }, { name: 'Pilz' }], basics: 'kaputt' } }) });
+  assert.deepEqual(createStore(st).getState().pantry, { items: [{ foodId: 'ei', name: 'Ei' }, { foodId: null, name: 'Pilz' }], basics: true });
+  const st2 = fakeStorage({ [STATE_KEY]: JSON.stringify({ pantry: 'nichts' }) });
+  assert.deepEqual(createStore(st2).getState().pantry, { items: [], basics: true });
+});
+
+test('Vorrat in Export und Import; ältere Sicherungen ohne Vorrat; ungültiger Vorrat ändert nichts', () => {
+  const a = createStore(fakeStorage());
+  a.savePantry({ items: [{ foodId: 'brokkoli', name: 'Brokkoli' }], basics: false });
+  const ex = JSON.parse(JSON.stringify(a.exportData()));
+  assert.equal(ex.version, 3);
+  assert.deepEqual(ex.state.pantry, { items: [{ foodId: 'brokkoli', name: 'Brokkoli' }], basics: false });
+  const b = createStore(fakeStorage());
+  assert.deepEqual(b.importData(ex).pantry, ex.state.pantry);
+  const old = { app: 'makrokueche', version: 2, state: { profile: null, weights: [], recipes: [] } };
+  assert.deepEqual(b.importData(old).pantry, { items: [], basics: true });
+  b.savePantry({ items: [{ name: 'Pilz' }] });
+  const before = b.getState();
+  assert.throws(() => b.importData({ ...ex, state: { ...ex.state, pantry: { items: [{ name: '' }] } } }), /Vorrat/);
+  assert.deepEqual(b.getState(), before);
+});

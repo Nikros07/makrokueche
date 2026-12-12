@@ -49,8 +49,8 @@ test('SHELL nutzt nur relative Pfade', () => {
   }
 });
 
-test('sw.js nutzt Cache-Name makrokueche-v3', () => {
-  assert.match(fs.readFileSync(SW, 'utf8'), /const CACHE = 'makrokueche-v3'/);
+test('sw.js nutzt Cache-Name makrokueche-v4', () => {
+  assert.match(fs.readFileSync(SW, 'utf8'), /const CACHE = 'makrokueche-v4'/);
 });
 
 test('index.html hat Manifest, Apple-Icon und viewport-fit=cover', () => {
