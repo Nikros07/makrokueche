@@ -11,7 +11,7 @@ const WRITE_ERROR = 'Speichern im Browser nicht möglich. Ist der Speicher voll 
 export function emptyState() {
   return {
     profile: null, weights: [], recipes: [], shopping: { selections: [], manual: [], checked: {} },
-    diary: {}, plan: {}, prefs: defaultPrefs(),
+    diary: {}, plan: {}, prefs: defaultPrefs(), fridge: [],
   };
 }
 
@@ -35,6 +35,8 @@ const SLOTS = ['fruehstueck', 'mittag', 'abend', 'snack'];
 const THEMES = ['nacht', 'elfenbein', 'auto'];
 const MAX_ENTRIES_PER_DAY = 60;
 const MAX_DAYS = 800;
+const MAX_FRIDGE_ITEMS = 100;
+const MAX_FRIDGE_GRAMS = 20000;
 
 export function validateProfile(p) {
   if (!isObj(p)) throw bad('Profil fehlt oder ist ungültig.');
@@ -146,6 +148,26 @@ export function validatePlanItem(it) {
   if (!isObj(it) || typeof it.recipeId !== 'string' || !it.recipeId || it.recipeId.length > 80) throw bad('Der Plan-Eintrag ist ungültig.');
   if (!inRange(it.portions, 0.25, 50)) throw bad('Portionen müssen zwischen 0,25 und 50 liegen.');
   return { recipeId: it.recipeId, portions: it.portions };
+}
+
+// Kühlschrank: Liste von Zutaten (Form wie im Rezept), Gramm 1 bis 20000, höchstens 100 Einträge.
+export function validateFridge(list) {
+  if (!Array.isArray(list)) throw bad('Der Kühlschrank ist ungültig.');
+  if (list.length > MAX_FRIDGE_ITEMS) throw bad(`Im Kühlschrank sind höchstens ${MAX_FRIDGE_ITEMS} Einträge erlaubt.`);
+  const seen = new Set();
+  return list.map((x, i) => {
+    const where = `Kühlschrank-Eintrag ${i + 1}`;
+    if (!isObj(x)) throw bad(`${where} ist ungültig.`);
+    // Mengengrenze hier anders als bei Rezepten: Vorrat darf größer sein.
+    if (!inRange(x.grams, 1, MAX_FRIDGE_GRAMS)) throw bad(`${where}: Menge muss zwischen 1 und ${MAX_FRIDGE_GRAMS} g liegen.`);
+    const ing = validateIngredient({ ...x, grams: Math.min(x.grams, 5000) }, i);
+    let id = x.id;
+    if (id === undefined || id === null) id = globalThis.crypto.randomUUID();
+    else if (typeof id !== 'string' || !id || id.length > 80) throw bad(`${where}: Die ID ist ungültig.`);
+    if (seen.has(id)) throw bad(`${where}: Die ID kommt doppelt vor.`);
+    seen.add(id);
+    return { id, foodId: ing.foodId, name: ing.name, grams: x.grams, per100: ing.per100, source: ing.source };
+  });
 }
 
 function validateDiary(d) {
@@ -278,6 +300,7 @@ export function createStore(storage = globalThis.localStorage) {
         diary: isObj(parsed.diary) ? parsed.diary : base.diary,
         plan: isObj(parsed.plan) ? parsed.plan : base.plan,
         prefs: { ...base.prefs, ...(isObj(parsed.prefs) ? parsed.prefs : {}) },
+        fridge: Array.isArray(parsed.fridge) ? parsed.fridge : base.fridge,
       };
       return state;
     } catch {
@@ -402,6 +425,12 @@ export function createStore(storage = globalThis.localStorage) {
     return update((s) => { s.prefs = { ...s.prefs, ...p }; return s.prefs; });
   }
 
+  // Ersetzt den ganzen Kühlschrank (die Ansicht hält die Liste und schreibt sie komplett zurück).
+  function setFridge(list) {
+    const fridge = validateFridge(list);
+    return update((s) => { s.fridge = fridge; return fridge; });
+  }
+
   function getSettings() {
     const raw = readRaw(SETTINGS_KEY);
     let parsed = {};
@@ -450,13 +479,14 @@ export function createStore(storage = globalThis.localStorage) {
     const diary = validateDiary(st.diary ?? {});
     const plan = validatePlan(st.plan ?? {});
     const prefs = { ...defaultPrefs(), ...validatePrefsPartial(st.prefs ?? {}) };
-    const next = { profile, weights, recipes, shopping, diary, plan, prefs };
+    const fridge = validateFridge(st.fridge ?? []);
+    const next = { profile, weights, recipes, shopping, diary, plan, prefs, fridge };
     write(STATE_KEY, next);
     return structuredClone(next);
   }
 
   return {
     getState, saveProfile, setWeight, deleteWeight, createRecipe, updateRecipe, deleteRecipe,
-    saveShopping, addDiaryEntry, deleteDiaryEntry, setPlanItem, savePrefs, getSettings, saveSettings, exportData, importData,
+    saveShopping, addDiaryEntry, deleteDiaryEntry, setPlanItem, savePrefs, setFridge, getSettings, saveSettings, exportData, importData,
   };
 }

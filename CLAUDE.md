@@ -54,6 +54,19 @@ Die App läuft ohne eigenen Server als statische Seite (GitHub Pages, Unterpfad 
 - **PWA:** Manifest mit Icons und Shortcuts, `sw.js` cached alle Dateien (offline lauffähig). Neue Datei unter `public/` => `SHELL` in `sw.js` ergänzen (`node --test` meldet es).
 - **Git:** `.gitignore` darf `public/data/` nicht ausschließen (Muster `/data/` statt `data/`).
 
+## Kühlschrank (12/2026)
+
+Die Nutzerin trägt ein, was sie da hat. Die App rechnet Gramm so, dass eine Mahlzeit (oder der Rest des Tages) die Makro-Ziele trifft.
+
+- **Route** `#/kuehlschrank`, versteckt: gehört per `navId: 'einkauf'` zum Tab Einkauf (Umschalter "Einkauf | Kühlschrank" oben in `einkauf.js`).
+- **Dateien:** `core/fridge.js` (reine Logik), `views/kuehlschrank.js`, `css/views/kuehlschrank.css` (Präfix `.ks-`), `test/fridge.test.js`. Alle in `SHELL` von `sw.js`.
+- **State:** `fridge: [{ id, foodId, name, grams, per100, source }]`, höchstens 100 Einträge, Gramm 1 bis 20000. API `api.setFridge(list)`; alter State ohne `fridge` lädt als `[]`, Export/Import nehmen das Feld mit.
+- **`composeMeal(fridge, target, foods, { style, maxPicked })`** → `{ status: "ok"|"close"|"empty"|"unusable", items, total, gaps, message, fillers }`.
+  Schrittweise Verbesserung (5-g-Schritte, Stückware in ganzen Stücken, höchstens 6 Zutaten), Gewürze und Getränke zählen nicht mit, Ergebnis immer höchstens so viel wie im Kühlschrank liegt.
+  `cookable(starters, fridge, resolve)` zeigt Starter-Rezepte, bei denen höchstens eine Zutat fehlt.
+- **State frisch lesen:** `renderCurrent()` in `app.js` holt bei jedem Rendern `api.getState()`. Ansichten wie Einkauf speichern über die API ohne `ctx.refresh()`; ein alter `ctx.state` würde sonst Änderungen beim Zurücknavigieren verlieren.
+- **Filter-Chips** (`chipRow`) lesen `o.value`. Optionen aus `SLOTS` (haben `id`) deshalb immer auf `{ value, label }` abbilden.
+
 ## Regeln
 
 - Keine npm-Abhängigkeiten. Nur Node 24 Bordmittel (`node:http`, `node:fs`, `node:test`, globales `fetch`).

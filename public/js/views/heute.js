@@ -1,7 +1,7 @@
 // Heute: Tagebuch mit Kalorienring, Makro-Radar, Mahlzeiten, Lückenfüllern und Gewichts-Kurzinfo.
 import { h, fill, fmt, fmtKg, formatLongDate, greeting, icon, radar, ring, sparkline,
   openSheet, segmented, stepper, emptyState, statTile } from '../ui.js';
-import { SLOTS, dayTotals, groupBySlot, entryFromRecipe, entryFromFood, shiftDate, diaryStreak } from '../core/diary.js';
+import { SLOTS, slotForHour, dayTotals, groupBySlot, entryFromRecipe, entryFromFood, shiftDate, diaryStreak } from '../core/diary.js';
 import { radarValues } from '../core/radar.js';
 import { remaining, suggestFillers } from '../core/suggest.js';
 import { ensureOwnRecipe, starterMacros } from '../core/starter.js';
@@ -65,7 +65,8 @@ export async function render(root, ctx) {
   const next = h('button', { class: 'btn-icon', type: 'button', 'aria-label': 'Nächster Tag', onclick: () => ctx.setSub(shiftDate(date, 1)) }, icon('chevronRight', 20));
   const head = h('header', { class: 'page-head' },
     h('p', { class: 'overline' }, formatLongDate(date)),
-    h('h1', { class: 'page-title' }, greeting()),
+    // Begrüßung nur für heute zeitabhängig, bei anderen Tagen neutral
+    h('h1', { class: 'page-title' }, isToday ? greeting() : 'Tagebuch'),
     h('div', { class: 'heute-datenav' }, prev, isToday ? h('span', { class: 'chip chip-gold' }, 'Heute') : h('button', { class: 'chip', type: 'button', onclick: () => ctx.setSub(ctx.today) }, 'Zu heute'), next));
 
   // ---- Held-Karte ----
@@ -245,12 +246,13 @@ export async function render(root, ctx) {
     const gap = remaining(targets, totals);
     if (gap.kcal >= 150) {
       const sugg = suggestFillers(gap, ctx.foods, { style: targets.style, limit: 4 });
+      const fillSlot = slotForHour(new Date().getHours());
       if (sugg.length) {
         fillers = h('section', { class: 'card heute-fillers' },
           h('h2', { class: 'card-title' }, 'Das fehlt noch'),
           h('div', { class: 'list' }, ...sugg.map((s) => h('button', {
             class: 'list-item heute-choice', type: 'button',
-            onclick: () => addEntry(entryFromFood(s.food, s.grams, 'snack')),
+            onclick: () => addEntry(entryFromFood(s.food, s.grams, fillSlot)),
           }, h('span', null, `${fmt(s.grams)} g ${s.food.name}`), h('span', { class: 'muted' }, s.reason)))));
       }
     }

@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { radarValues, satietyScore, fiberTarget, RADAR_MAX } from "../public/js/core/radar.js";
 import { remaining, suggestFillers } from "../public/js/core/suggest.js";
 import {
-  dayTotals, groupBySlot, entryFromRecipe, entryFromDraft, entryFromFood, diaryStreak, shiftDate, weekDates,
+  dayTotals, groupBySlot, entryFromRecipe, entryFromDraft, entryFromFood, diaryStreak, shiftDate, weekDates, slotForHour,
 } from "../public/js/core/diary.js";
 import { planSelections, planDayTotals } from "../public/js/core/plan.js";
 import { resolveStarter, starterMacros, findOwnByOrigin, ensureOwnRecipe } from "../public/js/core/starter.js";
@@ -346,4 +346,10 @@ describe("starter", () => {
     assert.equal(ctx.calls, 1);
     assert.equal(second.id, first.id);
   });
+});
+
+test("slotForHour: Slot nach Tageszeit", () => {
+  const expected = { 0: "fruehstueck", 6: "fruehstueck", 10: "fruehstueck", 11: "mittag", 14: "mittag", 15: "snack", 16: "snack", 17: "abend", 20: "abend", 21: "snack", 23: "snack" };
+  for (const [hour, slot] of Object.entries(expected)) assert.equal(slotForHour(Number(hour)), slot, `${hour} Uhr`);
+  assert.equal(slotForHour(NaN), "snack");
 });

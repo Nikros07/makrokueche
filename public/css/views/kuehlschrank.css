@@ -1,0 +1,40 @@
+/* Kühlschrank: Zusatzstile (nur Variablen aus app.css) */
+.ks-suggest-wrap { position: relative; min-width: 0; }
+.ks-suggest {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 10;
+  margin: 4px 0 0; padding: 4px; list-style: none;
+  background: var(--surface); border: 1px solid var(--hairline);
+  border-radius: var(--radius-s); box-shadow: var(--shadow-2); max-height: 320px; overflow-y: auto;
+}
+.ks-suggest[hidden] { display: none; }
+.ks-suggest li {
+  min-height: 44px; display: flex; flex-direction: column; justify-content: center;
+  padding: 6px 10px; border-radius: 8px; cursor: pointer; border: 1px solid transparent;
+}
+.ks-suggest li small { color: var(--text-muted); }
+.ks-suggest li[aria-selected="true"], .ks-suggest li:hover { background: var(--shimmer); border-color: var(--hairline); }
+.ks-add { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 10px; align-items: end; }
+.ks-add > .btn { grid-column: 1 / -1; }
+.ks-add-text { grid-template-columns: minmax(0, 1fr); }
+.ks-add-text > .btn { grid-column: auto; }
+.ks-summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--gold-text); }
+.ks-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.ks-item { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--border); min-width: 0; }
+.ks-item:last-child { border-bottom: 0; }
+.ks-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; display: flex; flex-direction: column; }
+.ks-grams { display: flex; align-items: center; gap: 4px; flex: none; }
+.ks-grams .input { width: 92px; text-align: right; }
+.ks-item .btn-icon { flex: none; }
+.ks-main { min-height: 56px; font-size: 1.05rem; }
+.ks-take { list-style: none; margin: 0; padding: 0; width: 100%; font-family: var(--font-display); font-size: 1.35rem; text-align: center; display: flex; flex-direction: column; gap: 6px; }
+.ks-table { width: 100%; table-layout: fixed; }
+.ks-table caption { caption-side: top; text-align: left; padding-bottom: 6px; font-size: 0.85rem; }
+.ks-table th:first-child { width: 42%; }
+.ks-table th, .ks-table td { padding: 6px 4px; }
+.ks-table th[scope="row"] { text-align: left; font-weight: 600; }
+.ks-table tbody tr:last-child > * { border-bottom: 0; }
+.ks-filler { gap: 10px; flex-wrap: wrap; }
+.ks-cook small { font-weight: 400; }
+.hero .radar { max-width: 360px; margin: 0 auto; }
+.hero.stack > .btn, .hero .stack { width: 100%; }
+input[aria-invalid="true"] { border-color: var(--danger); }

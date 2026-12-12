@@ -214,6 +214,7 @@ const ICON_SHAPES = {
   rechner: [['rect', { x: 5, y: 3, width: 14, height: 18, rx: 2 }], ['path', { d: 'M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01' }]],
   rezepte: [['path', { d: 'M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z' }], ['path', { d: 'M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3' }]],
   einkauf: [['path', { d: 'M5 8h14l-1 12H6z' }], ['path', { d: 'M9 8V6.5a3 3 0 0 1 6 0V8' }]],
+  fridge: [['rect', { x: 5, y: 2.5, width: 14, height: 19, rx: 2 }], ['path', { d: 'M5 10h14M8.5 5.5v2M8.5 13v3' }]],
   ich: [['circle', { cx: 12, cy: 8.5, r: 4 }], ['path', { d: 'M4.5 21c.8-4 3.8-6.5 7.5-6.5s6.7 2.5 7.5 6.5' }]],
   plus: [['path', { d: 'M12 5v14M5 12h14' }]],
   minus: [['path', { d: 'M5 12h14' }]],

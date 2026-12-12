@@ -21,7 +21,7 @@ const INGREDIENT = { name: 'Butter', grams: 20, foodId: 'butter', per100: PER100
 const RECIPE = { name: 'Butterfleisch', portions: 2, ingredients: [INGREDIENT] };
 const EMPTY = {
   profile: null, weights: [], recipes: [], shopping: { selections: [], manual: [], checked: {} },
-  diary: {}, plan: {}, prefs: { theme: 'nacht', onboarded: false },
+  diary: {}, plan: {}, prefs: { theme: 'nacht', onboarded: false }, fridge: [],
 };
 
 test('Startzustand ist leer', () => {
@@ -307,7 +307,7 @@ test('v1-Zustand im Speicher lädt mit Standardwerten und behält Daten', () => 
   const v1 = { profile: PROFILE, weights: [{ date: '2026-03-01', kg: 80 }], recipes: [{ id: 'r1', ...RECIPE, createdAt: '2026-01-01T00:00:00.000Z' }], shopping: EMPTY.shopping };
   const s = createStore(fakeStorage({ [STATE_KEY]: JSON.stringify(v1) }));
   const st = s.getState();
-  assert.deepEqual(st, { ...v1, diary: {}, plan: {}, prefs: { theme: 'nacht', onboarded: false } });
+  assert.deepEqual(st, { ...v1, diary: {}, plan: {}, prefs: { theme: 'nacht', onboarded: false }, fridge: [] });
 });
 
 test('Export v2 enthält Tagebuch/Plan/Prefs, Import von v1 und v2', () => {
@@ -359,4 +359,59 @@ test('v2-Rückgaben sind Kopien', () => {
   const prefs = s.savePrefs({ theme: 'auto' });
   prefs.theme = 'nacht';
   assert.equal(s.getState().prefs.theme, 'auto');
+});
+
+// ---------- Kühlschrank ----------
+
+const FRIDGE_ITEM = { foodId: 'butter', name: 'Butter', grams: 250, per100: PER100, source: 'db' };
+
+test('Kühlschrank: speichern, IDs vergeben, wiederfinden', () => {
+  const st = fakeStorage();
+  const s = createStore(st);
+  const saved = s.setFridge([FRIDGE_ITEM, { ...FRIDGE_ITEM, foodId: null, name: 'Mein Skyr', source: 'manual', grams: 20000 }]);
+  assert.equal(saved.length, 2);
+  assert.ok(saved.every((x) => typeof x.id === 'string' && x.id));
+  assert.notEqual(saved[0].id, saved[1].id);
+  assert.deepEqual(createStore(st).getState().fridge, saved);
+});
+
+test('Kühlschrank: Grenzen und Fehler, Speicher bleibt unverändert', () => {
+  const s = createStore(fakeStorage());
+  const kept = s.setFridge([FRIDGE_ITEM]);
+  assert.throws(() => s.setFridge([{ ...FRIDGE_ITEM, grams: 0 }]), /zwischen 1 und 20000/);
+  assert.throws(() => s.setFridge([{ ...FRIDGE_ITEM, grams: 20001 }]), /zwischen 1 und 20000/);
+  assert.throws(() => s.setFridge([{ ...FRIDGE_ITEM, name: '' }]), /Name/);
+  assert.throws(() => s.setFridge([{ ...FRIDGE_ITEM, source: 'x' }]), /Quelle/);
+  assert.throws(() => s.setFridge('nein'), /Kühlschrank/);
+  assert.throws(() => s.setFridge(Array.from({ length: 101 }, () => FRIDGE_ITEM)), /höchstens 100/);
+  assert.throws(() => s.setFridge([{ ...FRIDGE_ITEM, id: 'a' }, { ...FRIDGE_ITEM, id: 'a' }]), /doppelt/);
+  assert.deepEqual(s.getState().fridge, kept);
+  assert.equal(s.setFridge(Array.from({ length: 100 }, () => FRIDGE_ITEM)).length, 100);
+  assert.deepEqual(s.setFridge([]), []);
+});
+
+test('Kühlschrank: alter Zustand ohne fridge lädt ohne Verlust', () => {
+  const old = { profile: PROFILE, weights: [{ date: '2026-12-01', kg: 80 }], recipes: [], shopping: { selections: [], manual: [], checked: {} } };
+  const s = createStore(fakeStorage({ [STATE_KEY]: JSON.stringify(old) }));
+  const state = s.getState();
+  assert.deepEqual(state.fridge, []);
+  assert.equal(state.profile.age, 47);
+  assert.equal(state.weights.length, 1);
+});
+
+test('Kühlschrank: Export enthält ihn, Import stellt ihn wieder her, alte Sicherung ohne Kühlschrank geht', () => {
+  const s = createStore(fakeStorage());
+  s.setFridge([FRIDGE_ITEM]);
+  const dump = JSON.parse(JSON.stringify(s.exportData()));
+  assert.equal(dump.state.fridge.length, 1);
+  const t = createStore(fakeStorage());
+  t.importData(dump);
+  assert.equal(t.getState().fridge[0].name, 'Butter');
+  const noFridge = structuredClone(dump);
+  delete noFridge.state.fridge;
+  t.importData(noFridge);
+  assert.deepEqual(t.getState().fridge, []);
+  const broken = structuredClone(dump);
+  broken.state.fridge[0].grams = -5;
+  assert.throws(() => t.importData(broken), /Menge/);
 });

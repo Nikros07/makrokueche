@@ -1,6 +1,6 @@
 // Einkaufsliste: Rezepte mit Portionen, berechnete Liste zum Abhaken, eigene Einträge,
 // Übernahme aus dem Wochenplan und Teilen.
-import { h, fill, fmt, emptyState, confirmDialog, field, todayISO } from '../ui.js';
+import { h, fill, fmt, emptyState, confirmDialog, field, todayISO, segmented } from '../ui.js';
 import { buildShoppingList, formatAmount, CATEGORY_LABELS } from '../core/shopping.js';
 import { planSelections } from '../core/plan.js';
 import { weekDates } from '../core/diary.js';
@@ -81,6 +81,8 @@ export async function render(root, ctx) {
       h('div', { class: 'page-head' },
         h('span', { class: 'overline' }, 'Besorgungen'),
         h('h1', { class: 'page-title' }, 'Einkauf')),
+      segmented([{ value: 'einkauf', label: 'Einkauf' }, { value: 'kuehlschrank', label: 'Kühlschrank' }], 'einkauf',
+        (v) => ctx.navigate(`#/${v}`), { label: 'Vorrat oder Einkauf' }),
       topSlot,
       planSlot,
       recipesSlot,

@@ -9,6 +9,17 @@ export const SLOTS = [
   { id: "snack", label: "Snack" },
 ];
 
+// Passender Slot zur Uhrzeit (0-23): bis 10 Frühstück, 11-14 Mittag, 15-16 Snack, 17-20 Abend, danach Snack.
+export function slotForHour(hour) {
+  const h = Number(hour);
+  if (!Number.isFinite(h)) return "snack";
+  if (h < 11) return "fruehstueck";
+  if (h < 15) return "mittag";
+  if (h < 17) return "snack";
+  if (h < 21) return "abend";
+  return "snack";
+}
+
 const KEYS = ["kcal", "protein", "fat", "carbs", "fiber"];
 
 function num(x) {

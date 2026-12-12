@@ -228,7 +228,7 @@ export async function render(root, ctx) {
       class: 'input', type: 'search', placeholder: 'Rezept suchen', 'aria-label': 'Starter-Rezepte suchen',
       autocomplete: 'off', oninput: (e) => { q = e.target.value; draw(); },
     });
-    const slotOpts = [{ value: 'alle', label: 'Alle' }, ...SLOTS];
+    const slotOpts = [{ value: 'alle', label: 'Alle' }, ...SLOTS.map((s) => ({ value: s.id, label: s.label }))];
     const chipsHolder = h('div', null);
     function drawChips() {
       fill(chipsHolder, chipRow(slotOpts, slot, (x) => { slot = x; drawChips(); draw(); }));

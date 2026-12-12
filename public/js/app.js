@@ -8,6 +8,8 @@ const ROUTES = [
   { id: 'rechner', label: 'Rechner', icon: 'rechner' },
   { id: 'rezepte', label: 'Rezepte', icon: 'rezepte' },
   { id: 'einkauf', label: 'Einkauf', icon: 'einkauf' },
+  // Gehört zum Tab Einkauf (Umschalter "Einkauf | Kühlschrank" in beiden Ansichten), hat keinen eigenen Tab.
+  { id: 'kuehlschrank', label: 'Kühlschrank', icon: 'fridge', navId: 'einkauf' },
   { id: 'ich', label: 'Ich', icon: 'ich' },
 ];
 const DEFAULT_ROUTE = 'heute';
@@ -46,7 +48,7 @@ function aiLabel() {
 
 function buildNav() {
   const mk = () => h('nav', { class: 'nav', 'aria-label': 'Hauptnavigation' },
-    ...ROUTES.map((r) => h('a', { href: `#/${r.id}`, dataset: { route: r.id } }, icon(r.icon, 22), h('span', null, r.label))));
+    ...ROUTES.filter((r) => !r.navId).map((r) => h('a', { href: `#/${r.id}`, dataset: { route: r.id } }, icon(r.icon, 22), h('span', null, r.label))));
   const bottom = mk();
   const side = mk();
   navEls = [...bottom.querySelectorAll('a'), ...side.querySelectorAll('a')];
@@ -75,8 +77,9 @@ function buildShell() {
 }
 
 function markActive(route) {
+  const navId = (ROUTES.find((r) => r.id === route) || {}).navId || route;
   for (const a of navEls) {
-    if (a.dataset.route === route) a.setAttribute('aria-current', 'page');
+    if (a.dataset.route === navId) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
   }
 }
@@ -133,6 +136,9 @@ function makeCtx(sub) {
 
 async function renderCurrent() {
   if (!viewEl) return;
+  // Immer frisch lesen: Ansichten wie Einkauf speichern über die API, ohne ctx.state nachzuführen.
+  // Der Speicher ist lokal und synchron, das kostet nichts.
+  data.state = await api.getState();
   let { route, sub } = parseHash();
   if (ALIASES[route]) {
     const target = ALIASES[route];
