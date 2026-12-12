@@ -270,13 +270,32 @@ export function createStore(storage = globalThis.localStorage) {
       const parsed = JSON.parse(raw);
       if (!isObj(parsed)) throw new Error('Form');
       const base = emptyState();
+      // Nur die Form reparieren (keine volle Validierung): null-Einträge oder falsche Typen
+      // würden sonst später mit englischen TypeErrors abbrechen.
+      const objs = (v) => (Array.isArray(v) ? v.filter(isObj) : []);
+      const shop = isObj(parsed.shopping) ? parsed.shopping : {};
+      const diary = {};
+      for (const [date, list] of Object.entries(isObj(parsed.diary) ? parsed.diary : {})) {
+        const entries = objs(list);
+        if (entries.length) diary[date] = entries;
+      }
+      const plan = {};
+      for (const [date, day] of Object.entries(isObj(parsed.plan) ? parsed.plan : {})) {
+        if (isObj(day)) plan[date] = day;
+      }
       const state = {
         profile: isObj(parsed.profile) ? parsed.profile : null,
-        weights: Array.isArray(parsed.weights) ? parsed.weights : base.weights,
-        recipes: Array.isArray(parsed.recipes) ? parsed.recipes : base.recipes,
-        shopping: { ...base.shopping, ...(isObj(parsed.shopping) ? parsed.shopping : {}) },
-        diary: isObj(parsed.diary) ? parsed.diary : base.diary,
-        plan: isObj(parsed.plan) ? parsed.plan : base.plan,
+        weights: objs(parsed.weights),
+        recipes: objs(parsed.recipes),
+        shopping: {
+          ...base.shopping,
+          ...shop,
+          selections: objs(shop.selections),
+          manual: objs(shop.manual),
+          checked: isObj(shop.checked) ? shop.checked : {},
+        },
+        diary,
+        plan,
         prefs: { ...base.prefs, ...(isObj(parsed.prefs) ? parsed.prefs : {}) },
       };
       return state;
@@ -440,9 +459,13 @@ export function createStore(storage = globalThis.localStorage) {
     }
     const weights = [...byDay.values()].sort(byDate);
     if (!Array.isArray(st.recipes)) throw bad('Die Rezeptliste in der Sicherung ist ungültig.');
+    const seenIds = new Set();
     const recipes = st.recipes.map((r) => {
       const input = validateRecipeInput(r);
-      const id = typeof r.id === 'string' && r.id && r.id.length <= 80 ? r.id : globalThis.crypto.randomUUID();
+      let id = typeof r.id === 'string' && r.id && r.id.length <= 80 ? r.id : globalThis.crypto.randomUUID();
+      // Doppelte IDs (z. B. von Hand zusammengeführte Sicherungen) würden Bearbeiten/Löschen verwechseln.
+      if (seenIds.has(id)) id = globalThis.crypto.randomUUID();
+      seenIds.add(id);
       const createdAt = typeof r.createdAt === 'string' && r.createdAt ? r.createdAt : new Date().toISOString();
       return { id, ...input, createdAt };
     });
