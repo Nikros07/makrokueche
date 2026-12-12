@@ -1,0 +1,74 @@
+/* Kühlschrank (js/views/kuehlschrank.js). Präfix .kuehl-. Basis: css/app.css, nur Variablen. */
+
+.kuehl-form { align-items: stretch; gap: 8px; }
+.kuehl-form .input { flex: 1 1 auto; min-width: 0; }
+.kuehl-form .btn { flex: 0 0 auto; gap: 6px; }
+@media (max-width: 420px) {
+  .kuehl-add-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .kuehl-form .btn { padding-inline: 14px; }
+}
+
+.kuehl-suggest { flex-wrap: wrap; gap: 8px; }
+.kuehl-suggest .chip { color: var(--text-muted); }
+.kuehl-suggest .chip .icon { color: var(--gold); }
+
+.kuehl-items { flex-wrap: wrap; gap: 8px; }
+.kuehl-item { padding-right: 4px; cursor: default; }
+.kuehl-item.is-free { border-style: dashed; }
+.kuehl-item-x {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.kuehl-item-x:hover, .kuehl-item-x:focus-visible { background: var(--surface-3); color: var(--text); }
+.kuehl-quick { gap: 8px; }
+.kuehl-basics-list { font-size: 0.85rem; }
+
+.kuehl-summary { margin: 0; }
+.kuehl-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 900px) {
+  .kuehl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+}
+
+.kuehl-card { display: flex; flex-direction: column; gap: 10px; padding: 12px; min-width: 0; }
+.kuehl-card.is-ready { border-color: var(--hairline); box-shadow: var(--glow); }
+.kuehl-card-main {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.kuehl-card-main:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 4px; border-radius: var(--radius-s); }
+.kuehl-card-media { display: block; width: 84px; }
+.kuehl-card-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.kuehl-name { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+.kuehl-cover { display: flex; flex-direction: column; gap: 4px; }
+.kuehl-cover .progress { width: 100%; }
+.kuehl-cover-text { font-size: 0.85rem; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.kuehl-missing { font-size: 0.92rem; color: var(--text); overflow-wrap: anywhere; }
+.kuehl-missing strong { color: var(--warn); font-weight: 600; }
+.kuehl-ok { display: inline-flex; align-items: center; gap: 6px; font-size: 0.92rem; color: var(--ok); font-weight: 600; }
+.kuehl-kcal { font-size: 0.85rem; }
+.kuehl-meta { margin-top: 0; }
+.kuehl-meta .chip { min-height: 30px; cursor: default; }
+.kuehl-chip-warn { border-color: var(--warn-border); background: var(--warn-bg); color: var(--text); }
+.kuehl-card-actions { gap: 8px; }
+.kuehl-card-actions .btn { gap: 6px; }
+
+.kuehl-list-missing .rezept-zutat > span:first-child { color: var(--warn); }
+.kuehl-list-basics .rezept-zutat { color: var(--text-muted); }

@@ -242,3 +242,23 @@ export function addMissingToShopping(shopping, missing, recipeName, newId = () =
     skipped,
   };
 }
+
+// Häufigste Lebensmittel der Starter-Rezepte (ohne Basisvorräte) für "Schnell hinzufügen".
+// Gleich häufige in Reihenfolge des ersten Auftretens.
+export function popularFoodIds(starters, limit = 10) {
+  const counts = new Map();
+  for (const s of starters || []) {
+    const seen = new Set();
+    for (const i of (s && s.ingredients) || []) {
+      const id = i && i.foodId;
+      if (typeof id !== "string" || !id || BASIC_IDS.includes(id) || seen.has(id)) continue;
+      seen.add(id);
+      counts.set(id, (counts.get(id) || 0) + 1);
+    }
+  }
+  return [...counts]
+    .map(([id, n], idx) => ({ id, n, idx }))
+    .sort((a, b) => b.n - a.n || a.idx - b.idx)
+    .slice(0, Math.max(0, limit))
+    .map((x) => x.id);
+}

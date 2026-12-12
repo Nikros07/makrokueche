@@ -7,6 +7,7 @@ import path from "node:path";
 import {
   BASIC_IDS, emptyPantry, itemKey, pantryItemFromText, parsePantryText, addPantryItems, removePantryItem,
   isBasic, matchRecipe, fridgeCandidates, rankRecipes, budgetFit, missingText, addMissingToShopping, MAX_PANTRY_ITEMS,
+  popularFoodIds,
 } from "../public/js/core/fridge.js";
 import { calcTargets } from "../public/js/core/targets.js";
 
@@ -237,5 +238,21 @@ describe("fridge: Budget und Einkaufsliste", () => {
     const r2 = addMissingToShopping(full, [ing("ei", 60, "Ei")], null, () => "b");
     assert.equal(r2.added, 0);
     assert.equal(r2.skipped, 1);
+  });
+});
+
+describe("fridge: Schnell hinzufügen", () => {
+  test("popularFoodIds zählt je Rezept einmal, ohne Basisvorräte, mit Limit", () => {
+    const s = [
+      { ingredients: [{ foodId: "ei" }, { foodId: "ei" }, { foodId: "salz" }, { foodId: "speck" }] },
+      { ingredients: [{ foodId: "ei" }, { foodId: "tomate" }] },
+      { ingredients: [{ foodId: "tomate" }, { foodId: null }] },
+    ];
+    assert.deepEqual(popularFoodIds(s), ["ei", "tomate", "speck"]);
+    assert.deepEqual(popularFoodIds(s, 1), ["ei"]);
+    assert.deepEqual(popularFoodIds(null), []);
+    const real = popularFoodIds(STARTERS, 8);
+    assert.equal(real.length, 8);
+    assert.ok(real.every((id) => FOODS.some((f) => f.id === id) && !BASIC_IDS.includes(id)));
   });
 });
